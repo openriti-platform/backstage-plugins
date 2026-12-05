@@ -17,3 +17,4 @@
 export { OpenRitiAuthModule, OpenRitiAuthModule as default } from './auth';
 export { openRitiAuthenticator } from './oidcAuthenticator';
 export * from './jwtUtils';
+export { OpenRitiTokenAuthModule } from './tokenProvider';

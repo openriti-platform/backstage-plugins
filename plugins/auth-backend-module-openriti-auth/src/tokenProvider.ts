@@ -15,8 +15,6 @@ import {
 } from '@backstage/catalog-model';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
-// Prototype: turns a verified Thunder access token into a Backstage user
-// token, using the same identity mapping as the openriti-auth sign-in.
 type ThunderResult = {
   token: string;
   claims: Record<string, unknown>;
@@ -30,7 +28,15 @@ type ThunderContext = {
   userinfoUrl: string;
 };
 
-export const openritiTokenAuthModule = createBackendModule({
+/**
+ * Backstage auth provider `openriti-token`: turns a verified OpenRiti IDP
+ * access token into a Backstage user token, so MCP clients that sign in with
+ * the IDP can call Backstage MCP actions as that user.
+ *
+ * Active only when `auth.providers.openriti-token` is configured and
+ * `openriti.features.auth.enabled` is not false.
+ */
+export const OpenRitiTokenAuthModule = createBackendModule({
   pluginId: 'auth',
   moduleId: 'openriti-token-provider',
   register(reg) {
@@ -38,10 +44,18 @@ export const openritiTokenAuthModule = createBackendModule({
       deps: {
         providers: authProvidersExtensionPoint,
         logger: coreServices.logger,
+        rootConfig: coreServices.rootConfig,
         discovery: coreServices.discovery,
         auth: coreServices.auth,
       },
-      async init({ providers, logger, discovery, auth }) {
+      async init({ providers, logger, rootConfig, discovery, auth }) {
+        const authEnabled =
+          rootConfig.getOptionalBoolean('openriti.features.auth.enabled') ??
+          true;
+        if (!authEnabled) {
+          return;
+        }
+
         providers.registerProvider({
           providerId: 'openriti-token',
           factory: createProxyAuthProviderFactory({
