@@ -1,5 +1,6 @@
 import { rootHttpRouterServiceFactory } from '@backstage/backend-defaults/rootHttpRouter';
 import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
+import { createThunderMcpBridge } from './thunderMcpBridge';
 
 /**
  * Root HTTP router service factory pre-configured with the OpenRiti IDP
@@ -17,7 +18,17 @@ import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
  * @public
  */
 export const portalRootHttpRouterServiceFactory = rootHttpRouterServiceFactory({
-  configure: ({ app, applyDefaults }) => {
+  configure: ({ app, applyDefaults, config }) => {
+    const bridge = config.getOptionalConfig('auth.providers.openriti-token');
+    if (bridge) {
+      app.use(
+        createThunderMcpBridge({
+          issuer: bridge.getString('issuer'),
+          backendBaseUrl: config.getString('backend.baseUrl'),
+          scopes: ['openid', 'profile', 'email'],
+        }),
+      );
+    }
     // Registered before applyDefaults() so it wraps all route handlers.
     app.use(createIdpTokenHeaderMiddleware());
 

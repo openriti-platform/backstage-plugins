@@ -12,6 +12,7 @@ import {
   createBackendFeatureLoader,
 } from '@backstage/backend-plugin-api';
 import { portalBackendFeatures } from '@openriti/backstage-portal-backend';
+import { openritiTokenAuthModule } from './openritiTokenProvider';
 
 // Guest mode: when OpenRiti auth is explicitly disabled, the portal has no
 // IDP and needs guest sign-in plus an open default auth policy. These feed the
@@ -30,6 +31,7 @@ const backend = createBackend();
 // integration, and all OpenRiti backend plugins, modules, and service
 // factories.
 backend.add(portalBackendFeatures);
+backend.add(openritiTokenAuthModule);
 
 // External CI Platform Integrations
 // GitLab: Requires integrations.gitlab config at startup. Uncomment after configuring in app-config.local.yaml
