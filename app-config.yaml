@@ -298,7 +298,8 @@ auth:
 
     # OpenRiti IDP token -> Backstage user token, for MCP clients. Lets them
     # call /api/mcp-actions/v1 with the same login as the control plane and
-    # observer MCP servers. Setting this block turns the MCP bridge on.
+    # observer MCP servers. Setting this block turns the MCP bridge on
+    # (unless openriti.features.auth.enabled is false).
     # The IDP must also know the portal MCP URL as a resource server.
     # openriti-token:
     #   issuer: ${OPENRITI_TOKEN_ISSUER}
