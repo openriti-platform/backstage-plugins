@@ -226,7 +226,7 @@ Facts are left out rather than guessed:
 The facts hold only counts. They are computed with the portal's service credentials and readable
 by everyone who can see the entity's scorecard, so incident notes and descriptions, and alert rule
 queries, are never stored. They are logged only when an operator turns on the OpenRiti client's
-request tracing (`RITI_CLIENT_TRACE_ENABLED`), which logs every response body.
+request tracing (`OPENRITI_CLIENT_TRACE_ENABLED`), which logs every response body.
 
 ## Installation
 

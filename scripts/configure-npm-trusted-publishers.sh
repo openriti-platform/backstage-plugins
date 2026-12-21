@@ -53,7 +53,10 @@ esac
 
 # The published set is the `linked` group in the changeset config — the same
 # list that bumps in lockstep on every release.
-mapfile -t PACKAGES < <(
+PACKAGES=()
+while IFS= read -r name; do
+    PACKAGES+=("${name}")
+done < <(
     node -e '
         const config = require("'"${ROOT_DIR}"'/.changeset/config.json");
         for (const name of (config.linked || []).flat()) console.log(name);

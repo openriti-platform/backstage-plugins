@@ -32,7 +32,7 @@ export {
   createOpenRitiConditionalDecision,
   // Catalog entity permission rule (for catalog-entity resource type)
   matchesCatalogEntityCapability,
-  openritiСatalogPermissionRules,
+  openritiCatalogPermissionRules,
   encodeKindCapabilities,
   decodeKindCapabilities,
 } from './rules';

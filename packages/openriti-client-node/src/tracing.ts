@@ -1,7 +1,7 @@
 /**
  * Network call tracing middleware for OpenRiti API clients
  *
- * Enable tracing by setting the RITI_CLIENT_TRACE_ENABLED environment variable to 'true' or '1'.
+ * Enable tracing by setting the OPENRITI_CLIENT_TRACE_ENABLED environment variable to 'true' or '1'.
  *
  * @packageDocumentation
  */
@@ -10,7 +10,7 @@ import type { Middleware } from 'openapi-fetch';
 import type { LoggerService } from '@backstage/backend-plugin-api';
 
 /** Environment variable name to enable/disable tracing */
-export const TRACE_ENV_VAR = 'RITI_CLIENT_TRACE_ENABLED';
+export const TRACE_ENV_VAR = 'OPENRITI_CLIENT_TRACE_ENABLED';
 
 /** Headers that should be redacted in trace output for security */
 const SENSITIVE_HEADERS = ['authorization'];
@@ -21,7 +21,7 @@ const MAX_BODY_LENGTH = 10000;
 /**
  * Checks if tracing is enabled via environment variable
  *
- * @returns true if RITI_CLIENT_TRACE_ENABLED is set to 'true' or '1'
+ * @returns true if OPENRITI_CLIENT_TRACE_ENABLED is set to 'true' or '1'
  */
 export function isTracingEnabled(): boolean {
   const value = process.env[TRACE_ENV_VAR];

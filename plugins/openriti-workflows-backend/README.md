@@ -1,7 +1,7 @@
 # @openriti/backstage-plugin-openriti-workflows-backend
 
 Backend half of the OpenRiti generic workflows plugin. Mounts at
-`/api/openriti-workflows` and serves workflow definitions and workflow runs from the
+`/api/openriti-workflows-backend` and serves workflow definitions and workflow runs from the
 OpenRiti control plane to
 [`@openriti/backstage-plugin-openriti-workflows`](https://www.npmjs.com/package/@openriti/backstage-plugin-openriti-workflows).
 

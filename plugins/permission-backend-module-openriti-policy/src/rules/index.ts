@@ -32,7 +32,7 @@ export const openritiPermissionRules = { matchesCapability };
  * All catalog entity permission rules for OpenRiti.
  * These rules work with the catalog-entity resource type.
  */
-export const openritiСatalogPermissionRules = {
+export const openritiCatalogPermissionRules = {
   matchesCatalogEntityCapability,
 };
 

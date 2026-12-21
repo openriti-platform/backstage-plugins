@@ -175,7 +175,7 @@ export function createOpenRitiObservabilityApiClient(
 
   const client = createClient<ObservabilityPaths>(clientOptions);
 
-  // Register tracing middleware if enabled via RITI_CLIENT_TRACE_ENABLED env var
+  // Register tracing middleware if enabled via OPENRITI_CLIENT_TRACE_ENABLED env var
   if (isTracingEnabled()) {
     client.use(createTracingMiddleware(logger));
     logger?.info('OpenRiti Observability API client tracing enabled');
@@ -228,7 +228,7 @@ export function createOpenRitiAIRCAAgentApiClient(
 
   const client = createClient<AIRCAAgentPaths>(clientOptions);
 
-  // Register tracing middleware if enabled via RITI_CLIENT_TRACE_ENABLED env var
+  // Register tracing middleware if enabled via OPENRITI_CLIENT_TRACE_ENABLED env var
   if (isTracingEnabled()) {
     client.use(createTracingMiddleware(logger));
     logger?.info('OpenRiti AI RCA Agent API client tracing enabled');
