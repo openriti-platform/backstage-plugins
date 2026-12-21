@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-openriti': minor
 ---
 
 Add a Tech Insights fact retriever, `openchoreoAlertingFactRetriever`, that reports how many alert

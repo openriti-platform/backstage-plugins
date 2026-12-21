@@ -2,7 +2,7 @@ import type {
   ActionCapability,
   CapabilityResource,
   UserCapabilitiesResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Resolves the capability entry for a given action, falling back through

@@ -2,10 +2,10 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { JSONSchema7 } from 'json-schema';
 import { Entity } from '@backstage/catalog-model';
 import { useApi } from '@backstage/core-plugin-api';
-import { useReleaseLine } from '@openchoreo/backstage-plugin-react';
+import { useReleaseLine } from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { getSchemaDefaults } from '../overridesUtils';
-import type { ModelsWorkload } from '@openchoreo/backstage-plugin-common';
+import type { ModelsWorkload } from '@openriti/backstage-plugin-common';
 
 /**
  * Tracks whether form sections have been initialized by RJSF.

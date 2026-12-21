@@ -7,7 +7,7 @@ import {
 } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 export interface NamespaceOption {
   name: string;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Box, Typography } from '@material-ui/core';
 
@@ -8,14 +8,14 @@ import {
   useRcaPermission,
   ForbiddenState,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useFinOpsReport, useFilters } from '../../hooks';
 import {
   CHOREO_ANNOTATIONS,
   toStoredReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { CostAnalysisReportView } from './CostAnalysisReportView';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
 import { finopsAgentApiRef } from '../../api/FinOpsAgentApi';

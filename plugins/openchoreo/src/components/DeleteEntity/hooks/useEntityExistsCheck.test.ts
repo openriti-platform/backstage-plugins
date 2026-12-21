@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { useEntityExistsCheck } from './useEntityExistsCheck';
 

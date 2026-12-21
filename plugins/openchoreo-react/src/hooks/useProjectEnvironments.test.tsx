@@ -2,7 +2,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
 import { openChoreoFetchApiRef } from '../api/openChoreoFetchApi';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useProjectEnvironments } from './useProjectEnvironments';
 
 // ---- Mocks ----

@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoClusterProjectTypeCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoClusterProjectTypeCreatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useClusterProjectTypePermission hook.

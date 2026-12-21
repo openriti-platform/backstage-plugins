@@ -15,12 +15,12 @@ import { Alert } from '@material-ui/lab';
 import {
   PageLoader,
   RefreshOverlay,
-} from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   TimeRangeFilter,
   useCostInsightsEnabled,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { parseUrlTimeRange, writeUrlTimeRange } from '../../utils/urlTimeRange';
 import { CostInsightsScopeFilters } from './CostInsightsScopeFilters';
 import {

@@ -9,11 +9,11 @@ import clsx from 'clsx';
 import { parseEntityRef } from '@backstage/catalog-model';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Link } from '@backstage/core-components';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import {
   CHOREO_ANNOTATIONS,
   RELATION_OBSERVED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 export const WorkflowPlaneStatusCard = () => {

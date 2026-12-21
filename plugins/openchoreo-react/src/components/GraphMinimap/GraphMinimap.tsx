@@ -6,7 +6,7 @@ import {
 } from 'react';
 import Box from '@material-ui/core/Box';
 import { makeStyles } from '@material-ui/core/styles';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import type {
   GraphTransform,
   GraphViewBox,

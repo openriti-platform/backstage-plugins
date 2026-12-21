@@ -2,12 +2,12 @@ import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
 import {
   type ImmediateCatalogService,
   translateProjectToEntity,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 type OpenChoreoClient = ReturnType<typeof createOpenChoreoApiClient>;
 

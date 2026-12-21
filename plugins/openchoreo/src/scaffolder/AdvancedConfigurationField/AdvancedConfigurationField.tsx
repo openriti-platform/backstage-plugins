@@ -11,7 +11,7 @@ import {
 } from '@material-ui/core';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { JSONSchema7 } from 'json-schema';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { generateUiSchemaWithTitles } from '../utils/rjsfUtils';
 
 const useStyles = makeStyles(theme => ({

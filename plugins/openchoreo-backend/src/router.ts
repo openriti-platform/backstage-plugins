@@ -44,7 +44,7 @@ import {
   createUserTokenMiddleware,
   getUserTokenFromRequest,
   createRequireAuthMiddleware,
-} from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-auth';
 import { execSessionStore } from './ExecSessionStore';
 import type { AuthService, LoggerService } from '@backstage/backend-plugin-api';
 import type { CatalogService } from '@backstage/plugin-catalog-node';
@@ -57,12 +57,12 @@ import {
   type ReleaseLineResource,
   emptyEndpointFollowResult,
   type EndpointFollowResult,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   translateReleaseLineToEntity,
   type AnnotationStore,
   type ImmediateCatalogService,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 import {
   transformReleaseBinding,
   transformResourceReleaseBinding,

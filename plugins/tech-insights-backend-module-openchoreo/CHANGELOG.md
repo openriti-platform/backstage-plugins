@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo
+# @openriti/backstage-plugin-tech-insights-backend-module-openriti
 
 ## 1.4.0-m.3
 

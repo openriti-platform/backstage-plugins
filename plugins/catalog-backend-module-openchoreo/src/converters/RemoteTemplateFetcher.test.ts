@@ -1,5 +1,5 @@
 import { LoggerService, UrlReaderService } from '@backstage/backend-plugin-api';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { RemoteTemplateFetcher } from './RemoteTemplateFetcher';
 
 const mockLogger: LoggerService = {

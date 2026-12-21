@@ -1,4 +1,4 @@
-import type { ObservabilityComponents } from '@openchoreo/openchoreo-client-node';
+import type { ObservabilityComponents } from '@openriti/openriti-client-node';
 
 export type ResourceMetricsTimeSeries =
   ObservabilityComponents['schemas']['ResourceMetricsTimeSeries'];

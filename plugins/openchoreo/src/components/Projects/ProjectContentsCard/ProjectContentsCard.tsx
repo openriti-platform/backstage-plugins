@@ -23,7 +23,7 @@ import ClearIcon from '@material-ui/icons/Close';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import RefreshIcon from '@material-ui/icons/Refresh';
-import { useReleaseBindingPermission } from '@openchoreo/backstage-plugin-react';
+import { useReleaseBindingPermission } from '@openriti/backstage-plugin-react';
 import {
   useProjectContentsPage,
   useProjectContentFacets,
@@ -45,7 +45,7 @@ import {
   RefreshOverlay,
   Skeleton,
   type MultiSelectGroup,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import { CreateProjectContentButton } from './CreateProjectContentButton';
 import { ProjectContentsEmptyState } from './ProjectContentsEmptyState';
 import { buildProjectContentColumns } from './columns';

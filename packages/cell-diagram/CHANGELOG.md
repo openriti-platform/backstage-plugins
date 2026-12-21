@@ -1,4 +1,4 @@
-# @openchoreo/cell-diagram
+# @openriti/cell-diagram
 
 ## 1.4.0-m.2
 

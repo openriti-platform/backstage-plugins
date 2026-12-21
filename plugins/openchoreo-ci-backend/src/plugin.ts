@@ -3,7 +3,7 @@ import {
   createBackendPlugin,
 } from '@backstage/backend-plugin-api';
 import { createRouter } from './router';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
 import { WorkflowService } from './services/WorkflowService';
 
 /**

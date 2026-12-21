@@ -2,8 +2,8 @@ import { Box, Typography } from '@material-ui/core';
 import PlayCircleOutlineIcon from '@material-ui/icons/PlayCircleOutline';
 import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card } from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { Card } from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 export const WorkflowOverviewCard = () => {

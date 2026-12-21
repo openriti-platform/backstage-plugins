@@ -8,8 +8,8 @@ import {
   parseEntityRef,
   RELATION_HAS_PART,
 } from '@backstage/catalog-model';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
-import { useReleaseLine } from '@openchoreo/backstage-plugin-react';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
+import { useReleaseLine } from '@openriti/backstage-plugin-react';
 
 /** URL parameter of the release line filter on observability views. */
 export const RELEASE_LINE_PARAM = 'releaseLine';

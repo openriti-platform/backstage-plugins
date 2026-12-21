@@ -21,8 +21,8 @@ import {
 import {
   isOpenChoreoManagedEntity,
   isOpenChoreoManagedOfKind,
-} from '@openchoreo/backstage-plugin-common';
-import { FeatureGate } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-common';
+import { FeatureGate } from '@openriti/backstage-plugin-react';
 import DeleteIcon from '@material-ui/icons/Delete';
 import EditIcon from '@material-ui/icons/Edit';
 import {
@@ -56,7 +56,7 @@ import {
   openChoreoFetchApiRef,
   openChoreoTokenApiRef,
   OpenChoreoScopedFetchApi,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 const openChoreoClientApi = ApiBlueprint.make({
   name: 'open-choreo-client',
@@ -160,7 +160,7 @@ const queryProvider = PluginWrapperBlueprint.make({
     defineParams({
       loader: async () => {
         const { OpenChoreoQueryProvider } = await import(
-          '@openchoreo/backstage-plugin-react'
+          '@openriti/backstage-plugin-react'
         );
         return { component: OpenChoreoQueryProvider };
       },
@@ -1187,7 +1187,7 @@ export const openChoreoPlugin = createFrontendPlugin({
 });
 
 /**
- * Default export for `@openchoreo/backstage-plugin/alpha`.
+ * Default export for `@openriti/backstage-plugin/alpha`.
  *
  * A feature loader rather than the plugin alone, so that the plugin arrives
  * together with the module it cannot function without. `openChoreoAppModule`

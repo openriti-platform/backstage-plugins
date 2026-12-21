@@ -4,7 +4,7 @@ import { RCATable } from './RCATable';
 
 // ---- Mock dependencies (own sibling components only) ----
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: ({ label }: any) => (
     <span data-testid="status-badge">{label}</span>
   ),

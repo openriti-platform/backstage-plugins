@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-openchoreo-observability-backend",
+  "name": "@openriti/backstage-plugin-openriti-observability-backend",
   "version": "1.4.0-m.3",
   "description": "Backstage backend plugin serving OpenRiti observability data: runtime logs, metrics, traces, alerts, audit logs, and cost insights.",
   "license": "Apache-2.0",
@@ -19,7 +19,7 @@
     "role": "backend-plugin",
     "pluginId": "openchoreo-observability-backend",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-openchoreo-observability-backend"
+      "@openriti/backstage-plugin-openriti-observability-backend"
     ]
   },
   "scripts": {
@@ -38,8 +38,8 @@
     "@backstage/errors": "^1.4.0",
     "@backstage/plugin-catalog-node": "^3.0.0",
     "@backstage/types": "^1.2.2",
-    "@openchoreo/openchoreo-auth": "workspace:^",
-    "@openchoreo/openchoreo-client-node": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
     "express": "4.22.3",
     "express-promise-router": "4.1.1",
     "zod": "3.25.76"

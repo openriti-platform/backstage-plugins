@@ -31,7 +31,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
 }));
 
 const mockUpdatePerm = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useProjectUpdatePermission: () => mockUpdatePerm(),
   DetailPageLayout: ({ title, subtitle, actions, children, onBack }: any) => (
     <div>
@@ -47,8 +47,8 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   RjsfForm: ({ onChange }: any) => (
     <button
       data-testid="rjsf-change"

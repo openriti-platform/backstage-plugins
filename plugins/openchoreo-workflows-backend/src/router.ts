@@ -7,7 +7,7 @@ import {
   createUserTokenMiddleware,
   getUserTokenFromRequest,
   createRequireAuthMiddleware,
-} from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-auth';
 
 export async function createRouter({
   workflowService,

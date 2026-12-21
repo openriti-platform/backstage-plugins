@@ -3,11 +3,11 @@ import { NotFoundError } from '@backstage/errors';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import type {
   ProjectResponse,
   DeploymentPipelineResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { transformProject, transformDeploymentPipeline } from '../transformers';
 
 export type ModelsProject = ProjectResponse;

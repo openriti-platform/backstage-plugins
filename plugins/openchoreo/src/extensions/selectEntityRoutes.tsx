@@ -1,6 +1,6 @@
 import type { Entity } from '@backstage/catalog-model';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { isOpenChoreoReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { isOpenChoreoReleaseLine } from '@openriti/backstage-plugin-common';
 import type { OpenChoreoRoute } from './OpenChoreoCatalogEntityPageContent';
 
 const SCORECARDS_TAB_ID = 'entity-content:tech-insights-scorecards';

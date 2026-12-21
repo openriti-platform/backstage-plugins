@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth
+# @openriti/backstage-plugin-auth-backend-module-openriti-auth
 
 Backstage auth backend module that adds **OpenRiti** as a sign-in provider.
 
@@ -13,11 +13,11 @@ Works with any OIDC-compliant IDP configured in OpenRiti.
 ## Installation
 
 ```bash
-yarn workspace backend add @openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth
+yarn workspace backend add @openriti/backstage-plugin-auth-backend-module-openriti-auth
 ```
 
 ```ts title="packages/backend/src/index.ts"
-import { OpenChoreoAuthModule } from '@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth';
+import { OpenChoreoAuthModule } from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
 
 backend.add(OpenChoreoAuthModule);
 ```

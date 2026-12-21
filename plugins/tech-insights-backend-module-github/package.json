@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-tech-insights-backend-module-github",
+  "name": "@openriti/backstage-plugin-tech-insights-backend-module-github",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Tech Insights fact retrievers for GitHub repositories.",

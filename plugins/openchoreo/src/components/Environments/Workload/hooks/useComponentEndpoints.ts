@@ -12,7 +12,7 @@ import {
   type EndpointExposureChoice,
   type EndpointExposures,
   type ExposableEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../../api/OpenChoreoClientApi';
 import { getErrorMessage } from '../../../../utils/errorUtils';
 import {

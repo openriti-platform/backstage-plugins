@@ -1,4 +1,4 @@
-import { makeColumnStyle } from '@openchoreo/backstage-plugin-react';
+import { makeColumnStyle } from '@openriti/backstage-plugin-react';
 
 /**
  * Flexbox column sizing shared by the audit table's header and its rows, so

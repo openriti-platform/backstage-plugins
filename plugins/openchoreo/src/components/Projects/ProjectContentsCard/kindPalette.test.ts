@@ -1,4 +1,4 @@
-import { lightTokens, darkTokens } from '@openchoreo/backstage-design-system';
+import { lightTokens, darkTokens } from '@openriti/backstage-design-system';
 import { getKindLabel, getKindPalette } from './kindPalette';
 
 describe('getKindLabel', () => {

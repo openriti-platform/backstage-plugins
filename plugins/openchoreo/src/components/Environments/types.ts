@@ -1,4 +1,4 @@
-import type { PendingAction } from '@openchoreo/backstage-plugin-react';
+import type { PendingAction } from '@openriti/backstage-plugin-react';
 import { useItemActionTracker } from '../../hooks';
 import { Notification } from '../../hooks/useNotification';
 import type { Environment } from './hooks/useEnvironmentData';
@@ -16,7 +16,7 @@ export type {
   PendingDeployAction,
   PendingPromoteAction,
   PendingAction,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 /**
  * View mode for the Environments component

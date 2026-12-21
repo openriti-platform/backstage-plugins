@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-openchoreo-ci-backend",
+  "name": "@openriti/backstage-plugin-openriti-ci-backend",
   "version": "1.4.0-m.3",
   "description": "Backstage backend plugin powering the OpenRiti CI tab: workflow runs, run details, and build triggering.",
   "license": "Apache-2.0",
@@ -19,7 +19,7 @@
     "role": "backend-plugin",
     "pluginId": "openchoreo-ci-backend",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-openchoreo-ci-backend"
+      "@openriti/backstage-plugin-openriti-ci-backend"
     ]
   },
   "scripts": {
@@ -35,9 +35,9 @@
     "@backstage/backend-defaults": "^0.19.0",
     "@backstage/backend-plugin-api": "^1.12.0",
     "@backstage/errors": "^1.4.0",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/openchoreo-auth": "workspace:^",
-    "@openchoreo/openchoreo-client-node": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
     "express": "4.22.3",
     "express-promise-router": "4.1.1"
   },

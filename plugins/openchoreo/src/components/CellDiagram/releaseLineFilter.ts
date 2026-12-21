@@ -1,8 +1,8 @@
 // Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Project } from '@openchoreo/cell-diagram';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
+import type { Project } from '@openriti/cell-diagram';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
 
 /**
  * The release lines a diagram shows, besides the main line: the pills of the nodes of

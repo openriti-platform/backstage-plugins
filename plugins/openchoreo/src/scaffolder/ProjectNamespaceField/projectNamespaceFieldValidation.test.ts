@@ -1,6 +1,6 @@
 // Keep the module import light: the component pulls in Backstage React APIs
 // and the openchoreo hook, none of which the pure validator needs.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useComponentCreateContextPermission: () => ({
     allowed: true,
     loading: false,

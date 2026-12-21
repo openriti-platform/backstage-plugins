@@ -10,8 +10,8 @@ import AddIcon from '@material-ui/icons/Add';
 import DeleteOutlineIcon from '@material-ui/icons/DeleteOutline';
 import EditOutlinedIcon from '@material-ui/icons/EditOutlined';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { MAX_ENDPOINT_BACKENDS } from '@openchoreo/backstage-plugin-common';
-import { useResourceDefinitionPermission } from '@openchoreo/backstage-plugin-react';
+import { MAX_ENDPOINT_BACKENDS } from '@openriti/backstage-plugin-common';
+import { useResourceDefinitionPermission } from '@openriti/backstage-plugin-react';
 import {
   EndpointBackendList,
   type EndpointBackend,

@@ -1,10 +1,10 @@
 import { useParams, useNavigate } from 'react-router-dom';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Content, Table, TableColumn, Link } from '@backstage/core-components';
 import { Alert, AlertTitle } from '@material-ui/lab';
 import { Box, Button, IconButton, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import PlayArrowIcon from '@material-ui/icons/PlayArrow';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';

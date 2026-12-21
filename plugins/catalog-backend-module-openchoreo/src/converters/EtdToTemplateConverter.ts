@@ -1,6 +1,6 @@
 import { Entity } from '@backstage/catalog-model';
 import { JSONSchema7 } from 'json-schema';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 /** Namespace for templates generated from cluster-scoped ClusterEndpointTypes. */
 const CLUSTER_TEMPLATE_NAMESPACE = 'openriti-cluster';

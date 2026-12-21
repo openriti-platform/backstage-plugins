@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 import {
   type AlertsFilters,
   ALERT_SEVERITIES,

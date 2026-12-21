@@ -1,6 +1,6 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { useApi } from '@backstage/core-plugin-api';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useSpanDetails } from './useSpanDetails';
 
 jest.mock('@backstage/core-plugin-api', () => {

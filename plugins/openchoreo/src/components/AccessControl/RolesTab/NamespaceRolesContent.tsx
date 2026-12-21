@@ -1,5 +1,5 @@
 import { useState, RefObject } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { createPortal } from 'react-dom';
 import {
   Typography,
@@ -15,8 +15,8 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import {
   useRolePermissions,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { isForbiddenError } from '../../../utils/errorUtils';
 import { useNamespaceRoles, NamespaceRole } from '../hooks';
 import type { RoleInput } from './RoleDialog';

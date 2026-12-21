@@ -51,7 +51,7 @@ render(<MyButton onClick={fn} />);
 
 - Your own hooks (`../../hooks`)
 - Sibling/child components (to isolate the unit under test)
-- External service plugins (`@openchoreo/backstage-plugin-react`)
+- External service plugins (`@openriti/backstage-plugin-react`)
 
 **Do NOT mock:**
 

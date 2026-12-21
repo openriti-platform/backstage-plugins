@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoReleaseBindingReadPermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoReleaseBindingReadPermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useReleaseBindingPermission hook.

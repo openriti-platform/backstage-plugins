@@ -1,5 +1,5 @@
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import type { ActionInfo } from '../../../api/OpenChoreoClientApi';
 

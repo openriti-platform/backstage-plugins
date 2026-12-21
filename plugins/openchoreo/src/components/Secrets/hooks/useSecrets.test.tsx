@@ -1,6 +1,6 @@
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { ResponseError } from '@backstage/errors';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useSecrets } from './useSecrets';
 import {
   openChoreoClientApiRef,

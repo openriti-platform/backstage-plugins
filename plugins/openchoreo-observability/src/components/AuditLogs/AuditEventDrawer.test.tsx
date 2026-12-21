@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { AuditEventDrawer } from './AuditEventDrawer';
 import { AuditLogRecord } from './types';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   JsonViewer: () => <div data-testid="json-viewer" />,
 }));
 
@@ -11,7 +11,7 @@ const record: AuditLogRecord = {
   schema_version: '1.0',
   event_id: 'e-1',
   event_time: '2026-09-03T10:00:00.000Z',
-  actor: { type: 'user', id: 'dilani@openchoreo.dev' },
+  actor: { type: 'user', id: 'dilani@openriti.dev' },
   action: 'create_project',
   category: 'management',
   result: 'denied',
@@ -32,12 +32,12 @@ describe('AuditEventDrawer', () => {
     render(<AuditEventDrawer {...defaults} onAddToken={onAddToken} />);
 
     await userEvent.click(
-      screen.getByTitle('Filter by actor.id:dilani@openchoreo.dev'),
+      screen.getByTitle('Filter by actor.id:dilani@openriti.dev'),
     );
 
     expect(onAddToken).toHaveBeenCalledWith(
       'actor.id',
-      'dilani@openchoreo.dev',
+      'dilani@openriti.dev',
     );
   });
 

@@ -14,7 +14,7 @@ import ShowChartIcon from '@material-ui/icons/ShowChart';
 import AccountTreeIcon from '@material-ui/icons/AccountTree';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { FormattedText } from '../FormattedText';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 
 type RootCause = AIRCAAgentComponents['schemas']['RootCause'];
 type Finding = AIRCAAgentComponents['schemas']['Finding'];

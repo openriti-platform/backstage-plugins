@@ -10,7 +10,7 @@ import {
 import type {
   ModelsBuild,
   WorkloadResource,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useWorkloadChanges,
   type WorkloadChanges,

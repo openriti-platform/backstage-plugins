@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-ci
+# @openriti/backstage-plugin-openriti-ci
 
 Backstage frontend plugin that adds the **Build** tab to OpenRiti component pages:
 workflow and build runs, per-step status and logs, and manual build triggering.
@@ -6,17 +6,17 @@ workflow and build runs, per-step status and logs, and manual build triggering.
 ![Build from the portal](https://openriti.dev/img/explore/backstage-powered-developer-portal/build-from-the-portal.png)
 
 This is an optional add-on to the OpenRiti **Core** install
-([`@openchoreo/backstage-plugin`](https://www.npmjs.com/package/@openchoreo/backstage-plugin)),
+([`@openriti/backstage-plugin`](https://www.npmjs.com/package/@openriti/backstage-plugin)),
 and needs the OpenRiti build plane deployed in your cluster
 (`./install.sh --with-build` on the k3d quick start).
 
 ## Installation
 
 ```bash
-yarn workspace app add @openchoreo/backstage-plugin-openchoreo-ci
+yarn workspace app add @openriti/backstage-plugin-openriti-ci
 yarn workspace backend add \
-  @openchoreo/backstage-plugin-openchoreo-ci-backend \
-  @openchoreo/backstage-plugin-openchoreo-workflows-backend
+  @openriti/backstage-plugin-openriti-ci-backend \
+  @openriti/backstage-plugin-openriti-workflows-backend
 ```
 
 Both backends are required. The tab triggers builds through the CI backend, but reads

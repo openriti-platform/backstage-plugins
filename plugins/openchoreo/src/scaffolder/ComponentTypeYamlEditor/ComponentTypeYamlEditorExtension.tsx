@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { FieldExtensionComponentProps } from '@backstage/plugin-scaffolder-react';
 import type { FieldValidation } from '@rjsf/utils';
-import { YamlEditor } from '@openchoreo/backstage-plugin-react';
+import { YamlEditor } from '@openriti/backstage-plugin-react';
 import YAML from 'yaml';
 import { useStyles } from './styles';
 

@@ -17,7 +17,7 @@ import {
 import {
   RELATION_DEPLOYS_TO,
   RELATION_DEPLOYED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Type guard to check if an entity is a DeploymentPipeline

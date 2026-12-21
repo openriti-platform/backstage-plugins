@@ -1,4 +1,4 @@
-import { makeColumnStyle } from '@openchoreo/backstage-plugin-react';
+import { makeColumnStyle } from '@openriti/backstage-plugin-react';
 import { PlatformLogField } from './types';
 
 /**

@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import { mockComponentEntity } from '@openriti/test-utils';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { DeployReleasePanel } from './DeployReleasePanel';
 
 // Keep the dropdown out of these tests — it has its own coverage in

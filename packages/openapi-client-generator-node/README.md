@@ -16,7 +16,7 @@ A generic, reusable OpenAPI client generator for Backstage plugins. This package
 Add this package as a dev dependency to your plugin:
 
 ```bash
-yarn workspace @your-org/your-plugin-node add --dev @openchoreo/openapi-client-generator-node
+yarn workspace @your-org/your-plugin-node add --dev @openriti/openapi-client-generator-node
 ```
 
 ## Usage
@@ -56,7 +56,7 @@ In your `package.json`, add a script to generate clients:
 ```json
 {
   "scripts": {
-    "generate:clients": "bash node_modules/@openchoreo/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json",
+    "generate:clients": "bash node_modules/@openriti/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json",
     "clean:generated": "rimraf src/generated src/version.ts"
   }
 }

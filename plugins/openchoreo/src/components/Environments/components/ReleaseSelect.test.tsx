@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { ReleaseSelect } from './ReleaseSelect';
 
 const makeRelease = (

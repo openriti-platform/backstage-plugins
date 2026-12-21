@@ -5,7 +5,7 @@ import {
   requireApiResponse,
   fetchAllPages,
   getDescription,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   isMainReleaseLine,
   toStoredReleaseLine,
@@ -14,7 +14,7 @@ import {
   type ComponentTraitRequest,
   type ReleaseLineSummary,
   type ReleaseLineResource,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { transformComponent } from '../transformers';
 
 export type ModelsCompleteComponent = ComponentResponse;

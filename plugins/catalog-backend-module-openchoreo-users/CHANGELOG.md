@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users
+# @openriti/backstage-plugin-catalog-backend-module-openriti-users
 
 ## 1.4.0-m.1
 

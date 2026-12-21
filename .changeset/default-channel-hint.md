@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Explain the default notification channel rule in the portal.

@@ -3,7 +3,7 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { AuthzProfileCache } from './AuthzProfileCache';
 import type { UserCapabilitiesResponse, OpenChoreoScope } from './types';
 import { parseCapabilityPath } from '../utils/pathUtils';

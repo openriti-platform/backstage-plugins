@@ -2,7 +2,7 @@ import { Box, Typography } from '@material-ui/core';
 import ArrowForwardIcon from '@material-ui/icons/ArrowForward';
 import TimelineIcon from '@material-ui/icons/Timeline';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card } from '@openchoreo/backstage-design-system';
+import { Card } from '@openriti/backstage-design-system';
 import { useDeploymentPipelineOverviewStyles } from './styles';
 
 export const PromotionPathsCard = () => {

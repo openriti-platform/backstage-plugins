@@ -1,6 +1,6 @@
 import { Box, Typography, makeStyles } from '@material-ui/core';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card } from '@openchoreo/backstage-design-system';
+import { Card } from '@openriti/backstage-design-system';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 const useStyles = makeStyles({

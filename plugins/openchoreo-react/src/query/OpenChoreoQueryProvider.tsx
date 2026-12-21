@@ -24,7 +24,7 @@ const UserScopeContext = createContext<string | undefined>(undefined);
  * simply re-keys (one refetch) once the real user is known — it never lands in
  * a different user's scope.
  */
-const PENDING_USER = '@openchoreo/pending-user';
+const PENDING_USER = '@openriti/pending-user';
 
 /**
  * Returns a function that namespaces a caller's query key with the signed-in

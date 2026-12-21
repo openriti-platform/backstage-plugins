@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { useEnvironmentActions } from './useEnvironmentActions';
 import type { ItemActionTracker } from '../types';
 

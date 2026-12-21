@@ -1,4 +1,4 @@
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 
 /** Map from releaseName → list of environment names where it is currently bound. */
 export type ReleaseDeployments = Record<string, string[]>;

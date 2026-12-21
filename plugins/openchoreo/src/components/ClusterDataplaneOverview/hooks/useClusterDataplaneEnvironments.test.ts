@@ -1,8 +1,8 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { createQueryWrapper } from '@openriti/test-utils';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useClusterDataplaneEnvironments } from './useClusterDataplaneEnvironments';
 
 const dataplaneEntity: Entity = {

@@ -1,6 +1,6 @@
 import { configApiRef, useApi } from '@backstage/core-plugin-api';
 import { useMemo } from 'react';
-import type { OpenChoreoFeatures } from '@openchoreo/backstage-plugin-common';
+import type { OpenChoreoFeatures } from '@openriti/backstage-plugin-common';
 
 /**
  * Default feature configuration when no config is provided.

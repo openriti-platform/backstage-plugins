@@ -2,7 +2,7 @@ import type { FC, ReactNode } from 'react';
 import { Box, Button } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import AddIcon from '@material-ui/icons/Add';
-import type { WorkloadEndpoint } from '@openchoreo/backstage-plugin-common';
+import type { WorkloadEndpoint } from '@openriti/backstage-plugin-common';
 import { EndpointEditor, type EndpointEditorProps } from '../EndpointEditor';
 import type { UseEndpointEditBufferResult } from '../../hooks/useEndpointEditBuffer';
 

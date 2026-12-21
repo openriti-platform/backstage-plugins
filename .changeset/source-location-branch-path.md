@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': patch
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': patch
 ---
 
 Synced Components hosted on GitHub or GitLab now carry

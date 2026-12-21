@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import type {
   DynamicCheck,
   FactSchema,
-} from '@openchoreo/backstage-plugin-tech-insights-scorecards';
+} from '@openriti/backstage-plugin-tech-insights-scorecards';
 import {
   EditCheckWithAiButton,
   NewCheckLauncher,
@@ -19,13 +19,13 @@ jest.mock('@backstage/core-plugin-api', () => ({
   createApiRef: (config: { id: string }) => ({ id: config.id }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useAssistantEnabled: () => holder.enabled,
 }));
 
 // Only factFieldsOf is used at runtime; keep the scorecards package (and
 // its UI) out of this test.
-jest.mock('@openchoreo/backstage-plugin-tech-insights-scorecards', () => ({
+jest.mock('@openriti/backstage-plugin-tech-insights-scorecards', () => ({
   factFieldsOf: (schema: Record<string, unknown>) =>
     Object.entries(schema)
       .filter(([key]) => !['id', 'version', 'entityFilter'].includes(key))

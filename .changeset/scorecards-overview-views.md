@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-scorecards': minor
+'@openriti/backstage-plugin-tech-insights-scorecards': minor
 ---
 
 Add the Scorecards overview and entity views. The Scorecards page opens with

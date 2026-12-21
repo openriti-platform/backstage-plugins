@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { EnvironmentMultiSelect } from './EnvironmentMultiSelect';
-import type { Environment } from '@openchoreo/backstage-plugin-react';
+import type { Environment } from '@openriti/backstage-plugin-react';
 
 const environments: Environment[] = [
   { name: 'dev', namespace: 'default', displayName: 'Development' },

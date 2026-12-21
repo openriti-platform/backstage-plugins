@@ -7,7 +7,7 @@ import {
   getSpanStatusCode,
   isSpanError,
 } from './utils';
-import { calculateTimeRange } from '@openchoreo/backstage-plugin-react';
+import { calculateTimeRange } from '@openriti/backstage-plugin-react';
 
 // ---- Tests ----
 

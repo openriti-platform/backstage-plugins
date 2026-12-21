@@ -1,4 +1,4 @@
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
 import type { WirelogEndpoint, WirelogFlow, WirelogL4 } from './types';
 
 const OPENCHOREO_LABEL_PREFIX = 'openriti.dev/';

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { ChangesPreview } from './ChangesPreview';
-import type { Change } from '@openchoreo/backstage-plugin-react';
+import type { Change } from '@openriti/backstage-plugin-react';
 
 // ---- Tests ----
 

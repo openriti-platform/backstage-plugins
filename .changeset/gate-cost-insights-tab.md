@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-openriti-observability': minor
 ---
 
 Put Cost Insights behind the `openchoreo.features.costInsights` feature flag,

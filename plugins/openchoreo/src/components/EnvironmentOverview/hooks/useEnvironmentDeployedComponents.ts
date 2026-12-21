@@ -1,10 +1,10 @@
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import {
   CHOREO_ANNOTATIONS,
   toStoredReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   openChoreoClientApiRef,
   ReleaseBinding,

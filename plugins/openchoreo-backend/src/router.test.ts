@@ -3,9 +3,9 @@ import { mockErrorHandler } from '@backstage/backend-test-utils';
 import express from 'express';
 import request from 'supertest';
 import { createRouter } from './router';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
 
-jest.mock('@openchoreo/openchoreo-auth', () => ({
+jest.mock('@openriti/openriti-auth', () => ({
   createUserTokenMiddleware: jest.fn(
     () => (_req: any, _res: any, next: any) => next(),
   ),

@@ -2,7 +2,7 @@ import { useState, useCallback, useMemo } from 'react';
 import EditIcon from '@material-ui/icons/Edit';
 import { IconComponent } from '@backstage/core-plugin-api';
 import { Entity } from '@backstage/catalog-model';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { EditAnnotationsDialog } from './EditAnnotationsDialog';
 
 interface ExtraContextMenuItem {

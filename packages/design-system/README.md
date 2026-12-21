@@ -1,11 +1,11 @@
-# @openchoreo/backstage-design-system
+# @openriti/backstage-design-system
 
 The shared design system behind the OpenRiti Backstage plugins and the OpenRiti
 Portal: the Backstage theme, design tokens, icons, and the UI primitives the plugins
 build on.
 
 You do not normally install this yourself: it is an ordinary dependency of the
-OpenRiti frontend plugins, so adding `@openchoreo/backstage-plugin` brings it along.
+OpenRiti frontend plugins, so adding `@openriti/backstage-plugin` brings it along.
 Add it directly only if you import the theme or components into your own code.
 
 ## What's in here
@@ -13,7 +13,7 @@ Add it directly only if you import the theme or components into your own code.
 - `openChoreoTheme` / `openChoreoDarkTheme` — the prebuilt Backstage themes, and
   `buildOpenChoreoTheme` to build one from your own tokens.
 - `appThemes` — the same two themes as `AppTheme` entries, ready for
-  `ThemeBlueprint`. `@openchoreo/backstage-plugin` already registers these, so an
+  `ThemeBlueprint`. `@openriti/backstage-plugin` already registers these, so an
   app that installs the plugins gets them without touching this package.
 - `lightTokens` / `darkTokens` / `useChoreoTokens` — the design tokens, including
   the extended set (graph, entity-kind palettes) that MUI's theme has no slot for.
@@ -25,7 +25,7 @@ Add it directly only if you import the theme or components into your own code.
 ## Installation
 
 ```bash
-yarn workspace app add @openchoreo/backstage-design-system
+yarn workspace app add @openriti/backstage-design-system
 ```
 
 **Full setup instructions**:

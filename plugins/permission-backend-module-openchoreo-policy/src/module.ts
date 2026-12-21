@@ -7,7 +7,7 @@ import {
   PolicyDecision,
 } from '@backstage/plugin-permission-common';
 import { catalogServiceRef } from '@backstage/plugin-catalog-node';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
 import { OpenChoreoPermissionPolicy } from './policy';
 import { AuthzProfileService, AuthzProfileCache } from './services';
 import { createRouter } from './router';
@@ -35,7 +35,7 @@ class AllowAllPolicy implements PermissionPolicy {
  *
  * const backend = createBackend();
  * backend.add(import('@backstage/plugin-permission-backend'));
- * backend.add(import('@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy'));
+ * backend.add(import('@openriti/backstage-plugin-permission-backend-module-openriti-policy'));
  * backend.start();
  * ```
  *

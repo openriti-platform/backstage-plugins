@@ -7,7 +7,7 @@ import { Entity } from '@backstage/catalog-model';
 import {
   OPENCHOREO_RESOURCE_TYPE_NAMESPACED_RESOURCE,
   CHOREO_ANNOTATIONS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { parseCapabilityPath } from '../utils/pathUtils';
 
 /**

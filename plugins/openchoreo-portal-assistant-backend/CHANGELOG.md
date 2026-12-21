@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-portal-assistant-backend
+# @openriti/backstage-plugin-openriti-portal-assistant-backend
 
 ## 1.3.0
 

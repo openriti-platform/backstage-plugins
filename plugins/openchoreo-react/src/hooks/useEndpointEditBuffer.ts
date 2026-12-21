@@ -2,7 +2,7 @@ import { useState, useCallback } from 'react';
 import {
   endpointProtocol,
   type WorkloadEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /** Tracks which endpoint row is currently being edited */
 export interface EndpointEditingRowState {

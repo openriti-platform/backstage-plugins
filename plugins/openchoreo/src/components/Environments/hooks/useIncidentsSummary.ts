@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { useApiHolder, createApiRef } from '@backstage/core-plugin-api';
 import { stringifyEntityRef } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import type { Environment } from './useEnvironmentData';
 
 interface ObservabilityIncidentsApi {
@@ -48,7 +48,7 @@ export function useIncidentsSummary(
   environments: Environment[],
 ): Map<string, IncidentsSummary> {
   const { entity } = useEntity();
-  // Observability is optional. When @openchoreo/backstage-plugin-openchoreo-observability
+  // Observability is optional. When @openriti/backstage-plugin-openriti-observability
   // is not installed in the host app, no API factory is registered for this ref and
   // `useApi()` would throw NotImplementedError. `useApiHolder().get()` returns undefined
   // instead, letting the Deploy tab render without incident chips.

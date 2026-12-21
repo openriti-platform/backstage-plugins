@@ -1,4 +1,4 @@
-# @openchoreo/create-portal
+# @openriti/create-portal
 
 ## 1.4.0-m.3
 

@@ -14,11 +14,11 @@ import FileCopyOutlinedIcon from '@material-ui/icons/FileCopyOutlined';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import { useNavigate } from 'react-router-dom';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
+import { StatusBadge } from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   useProjectUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useNotification } from '../../hooks';
 import type { ProjectEnvironment } from '../../api/OpenChoreoClientApi';
 import { useProjectEnvironmentDetailPanelStyles } from './styles';

@@ -18,7 +18,7 @@ jest.mock('../../hooks/useSelectedReleaseLine', () => ({
 
 const mockUseWirelogsPermission = jest.fn();
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   __esModule: true,
   useWirelogsPermission: (...args: any[]) => mockUseWirelogsPermission(...args),
   ForbiddenState: ({ message, variant }: any) => (
@@ -54,7 +54,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   CHOREO_ANNOTATIONS: { COMPONENT: 'openchoreo.io/component' },
 }));
 

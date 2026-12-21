@@ -2,11 +2,11 @@ import { Entity } from '@backstage/catalog-model';
 import {
   getAnnotation,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   CHOREO_ANNOTATIONS,
   MAIN_RELEASE_LINE,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   WorkloadDependency,
   WorkloadEndpoint,

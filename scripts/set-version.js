@@ -14,7 +14,7 @@
  * check passes and the git tag / npm publish use the milestone identifier the
  * operator chose.
  *
- * Only the top-level `version` field is rewritten. Internal @openchoreo/* deps
+ * Only the top-level `version` field is rewritten. Internal @openriti/* deps
  * use `workspace:^`, which `changeset version` never rewrites and which Yarn
  * resolves to concrete versions at publish time, so dependency specifiers are
  * left untouched — with a defensive rewrite for any non-workspace internal pin
@@ -69,7 +69,7 @@ function findPackageJsonFiles() {
 
 /**
  * Rewrite the topmost changelog section to `<version>`: its `## ` heading and
- * the `@openchoreo/*@x.y.z` lines under "Updated dependencies".
+ * the `@openriti/*@x.y.z` lines under "Updated dependencies".
  * Returns the new content, or null if there is nothing to change.
  */
 function rewriteTopSection(content, version) {
@@ -84,7 +84,7 @@ function rewriteTopSection(content, version) {
   const body = content
     .slice(bodyStart, bodyEnd)
     .replace(
-      /^([ \t]*- @openchoreo\/[^@\s]+@)\d+\.\d+\.\d+\S*$/gm,
+      /^([ \t]*- @openriti\/[^@\s]+@)\d+\.\d+\.\d+\S*$/gm,
       `$1${version}`,
     );
 
@@ -155,13 +155,13 @@ function main() {
       dirty = true;
     }
 
-    // Defensive: rewrite any internal @openchoreo/* dep that pins a concrete
+    // Defensive: rewrite any internal @openriti/* dep that pins a concrete
     // version (NOT workspace:/link:) to ^VERSION. No-op today (all workspace:^).
     for (const field of DEP_FIELDS) {
       const deps = pkg[field];
       if (!deps) continue;
       for (const [name, range] of Object.entries(deps)) {
-        if (!name.startsWith('@openchoreo/')) continue;
+        if (!name.startsWith('@openriti/')) continue;
         if (range.startsWith('workspace:') || range.startsWith('link:'))
           continue;
         const next = `^${VERSION}`;

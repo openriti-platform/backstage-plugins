@@ -10,7 +10,7 @@ import {
   Typography,
   CircularProgress,
 } from '@material-ui/core';
-import { SkeletonRows } from '@openchoreo/backstage-plugin-react';
+import { SkeletonRows } from '@openriti/backstage-plugin-react';
 import type { IncidentSummary } from '../../types';
 import { useLogsTableStyles } from '../RuntimeLogs/styles';
 import { IncidentRow } from './IncidentRow';

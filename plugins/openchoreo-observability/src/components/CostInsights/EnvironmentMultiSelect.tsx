@@ -11,8 +11,8 @@ import {
   makeStyles,
 } from '@material-ui/core';
 import ArrowDropDownIcon from '@material-ui/icons/ArrowDropDown';
-import { Skeleton } from '@openchoreo/backstage-design-system';
-import type { Environment } from '@openchoreo/backstage-plugin-react';
+import { Skeleton } from '@openriti/backstage-design-system';
+import type { Environment } from '@openriti/backstage-plugin-react';
 
 export interface EnvironmentMultiSelectProps {
   environments: Environment[];

@@ -3,8 +3,8 @@ import { Box, Grid, Typography } from '@material-ui/core';
 import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import {
   isClusterScopedKind,

@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': patch
+'@openriti/backstage-plugin-openriti-observability': patch
 ---
 
 Move the environment filter on Delivery Insights from the end of the filter bar

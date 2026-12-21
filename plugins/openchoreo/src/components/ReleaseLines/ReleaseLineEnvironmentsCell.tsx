@@ -4,7 +4,7 @@ import Tooltip from '@material-ui/core/Tooltip';
 import Typography from '@material-ui/core/Typography';
 import CheckCircleIcon from '@material-ui/icons/CheckCircleOutlined';
 import WarningIcon from '@material-ui/icons/ReportProblemOutlined';
-import type { ReleaseLineEnvironmentSummary } from '@openchoreo/backstage-plugin-common';
+import type { ReleaseLineEnvironmentSummary } from '@openriti/backstage-plugin-common';
 import { useProjectContentsCardStyles } from '../Projects/ProjectContentsCard/styles';
 
 const MAX_VISIBLE_CHIPS = 3;

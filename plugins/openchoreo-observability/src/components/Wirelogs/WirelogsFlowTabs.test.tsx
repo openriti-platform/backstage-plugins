@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { WirelogsFlowTabs, copyText } from './WirelogsFlowTabs';
 import type { WirelogFlow } from './types';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   JsonViewer: ({ value }: any) => (
     <pre data-testid="json-viewer">{JSON.stringify(value)}</pre>
   ),

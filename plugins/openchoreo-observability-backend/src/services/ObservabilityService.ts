@@ -8,7 +8,7 @@ import { Expand } from '@backstage/types';
 import {
   createOpenChoreoApiClient,
   ObservabilityUrlResolver,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 /**
  * Error thrown when observability is not configured for a component

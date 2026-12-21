@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import type { WorkloadResource } from '@openchoreo/backstage-plugin-common';
+import type { WorkloadResource } from '@openriti/backstage-plugin-common';
 import { useWorkloadChanges } from './useWorkloadChanges';
 
 function buildWorkload(spec: Record<string, unknown>): WorkloadResource {

@@ -8,7 +8,7 @@ import {
 } from 'react';
 import Box from '@material-ui/core/Box';
 import { makeStyles } from '@material-ui/core/styles';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import type { GraphViewBox, GraphViewport } from '../../hooks/useGraphZoom';
 
 const MINIMAP_WIDTH = 200;

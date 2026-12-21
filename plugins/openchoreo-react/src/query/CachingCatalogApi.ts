@@ -37,7 +37,7 @@ import { queryClient } from './queryClient';
 export type GetUserRef = () => Promise<string | undefined>;
 
 /** Matches {@link OpenChoreoQueryProvider}'s sentinel for the pre-identity window. */
-const PENDING_USER = '@openchoreo/pending-user';
+const PENDING_USER = '@openriti/pending-user';
 
 /**
  * Freshness window for cached catalog reads.

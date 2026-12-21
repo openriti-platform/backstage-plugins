@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-design-system': minor
-'@openchoreo/backstage-plugin': minor
+'@openriti/backstage-design-system': minor
+'@openriti/backstage-plugin': minor
 ---
 
 Ship the OpenChoreo light and dark themes to every host that installs the

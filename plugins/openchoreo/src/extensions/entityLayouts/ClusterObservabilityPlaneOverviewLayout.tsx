@@ -3,7 +3,7 @@ import type { EntityContentLayoutProps } from '@backstage/plugin-catalog-react/a
 import {
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   ClusterObservabilityPlaneStatusCard,
   ClusterObservabilityPlaneLinkedPlanesCard,

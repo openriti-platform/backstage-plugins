@@ -2,8 +2,8 @@ import { createEndpointAction } from './endpoint';
 
 const mockPOST = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     POST: mockPOST,
     GET: jest.fn(),
@@ -13,7 +13,7 @@ jest.mock('@openchoreo/openchoreo-client-node', () => ({
 }));
 
 const mockTranslate = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-catalog-backend-module', () => ({
+jest.mock('@openriti/backstage-plugin-catalog-backend-module', () => ({
   translateEndpointToEntities: (...args: any[]) => mockTranslate(...args),
 }));
 

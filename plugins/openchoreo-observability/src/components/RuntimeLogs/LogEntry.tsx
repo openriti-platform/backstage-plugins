@@ -12,7 +12,7 @@ import { Link } from '@backstage/core-components';
 import {
   MAIN_RELEASE_LINE,
   toStoredReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { LogEntry as LogEntryType, LogEntryField } from './types';
 import { useLogEntryStyles } from './styles';
 import { getColumnStyle } from './columns';

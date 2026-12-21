@@ -2,11 +2,11 @@ import { useApi } from '@backstage/core-plugin-api';
 import { Entity } from '@backstage/catalog-model';
 import { observabilityApiRef } from '../api/ObservabilityApi';
 import { LogEntry } from '../components/RuntimeLogs/types';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   calculateTimeRange,
   useOpenChoreoInfiniteQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   componentDefaultReleaseLine,
   useSelectedReleaseLine,

@@ -4,11 +4,11 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   fetchAllPages,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   isSameReleaseLine,
   type WorkloadResource,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { scopedName } from '../releaseLineNames';
 
 export class WorkloadInfoService implements WorkloadService {

@@ -1,10 +1,10 @@
 import type { FC } from 'react';
 import { Box, Typography, Button } from '@material-ui/core';
 import DeleteIcon from '@material-ui/icons/Delete';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
 import { makeStyles } from '@material-ui/core/styles';
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 
 const useStyles = makeStyles(theme => ({
   container: {

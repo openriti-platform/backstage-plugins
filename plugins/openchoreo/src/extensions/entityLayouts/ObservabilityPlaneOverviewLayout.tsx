@@ -4,7 +4,7 @@ import { RELATION_PART_OF, RELATION_HAS_PART } from '@backstage/catalog-model';
 import {
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   ObservabilityPlaneStatusCard,
   ObservabilityPlaneLinkedPlanesCard,

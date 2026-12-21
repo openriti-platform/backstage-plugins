@@ -1,11 +1,11 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-scaffolder-backend-module': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
-'@openchoreo/backstage-portal-app': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-scaffolder-backend-module': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
+'@openriti/backstage-portal-app': minor
 ---
 
 Create Endpoints from a project. The project's Create button has a Create

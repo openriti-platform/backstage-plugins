@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Box, Typography } from '@material-ui/core';
 
@@ -8,11 +8,11 @@ import {
   useRcaPermission,
   ForbiddenState,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useRCAReport, useFilters } from '../../hooks';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { RCAReportView } from './RCAReport/RCAReportView';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
 import { rcaAgentApiRef } from '../../api/RCAAgentApi';

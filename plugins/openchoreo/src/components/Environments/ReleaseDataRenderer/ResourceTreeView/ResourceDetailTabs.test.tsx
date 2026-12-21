@@ -22,7 +22,7 @@ jest.mock('./ResourcePodTerminalViewer', () => ({
     />
   ),
 }));
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   YamlViewer: ({ value }: { value: string }) => <pre>{value}</pre>,
 }));
 

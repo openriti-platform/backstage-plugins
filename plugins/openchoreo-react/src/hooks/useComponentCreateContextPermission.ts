@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
 import { openChoreoFetchApiRef } from '../api/openChoreoFetchApi';
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoComponentCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoComponentCreatePermission } from '@openriti/backstage-plugin-common';
 import { useAuthzEnabled } from './useOpenChoreoFeatures';
 
 /**

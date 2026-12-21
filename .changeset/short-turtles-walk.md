@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-react': patch
+'@openriti/backstage-plugin-react': patch
 ---
 
 Fix the flaky `useOpenChoreoCache` invalidate test. The test client's `gcTime: 0`

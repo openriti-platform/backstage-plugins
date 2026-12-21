@@ -16,9 +16,9 @@
  *      differ from the monorepo (App.tsx without the assistant, README,
  *      upgrade anchor).
  *
- * Version pinning: every `workspace:^` dependency on an `@openchoreo/*`
+ * Version pinning: every `workspace:^` dependency on an `@openriti/*`
  * package becomes `<create-portal's own version>`, and a root `resolutions`
- * block pins every public `@openchoreo/*` package to that version. The
+ * block pins every public `@openriti/*` package to that version. The
  * published packages depend on each other with `^` ranges, so without the
  * resolutions an older CLI would install a newer release's packages. One
  * version is correct because the release process (scripts/set-version.js)
@@ -37,7 +37,7 @@ const REPO_ROOT = path.resolve(PKG_DIR, '../..');
 const TEMPLATES_SRC = path.join(PKG_DIR, 'templates-src');
 
 const ASSISTANT_PACKAGE_PREFIX =
-  '@openchoreo/backstage-plugin-openchoreo-portal-assistant';
+  '@openriti/backstage-plugin-openriti-portal-assistant';
 // Marks monorepo-only blocks (the private assistant's wiring and config) that
 // the generator cuts from the scaffold. Written as a `//` or `#` comment.
 const STRIP_START = 'portal-template:strip-start';
@@ -53,7 +53,7 @@ function stripMarkedBlocks(text) {
 }
 
 // The CLI itself is never a dependency of the scaffold.
-const CLI_PACKAGE = '@openchoreo/create-portal';
+const CLI_PACKAGE = '@openriti/create-portal';
 
 // Packages a portal needs to replace a portal extension with a frontend
 // module. The scaffold's app depends on them at the ranges portal-app uses, so
@@ -259,7 +259,7 @@ function generateTemplate({
   // release was built and tested with, instead of whatever is newest on the
   // registry that day (a broken upstream publish would otherwise break every
   // fresh scaffold). Yarn prunes the monorepo-only entries on first install
-  // and resolves the published @openchoreo/* packages from the registry.
+  // and resolves the published @openriti/* packages from the registry.
   //
   // Workspace entries are dropped: they describe the monorepo's own packages
   // (including private ones), and Yarn regenerates the scaffold's workspace
@@ -341,7 +341,7 @@ function generateTemplate({
     toJson(templateRoot),
   );
 
-  // Workspace manifests with pinned @openchoreo/* versions.
+  // Workspace manifests with pinned @openriti/* versions.
   const appManifest = transformPackageManifest(
     readJson(path.join(appDir, 'package.json')),
     workspaceIndex,
@@ -401,7 +401,7 @@ function generateTemplate({
   // live file so a yarn version bump flows through automatically.
   //
   // The monorepo age-gates freshly published npm versions
-  // (npmMinimalAgeGate), but the scaffold pins @openchoreo/* versions
+  // (npmMinimalAgeGate), but the scaffold pins @openriti/* versions
   // published the same day as the CLI — pre-approve the scope so a
   // release-day `yarn install` (and the release workflow's scaffold smoke
   // test, minutes after publish) isn't refused. Every other dependency
@@ -412,16 +412,16 @@ function generateTemplate({
   if (/^npmPreapprovedPackages:$/m.test(yarnrc)) {
     yarnrc = yarnrc.replace(
       /^npmPreapprovedPackages:$/m,
-      `npmPreapprovedPackages:\n  - '@openchoreo/*'`,
+      `npmPreapprovedPackages:\n  - '@openriti/*'`,
     );
   } else if (yarnrc.includes('npmMinimalAgeGate')) {
-    yarnrc += `\n\nnpmPreapprovedPackages:\n  - '@openchoreo/*'`;
+    yarnrc += `\n\nnpmPreapprovedPackages:\n  - '@openriti/*'`;
   }
   writeFileEnsured(
     path.join(outputDir, '.yarnrc.yml.hbs'),
     `${yarnrc}\n\n` +
       `npmScopes:\n` +
-      `  openchoreo:\n` +
+      `  openriti:\n` +
       // Triple braces: handlebars would HTML-escape `&` in a query string.
       `    npmRegistryServer: '{{{registry}}}'\n` +
       // Only rendered for a plain-http --registry, which Yarn otherwise refuses.

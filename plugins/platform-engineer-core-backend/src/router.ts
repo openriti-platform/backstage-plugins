@@ -5,7 +5,7 @@ import {
   OpenChoreoTokenService,
   createUserTokenMiddleware,
   getUserTokenFromRequest,
-} from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-auth';
 
 export interface RouterOptions {
   platformEnvironmentService: PlatformEnvironmentInfoService;

@@ -22,7 +22,7 @@ jest.mock('@backstage/core-plugin-api', () => ({
   useApi: () => ({ warmup: (...args: unknown[]) => holder.warmup(...args) }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useAssistantEnabled: () => holder.enabled,
 }));
 

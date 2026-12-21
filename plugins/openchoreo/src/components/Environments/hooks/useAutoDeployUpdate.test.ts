@@ -1,12 +1,12 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { useAutoDeployUpdate } from './useAutoDeployUpdate';
 
 let mockReleaseLine: string | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useReleaseLine: () => ({ releaseLine: mockReleaseLine }),
 }));
 

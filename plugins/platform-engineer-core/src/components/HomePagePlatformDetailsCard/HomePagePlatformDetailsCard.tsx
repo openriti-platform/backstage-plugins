@@ -1,9 +1,9 @@
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { PlatformDetailsCard } from '../PlatformDetailsCard';
 import { fetchDataplanesWithEnvironmentsAndComponents } from '../../api/dataplanesWithEnvironmentsAndComponents';
 import {
@@ -12,8 +12,8 @@ import {
   ObservabilityPlane,
 } from '../../types';
 import { Box, Grid } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
-import { ErrorState } from '@openchoreo/backstage-plugin-react';
+import { Skeleton } from '@openriti/backstage-design-system';
+import { ErrorState } from '@openriti/backstage-plugin-react';
 
 interface PlatformPlanes {
   dataplanesWithEnvironments: DataPlaneWithEnvironments[];

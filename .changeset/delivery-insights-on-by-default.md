@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-react': minor
+'@openriti/backstage-plugin-react': minor
 ---
 
 Turn the Delivery Insights page on by default. `openchoreo.features.deliveryInsights.enabled`

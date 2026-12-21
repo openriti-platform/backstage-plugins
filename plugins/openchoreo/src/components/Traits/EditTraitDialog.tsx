@@ -14,12 +14,12 @@ import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
 import {
   openChoreoFetchApiRef,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
 import validator from '@rjsf/validator-ajv8';
-import { TraitConfigToggle } from '@openchoreo/backstage-plugin-react';
+import { TraitConfigToggle } from '@openriti/backstage-plugin-react';
 import { useTraitsStyles } from './styles';
 import { generateUiSchemaWithTitles } from './uiSchema';
 import { withoutFilledDefaults } from './traitDefaults';

@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-tech-insights-scorecards",
+  "name": "@openriti/backstage-plugin-tech-insights-scorecards",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Scorecards over Backstage Tech Insights: scores, a per-entity tab, and check management with dry-run and data sources.",
@@ -35,7 +35,7 @@
     "role": "frontend-plugin",
     "pluginId": "tech-insights-scorecards",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-tech-insights-scorecards"
+      "@openriti/backstage-plugin-tech-insights-scorecards"
     ]
   },
   "sideEffects": false,
@@ -67,7 +67,7 @@
     "@material-ui/core": "4.12.4",
     "@material-ui/icons": "4.11.3",
     "@material-ui/lab": "4.0.0-alpha.61",
-    "@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^",
+    "@openriti/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^",
     "@uiw/react-codemirror": "^4.9.3",
     "react-use": "17.6.0",
     "zod": "^4.4.3"

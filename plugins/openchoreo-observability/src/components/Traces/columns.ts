@@ -1,4 +1,4 @@
-import { makeColumnStyle } from '@openchoreo/backstage-plugin-react';
+import { makeColumnStyle } from '@openriti/backstage-plugin-react';
 
 /**
  * Column key for the traces table — keep in sync with the order of

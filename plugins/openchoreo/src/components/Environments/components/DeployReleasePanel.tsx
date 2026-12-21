@@ -3,7 +3,7 @@ import { Box, Button, Tooltip, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { Alert } from '@material-ui/lab';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { useEnvironmentRouting } from '../hooks/useEnvironmentRouting';
 import { ReleaseSelect } from './ReleaseSelect';
 import type { ReleaseDeployments } from './releaseFormatters';

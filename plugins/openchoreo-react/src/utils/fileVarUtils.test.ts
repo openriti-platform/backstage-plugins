@@ -1,4 +1,4 @@
-import type { FileVar } from '@openchoreo/backstage-plugin-common';
+import type { FileVar } from '@openriti/backstage-plugin-common';
 import {
   mergeFileVarsWithStatus,
   getBaseFileVarsForContainer,

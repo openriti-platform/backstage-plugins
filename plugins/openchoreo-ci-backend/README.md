@@ -9,11 +9,11 @@ Backend plugin for OpenRiti CI/Workflow functionality. This plugin provides back
 
 ## Installation
 
-This plugin is installed via the `@openchoreo/backstage-plugin-openchoreo-ci-backend` package. To install it to your backend package, run the following command:
+This plugin is installed via the `@openriti/backstage-plugin-openriti-ci-backend` package. To install it to your backend package, run the following command:
 
 ```bash
 # From your root directory
-yarn --cwd packages/backend add @openchoreo/backstage-plugin-openchoreo-ci-backend
+yarn --cwd packages/backend add @openriti/backstage-plugin-openriti-ci-backend
 ```
 
 Then add the plugin to your backend in `packages/backend/src/index.ts`:
@@ -21,7 +21,7 @@ Then add the plugin to your backend in `packages/backend/src/index.ts`:
 ```ts
 const backend = createBackend();
 // ...
-backend.add(import('@openchoreo/backstage-plugin-openchoreo-ci-backend'));
+backend.add(import('@openriti/backstage-plugin-openriti-ci-backend'));
 ```
 
 ## Development

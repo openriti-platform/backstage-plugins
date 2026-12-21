@@ -15,15 +15,15 @@ import {
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import AddIcon from '@material-ui/icons/Add';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import {
   CHOREO_ANNOTATIONS,
   CHOREO_LABELS,
   GIT_SECRET_TYPE_VALUE,
   parseWorkflowParametersAnnotation,
-} from '@openchoreo/backstage-plugin-common';
-import { useSecretManagementEnabled } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-common';
+import { useSecretManagementEnabled } from '@openriti/backstage-plugin-react';
 import { GitSecretDialog } from '../GitSecretField/GitSecretDialog';
 import { CLUSTER_WORKFLOW_NAMESPACE } from '../types';
 

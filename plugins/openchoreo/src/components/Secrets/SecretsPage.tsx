@@ -21,8 +21,8 @@ import {
   ForbiddenState,
   useOpenChoreoQuery,
   useSecretManagementEnabled,
-} from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { makeStyles } from '@material-ui/core/styles';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';

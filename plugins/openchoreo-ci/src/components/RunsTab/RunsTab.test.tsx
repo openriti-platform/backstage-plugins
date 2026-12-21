@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RunsTab } from './RunsTab';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 
 // ---- Mocks ----
 
@@ -11,7 +11,7 @@ jest.mock('../BuildStatusChip', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   formatRelativeTime: (ts: string) => `relative(${ts})`,
 }));
 

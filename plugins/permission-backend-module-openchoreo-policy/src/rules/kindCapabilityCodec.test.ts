@@ -1,4 +1,4 @@
-import { OPENCHOREO_MANAGED_ENTITY_KINDS } from '@openchoreo/backstage-plugin-common';
+import { OPENCHOREO_MANAGED_ENTITY_KINDS } from '@openriti/backstage-plugin-common';
 import {
   decodeKindCapabilities,
   encodeKindCapabilities,

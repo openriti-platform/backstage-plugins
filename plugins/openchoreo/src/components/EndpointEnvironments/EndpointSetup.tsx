@@ -9,7 +9,7 @@ import {
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import CloseIcon from '@material-ui/icons/Close';
 import clsx from 'clsx';
-import { useEndpointPromoteToEnvPermission } from '@openchoreo/backstage-plugin-react';
+import { useEndpointPromoteToEnvPermission } from '@openriti/backstage-plugin-react';
 import type { EndpointEnvironment } from '../../api/OpenChoreoClientApi';
 import {
   useResourceEnvironmentDetailPanelStyles,

@@ -12,9 +12,9 @@ import {
   Typography,
   Link,
 } from '@material-ui/core';
-import { NotificationBanner } from '@openchoreo/backstage-plugin-react';
+import { NotificationBanner } from '@openriti/backstage-plugin-react';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import type { WorkflowKind, WorkflowSelection } from '../types';
 
 export type { WorkflowSelection };

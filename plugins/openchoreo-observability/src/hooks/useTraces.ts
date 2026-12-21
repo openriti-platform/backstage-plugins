@@ -3,11 +3,11 @@ import { useApi } from '@backstage/core-plugin-api';
 import { observabilityApiRef } from '../api/ObservabilityApi';
 import { Filters, Trace } from '../types';
 import { Entity } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   calculateTimeRange,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useSelectedReleaseLine } from './useSelectedReleaseLine';
 
 const sortByStartTime = (traceList: Trace[]): Trace[] =>

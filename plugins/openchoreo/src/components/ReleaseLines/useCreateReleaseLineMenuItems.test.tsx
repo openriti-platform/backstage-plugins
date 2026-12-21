@@ -6,7 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import type { Entity } from '@backstage/catalog-model';
 import { useCreateReleaseLineMenuItems } from './useCreateReleaseLineMenuItems';
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useComponentUpdatePermission: () => ({
     canUpdateComponent: true,
     loading: false,

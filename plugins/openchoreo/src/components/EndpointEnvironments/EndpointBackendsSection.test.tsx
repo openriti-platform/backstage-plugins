@@ -9,7 +9,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
 }));
 
 let mockCanUpdate = true;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useResourceDefinitionPermission: () => ({
     canUpdate: mockCanUpdate,
     loading: false,

@@ -21,7 +21,7 @@ export {
  * Default export for this package.
  *
  * A feature loader rather than the catalog module alone, so the two service
- * factories the module and `@openchoreo/backstage-plugin-backend` both depend
+ * factories the module and `@openriti/backstage-plugin-backend` both depend
  * on arrive with it. `AnnotationStore` is shared between them, and
  * `ImmediateCatalogService` is what lets scaffolder actions write an entity
  * without waiting for the next sync.
@@ -82,4 +82,4 @@ export {
 export {
   RELATION_DEPLOYS_TO,
   RELATION_DEPLOYED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';

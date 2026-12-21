@@ -3,7 +3,7 @@ import { Box, Button, Tab, Tabs, Typography } from '@material-ui/core';
 import BlockIcon from '@material-ui/icons/Block';
 import ArrowForwardIcon from '@material-ui/icons/ArrowForward';
 import FileCopyOutlinedIcon from '@material-ui/icons/FileCopyOutlined';
-import { JsonViewer } from '@openchoreo/backstage-design-system';
+import { JsonViewer } from '@openriti/backstage-design-system';
 import { useWirelogsDetailStyles } from './styles';
 import {
   directionInfo,

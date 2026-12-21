@@ -20,12 +20,12 @@ import {
   getDisplayName,
   getName,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
-import { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-client-node';
+import { OpenChoreoTokenService } from '@openriti/openriti-auth';
 import {
   CHOREO_ANNOTATIONS,
   ComponentTypeUtils,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { DeploymentPipelineEntityV1alpha1 } from '../kinds';
 import { CtdToTemplateConverter } from '../converters/CtdToTemplateConverter';
 import {

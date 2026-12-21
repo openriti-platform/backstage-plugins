@@ -6,7 +6,7 @@ import { Alert, AlertTitle } from '@material-ui/lab';
 import { Box, Button, IconButton, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import ArrowBackIcon from '@material-ui/icons/ArrowBack';
-import { RjsfForm, PageLoader } from '@openchoreo/backstage-design-system';
+import { RjsfForm, PageLoader } from '@openriti/backstage-design-system';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import { useWorkflowSchema } from '../../hooks/useWorkflowSchema';
 import { useSelectedNamespace } from '../../context';

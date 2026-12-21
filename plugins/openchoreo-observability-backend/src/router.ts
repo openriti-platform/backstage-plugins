@@ -9,7 +9,7 @@ import {
   OpenChoreoTokenService,
   createUserTokenMiddleware,
   getUserTokenFromRequest,
-} from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-auth';
 
 export async function createRouter({
   httpAuth,

@@ -1,6 +1,6 @@
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
-import type { ComponentWorkflowRunResponse } from '@openchoreo/backstage-plugin-common';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
+import type { ComponentWorkflowRunResponse } from '@openriti/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 
 // New K8s-style WorkflowRun (metadata + spec + status)
 type WorkflowRun = OpenChoreoComponents['schemas']['WorkflowRun'];

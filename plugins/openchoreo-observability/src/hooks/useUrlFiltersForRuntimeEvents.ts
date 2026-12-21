@@ -5,7 +5,7 @@ import {
   EventEntryField,
   SELECTED_FIELDS,
 } from '../components/RuntimeEvents/types';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 import { useAutoSelectFirstEnvironment } from './useAutoSelectFirstEnvironment';
 import { parseUrlTimeRange, writeUrlTimeRange } from '../utils/urlTimeRange';
 

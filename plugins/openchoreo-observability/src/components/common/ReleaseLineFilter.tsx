@@ -5,8 +5,8 @@ import { useEffect } from 'react';
 import Grid from '@material-ui/core/Grid';
 import MenuItem from '@material-ui/core/MenuItem';
 import TextField from '@material-ui/core/TextField';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
-import { useReleaseLine } from '@openchoreo/backstage-plugin-react';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
+import { useReleaseLine } from '@openriti/backstage-plugin-react';
 import { useComponentReleaseLineState } from '../../hooks/useComponentReleaseLines';
 import {
   ALL_RELEASE_LINES,

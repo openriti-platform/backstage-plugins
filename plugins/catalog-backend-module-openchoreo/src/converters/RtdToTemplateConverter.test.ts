@@ -2,7 +2,7 @@ import {
   RtdToTemplateConverter,
   ResourceTypeCRD,
 } from './RtdToTemplateConverter';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 describe('RtdToTemplateConverter', () => {
   let converter: RtdToTemplateConverter;

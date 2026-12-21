@@ -13,7 +13,7 @@ const queryProvider = PluginWrapperBlueprint.make({
     defineParams({
       loader: async () => {
         const { OpenChoreoQueryProvider } = await import(
-          '@openchoreo/backstage-plugin-react'
+          '@openriti/backstage-plugin-react'
         );
         return { component: OpenChoreoQueryProvider };
       },

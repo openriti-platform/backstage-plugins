@@ -45,7 +45,7 @@ jest.mock('./GraphQlConsole', () => ({
 }));
 
 // EnvironmentFilter → simple option buttons that call onChange.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   EnvironmentFilter: (props: any) => (
     <div data-testid="env-filter">
       {props.environments.map((env: any) => (
@@ -61,13 +61,13 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Card: (props: any) => <div className={props.className}>{props.children}</div>,
   darkTokens: { border: { subtle: '#000' }, shadow: { card: 'none' } },
   lightTokens: { grey: { 100: '#eee' }, shadow: { card: 'none' } },
 }));
 
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   CHOREO_ANNOTATIONS: {
     NAMESPACE: 'openchoreo.io/namespace',
     ENDPOINT_NAME: 'openchoreo.io/endpoint-name',

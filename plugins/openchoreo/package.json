@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin",
+  "name": "@openriti/backstage-plugin",
   "version": "1.4.0-m.3",
   "description": "Backstage frontend plugin for OpenRiti: cell diagrams, environment and deployment views, secrets, and access control on catalog entity pages.",
   "license": "Apache-2.0",
@@ -35,7 +35,7 @@
     "role": "frontend-plugin",
     "pluginId": "plugin-openchoreo",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin"
+      "@openriti/backstage-plugin"
     ]
   },
   "sideEffects": false,
@@ -74,10 +74,10 @@
     "@material-ui/core": "4.12.4",
     "@material-ui/icons": "4.11.3",
     "@material-ui/lab": "4.0.0-alpha.61",
-    "@openchoreo/backstage-design-system": "workspace:^",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/backstage-plugin-react": "workspace:^",
-    "@openchoreo/cell-diagram": "workspace:^",
+    "@openriti/backstage-design-system": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/backstage-plugin-react": "workspace:^",
+    "@openriti/cell-diagram": "workspace:^",
     "@rjsf/core": "5.24.13",
     "@rjsf/material-ui": "5.24.13",
     "@rjsf/utils": "5.24.13",
@@ -107,7 +107,7 @@
     "@backstage/cli": "^0.36.8",
     "@backstage/dev-utils": "^1.2.0",
     "@backstage/test-utils": "^1.8.0",
-    "@openchoreo/test-utils": "workspace:^",
+    "@openriti/test-utils": "workspace:^",
     "@testing-library/dom": "9.3.4",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "14.3.1",

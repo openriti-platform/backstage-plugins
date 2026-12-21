@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockSystemEntity } from '@openchoreo/test-utils';
+import { mockSystemEntity } from '@openriti/test-utils';
 import { DeploymentPipelineCard } from './DeploymentPipelineCard';
 
 // ---- Mocks ----
@@ -14,7 +14,7 @@ jest.mock('../hooks', () => ({
 
 // Mock permission hook
 const mockUseProjectUpdatePermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useProjectUpdatePermission: () => mockUseProjectUpdatePermission(),
   PipelineFlowVisualization: (props: any) => (
     <div data-testid="pipeline-flow">{props.environments?.join(' -> ')}</div>
@@ -26,8 +26,8 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
 
 // Mock design system Card — keep real theme tokens so that styles.ts
 // (`lightTokens.shadow.card`) still resolves when the component mounts.
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   Card: ({ children, ...props }: any) => (
     <div data-testid="ds-card" {...props}>
       {children}
@@ -36,7 +36,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
 }));
 
 // Mock common annotations
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   CHOREO_ANNOTATIONS: {
     NAMESPACE: 'openchoreo.io/namespace',
   },

@@ -1,7 +1,7 @@
 import { Fragment, ReactNode, useEffect, useRef, useState } from 'react';
 import { Box, Button, Drawer, IconButton, Typography } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
-import { JsonViewer } from '@openchoreo/backstage-design-system';
+import { JsonViewer } from '@openriti/backstage-design-system';
 import { useAuditDrawerStyles, useAuditResultPillStyles } from './styles';
 import { AuditFilterPath, AuditLogRecord } from './types';
 import {

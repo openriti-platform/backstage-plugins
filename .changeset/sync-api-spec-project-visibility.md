@@ -1,6 +1,6 @@
 ---
-'@openchoreo/openchoreo-client-node': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': patch
+'@openriti/openriti-client-node': minor
+'@openriti/backstage-plugin-catalog-backend-module': patch
 ---
 
 Sync the OpenChoreo API spec to openchoreo `12dce69e`.

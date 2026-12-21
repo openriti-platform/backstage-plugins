@@ -1,6 +1,6 @@
 import { LoggerService } from '@backstage/backend-plugin-api';
-import { createOpenChoreoApiClient } from '@openchoreo/openchoreo-client-node';
-import { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import { createOpenChoreoApiClient } from '@openriti/openriti-client-node';
+import { OpenChoreoTokenService } from '@openriti/openriti-auth';
 
 export type OpenChoreoApiClient = ReturnType<typeof createOpenChoreoApiClient>;
 

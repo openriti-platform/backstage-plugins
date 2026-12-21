@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import { Box, Typography } from '@material-ui/core';
 import { InfoCard, Link } from '@backstage/core-components';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useStyles } from './styles';
 import ErrorIcon from '@material-ui/icons/Error';
 import clsx from 'clsx';

@@ -15,7 +15,7 @@ import { OverridableComponent } from '@material-ui/core/OverridableComponent';
 import { SvgIconTypeMap } from '@material-ui/core/SvgIcon/SvgIcon';
 import { DEFAULT_NAMESPACE, Entity } from '@backstage/catalog-model';
 import { EntityNodeData } from '@backstage/plugin-catalog-graph';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import {
   getDeletionWarningColor,
   getNodeColor,

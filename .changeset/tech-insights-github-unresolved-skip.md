@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-github': patch
+'@openriti/backstage-plugin-tech-insights-backend-module-github': patch
 ---
 
 Report only `githubRepositoryResolved: false` for a component whose GitHub repository or branch

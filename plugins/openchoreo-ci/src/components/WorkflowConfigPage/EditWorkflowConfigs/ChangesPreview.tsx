@@ -1,5 +1,5 @@
 import { Box, Typography } from '@material-ui/core';
-import { Change } from '@openchoreo/backstage-plugin-react';
+import { Change } from '@openriti/backstage-plugin-react';
 import { useEditWorkflowStyles } from './styles';
 
 interface ChangesPreviewProps {

@@ -7,7 +7,7 @@ import { PermissionCriteria } from '@backstage/plugin-permission-common';
 import {
   CHOREO_ANNOTATIONS,
   OPENCHOREO_MANAGED_ENTITY_KINDS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   decodeKindCapabilities,
   type KindCapabilities,

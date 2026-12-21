@@ -2,13 +2,13 @@ import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
 import YAML from 'yaml';
 import {
   type ImmediateCatalogService,
   translateTraitToEntity,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 export const createTraitDefinitionAction = (
   config: Config,

@@ -20,7 +20,7 @@ import {
   RELATION_INSTANCE_OF,
   RELATION_ROUTED_BY,
   RELATION_ROUTES_TO,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { EndpointEntityV1alpha1 } from '../kinds/EndpointEntityV1alpha1';
 
 /**

@@ -8,11 +8,11 @@ import IconButton from '@material-ui/core/IconButton';
 import CloseIcon from '@material-ui/icons/Close';
 import OpenInNewIcon from '@material-ui/icons/OpenInNew';
 import { Progress } from '@backstage/core-components';
-import { Project } from '@openchoreo/cell-diagram';
+import { Project } from '@openriti/cell-diagram';
 import { useProjectCellPreviewStyles } from './styles';
 
 const CellView = lazy(() =>
-  import('@openchoreo/cell-diagram').then(module => ({
+  import('@openriti/cell-diagram').then(module => ({
     default: module.CellDiagram,
   })),
 );

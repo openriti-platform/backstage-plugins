@@ -1,5 +1,5 @@
 import { Chip } from '@material-ui/core';
-import { Spinner } from '@openchoreo/backstage-design-system';
+import { Spinner } from '@openriti/backstage-design-system';
 import CheckCircleIcon from '@material-ui/icons/CheckCircle';
 import ErrorIcon from '@material-ui/icons/Error';
 import ScheduleIcon from '@material-ui/icons/Schedule';

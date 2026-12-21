@@ -6,7 +6,7 @@ import {
   RELATION_DEPLOYED_BY,
   RELATION_HOSTED_ON,
   RELATION_HOSTS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   EnvironmentStatusSummaryCard,
   EnvironmentPromotionCard,

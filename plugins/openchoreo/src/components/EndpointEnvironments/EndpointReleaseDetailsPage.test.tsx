@@ -4,7 +4,7 @@ import { ResponseError } from '@backstage/errors';
 import {
   createMockOpenChoreoClient,
   type MockOpenChoreoClient,
-} from '@openchoreo/test-utils';
+} from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import type { EndpointEnvironment } from '../../api/OpenChoreoClientApi';
 import {
@@ -29,7 +29,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => ({ entity }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   DetailPageLayout: ({ title, subtitle, actions, children }: any) => (
     <div>
       <h1>{title}</h1>

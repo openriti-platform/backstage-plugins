@@ -1,4 +1,4 @@
-# @openchoreo/openchoreo-auth
+# @openriti/openriti-auth
 
 Token management for Backstage backends that call the
 [OpenRiti](https://openriti.dev) control plane.
@@ -19,11 +19,11 @@ The OpenRiti Backstage backend plugins depend on it; you install it as part of t
 ## Installation
 
 ```bash
-yarn workspace backend add @openchoreo/openchoreo-auth
+yarn workspace backend add @openriti/openriti-auth
 ```
 
 ```ts title="packages/backend/src/index.ts"
-import { createIdpTokenHeaderMiddleware } from '@openchoreo/openchoreo-auth';
+import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
 ```
 
 **Full setup instructions** — the middleware must be registered on the backend root

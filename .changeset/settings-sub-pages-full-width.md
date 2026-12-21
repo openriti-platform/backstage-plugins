@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Fix narrow rendering of the Access Control and Secrets settings tabs.

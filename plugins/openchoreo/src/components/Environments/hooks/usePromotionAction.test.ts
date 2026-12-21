@@ -4,7 +4,7 @@ import type { ItemActionTracker } from '../types';
 
 const mockUseReleaseBindingUpdatePermission = jest.fn();
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useReleaseBindingUpdatePermission: () =>
     mockUseReleaseBindingUpdatePermission(),
 }));

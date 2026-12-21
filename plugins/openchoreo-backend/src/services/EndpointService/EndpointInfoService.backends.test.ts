@@ -1,12 +1,12 @@
 import { mockServices } from '@backstage/backend-test-utils';
-import { createOkResponse, createErrorResponse } from '@openchoreo/test-utils';
+import { createOkResponse, createErrorResponse } from '@openriti/test-utils';
 import { EndpointInfoService } from './EndpointInfoService';
 
 const mockGET = jest.fn();
 const mockPUT = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     GET: mockGET,
     PUT: mockPUT,

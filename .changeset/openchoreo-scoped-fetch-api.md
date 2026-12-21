@@ -1,10 +1,10 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-openchoreo-ci': patch
-'@openchoreo/backstage-plugin-openchoreo-observability': patch
-'@openchoreo/backstage-plugin-platform-engineer-core': patch
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-openriti-ci': patch
+'@openriti/backstage-plugin-openriti-observability': patch
+'@openriti/backstage-plugin-platform-engineer-core': patch
 ---
 
 Stop overriding the app-wide fetch API and attach the OpenChoreo user token to
@@ -35,7 +35,7 @@ than from a named auth provider. The default implementation sources it from the
 portal; a host whose own session already carries an OpenChoreo-accepted token
 can now override that one API instead of forking the plugins.
 
-`OpenChoreoFetchApi` from `@openchoreo/backstage-plugin` is deprecated and no
+`OpenChoreoFetchApi` from `@openriti/backstage-plugin` is deprecated and no
 longer registered. `OPENCHOREO_TOKEN_HEADER` and `OPENCHOREO_DIRECT_HEADER` are
-now exported from `@openchoreo/backstage-plugin-common` as the single
+now exported from `@openriti/backstage-plugin-common` as the single
 definition shared by both sides of the wire.

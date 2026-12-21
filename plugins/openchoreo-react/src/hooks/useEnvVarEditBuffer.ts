@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { EnvVar, Container } from '@openchoreo/backstage-plugin-common';
+import type { EnvVar, Container } from '@openriti/backstage-plugin-common';
 
 /** Tracks which env var row is currently being edited */
 export interface EditingRowState {

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoInfiniteQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoInfiniteQuery } from '@openriti/backstage-plugin-react';
 import { observabilityApiRef } from '../api/ObservabilityApi';
 import {
   AuditLogRecord,

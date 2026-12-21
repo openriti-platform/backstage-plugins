@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/cell-diagram",
+  "name": "@openriti/cell-diagram",
   "version": "1.4.0-m.3",
   "description": "React component library that visualizes OpenRiti cell architectures.",
   "license": "Apache-2.0",

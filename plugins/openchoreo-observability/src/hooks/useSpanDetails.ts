@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoCache } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoCache } from '@openriti/backstage-plugin-react';
 import { observabilityApiRef } from '../api/ObservabilityApi';
 import { SpanDetails } from '../types';
 

@@ -11,7 +11,7 @@ async function createRegistry() {
   const knex = await databases.init('SQLITE_3');
   await knex.migrate.latest({
     directory: resolvePackagePath(
-      '@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks',
+      '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks',
       'migrations',
     ),
     tableName: 'dynamic_checks_migrations',

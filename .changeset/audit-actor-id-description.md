@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': patch
+'@openriti/backstage-plugin-openriti-observability': patch
 ---
 
 Describe `actor.id` in the audit log filter and event drawer as the identity

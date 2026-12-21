@@ -10,8 +10,8 @@ import {
   ThemeBlueprint,
 } from '@backstage/plugin-app-react';
 import { permissionApiRef } from '@backstage/plugin-permission-react';
-import { appThemes } from '@openchoreo/backstage-design-system';
-import { OpenChoreoQueryProvider } from '@openchoreo/backstage-plugin-react';
+import { appThemes } from '@openriti/backstage-design-system';
+import { OpenChoreoQueryProvider } from '@openriti/backstage-plugin-react';
 import { openChoreoAuthApiRef } from './api/authRefs';
 import { OpenChoreoPermissionApi } from './api/OpenChoreoPermissionApi';
 

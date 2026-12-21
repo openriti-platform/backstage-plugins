@@ -1,11 +1,11 @@
 import { FC, useCallback, useEffect, useRef } from 'react';
 import { Paper, Box, Typography, CircularProgress } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import {
   VirtualizedLogList,
   useAutoLoadWhenEmpty,
   useRowExpansion,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { LogEntryField, LogEntry as LogEntryType } from './types';
 import { LogEntry, RenderLogRowAction } from './LogEntry';
 import { useLogsTableStyles } from './styles';

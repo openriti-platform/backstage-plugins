@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-ci-backend
+# @openriti/backstage-plugin-openriti-ci-backend
 
 ## 1.4.0-m.3
 

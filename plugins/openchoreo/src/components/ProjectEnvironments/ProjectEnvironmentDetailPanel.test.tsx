@@ -7,14 +7,14 @@ import {
 } from './ProjectEnvironmentsContext';
 import type { ProjectEnvironment } from '../../api/OpenChoreoClientApi';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: ({ status }: any) => (
     <span data-testid="status-badge">{status}</span>
   ),
 }));
 
 const mockUpdatePerm = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   formatRelativeTime: () => 'just now',
   useProjectUpdatePermission: () => mockUpdatePerm(),
 }));

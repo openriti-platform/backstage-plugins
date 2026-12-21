@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 import { Typography } from '@material-ui/core';
 import { Entity } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   OpenChoreoClientApi,
   CLUSTER_SCOPED_RESOURCE_KINDS,

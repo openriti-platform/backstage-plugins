@@ -2,8 +2,8 @@ import { LoggerService } from '@backstage/backend-plugin-api';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
-import type { APIResponse } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-client-node';
+import type { APIResponse } from '@openriti/backstage-plugin-common';
 import type { ApiSchemaResponse } from '../types';
 
 export type ResourceReleaseSchemaSection = 'parameters' | 'environmentConfigs';

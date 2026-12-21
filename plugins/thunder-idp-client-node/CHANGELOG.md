@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-thunder-idp-client-node
+# @openriti/backstage-plugin-thunder-idp-client-node
 
 ## 1.4.0-m.1
 

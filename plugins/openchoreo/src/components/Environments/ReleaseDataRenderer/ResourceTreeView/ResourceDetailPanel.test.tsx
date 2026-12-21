@@ -37,7 +37,7 @@ jest.mock('./ResourceKindIcon', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({}));
+jest.mock('@openriti/backstage-design-system', () => ({}));
 
 // ---- Helpers ----
 

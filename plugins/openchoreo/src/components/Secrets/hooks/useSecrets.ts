@@ -2,7 +2,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   useOpenChoreoMutation,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   openChoreoClientApiRef,
   CreateSecretRequest,

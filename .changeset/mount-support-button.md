@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-portal-app': patch
+'@openriti/backstage-portal-app': patch
 ---
 
 Render the Support button in the Catalog, APIs and Create page headers, so

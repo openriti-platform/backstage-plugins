@@ -12,15 +12,15 @@ const openChoreoClientApiRef = createApiRef<{
   ) => Promise<unknown>;
 }>({ id: 'test.openchoreo.client' });
 
-jest.mock('@openchoreo/backstage-plugin', () => ({
+jest.mock('@openriti/backstage-plugin', () => ({
   get openChoreoClientApiRef() {
     return openChoreoClientApiRef;
   },
 }));
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   getNodeColor: () => '#336699',
 }));
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   useChoreoTokens: () => ({}),
 }));
 jest.mock('@backstage/plugin-catalog-react', () => ({

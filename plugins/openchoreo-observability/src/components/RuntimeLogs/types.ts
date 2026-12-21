@@ -1,4 +1,4 @@
-import type { ComponentLogEntry } from '@openchoreo/backstage-plugin-common';
+import type { ComponentLogEntry } from '@openriti/backstage-plugin-common';
 
 /**
  * A single component log entry as returned by POST /api/v1/logs/query.

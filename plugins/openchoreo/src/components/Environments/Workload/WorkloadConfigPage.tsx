@@ -12,7 +12,7 @@ import {
   UNSAFE_NavigationContext as NavigationContext,
 } from 'react-router-dom';
 import type { Navigator } from 'react-router-dom';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import { Box, Button, CircularProgress, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { Alert } from '@material-ui/lab';
@@ -28,12 +28,12 @@ import {
   mergeOverrides,
   mergeTraits,
   workloadEndpointsForSave,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   DetailPageLayout,
   UnsavedChangesDialog,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { getErrorMessage } from '../../../utils/errorUtils';
 import type { ComponentTrait } from '../../../api/OpenChoreoClientApi';
@@ -43,7 +43,7 @@ import { isFromSourceComponent } from '../../../utils/componentUtils';
 import { useWorkloadChanges } from './hooks/useWorkloadChanges';
 import { WorkloadSaveConfirmationDialog } from './WorkloadSaveConfirmationDialog';
 import { usePendingChanges } from '../../Traits/hooks/usePendingChanges';
-import { deepCompareObjects } from '@openchoreo/backstage-plugin-react';
+import { deepCompareObjects } from '@openriti/backstage-plugin-react';
 import { CreateReleaseDialog } from '../components/CreateReleaseDialog';
 import { useReleases } from '../hooks/useReleases';
 import { useEnvironmentsContext } from '../EnvironmentsContext';

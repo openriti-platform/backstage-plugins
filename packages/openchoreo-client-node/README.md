@@ -1,4 +1,4 @@
-# @openchoreo/openchoreo-client-node
+# @openriti/openriti-client-node
 
 Node.js client for the [OpenRiti](https://openriti.dev) control plane API, with
 TypeScript types generated from the OpenRiti OpenAPI specification.
@@ -10,11 +10,11 @@ is also usable on its own in any Node service that needs typed access to the sam
 ## Installation
 
 ```bash
-yarn add @openchoreo/openchoreo-client-node
+yarn add @openriti/openriti-client-node
 ```
 
 Types are regenerated from the upstream OpenAPI spec via
-[`@openchoreo/openapi-client-generator-node`](../openapi-client-generator-node), so the
+[`@openriti/openapi-client-generator-node`](../openapi-client-generator-node), so the
 client tracks the control plane API rather than being hand-maintained.
 
 **Backstage setup instructions**:

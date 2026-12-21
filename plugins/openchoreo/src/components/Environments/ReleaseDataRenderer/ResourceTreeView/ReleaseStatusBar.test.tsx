@@ -3,7 +3,7 @@ import { ReleaseStatusBar } from './ReleaseStatusBar';
 import type { ResourceTreeData, ResourceTreeNode } from '../types';
 
 // Mock design-system StatusBadge to expose props as text
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: ({ label, status }: { label: string; status: string }) => (
     <span data-testid="status-badge" data-status={status}>
       {label}

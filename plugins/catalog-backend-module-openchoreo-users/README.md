@@ -24,7 +24,7 @@ const backend = createBackend();
 // Add the Thunder User & Group Entity Provider
 backend.add(
   import(
-    '@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users'
+    '@openriti/backstage-plugin-catalog-backend-module-openriti-users'
   ),
 );
 
@@ -131,19 +131,19 @@ spec:
 ### Building
 
 ```bash
-yarn workspace @openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users build
+yarn workspace @openriti/backstage-plugin-catalog-backend-module-openriti-users build
 ```
 
 ### Testing
 
 ```bash
-yarn workspace @openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users test
+yarn workspace @openriti/backstage-plugin-catalog-backend-module-openriti-users test
 ```
 
 ### Linting
 
 ```bash
-yarn workspace @openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users lint
+yarn workspace @openriti/backstage-plugin-catalog-backend-module-openriti-users lint
 ```
 
 ## Troubleshooting

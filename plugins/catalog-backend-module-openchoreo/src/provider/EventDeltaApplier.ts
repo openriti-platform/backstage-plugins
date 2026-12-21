@@ -8,13 +8,13 @@ import {
   CatalogService,
   EntityProviderConnection,
 } from '@backstage/plugin-catalog-node';
-import { type OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { type OpenChoreoComponents } from '@openriti/openriti-client-node';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   createAuthenticatedOpenChoreoApiClient,
   OpenChoreoApiClient,
 } from '../utils/openChoreoApiClient';
-import { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import { OpenChoreoTokenService } from '@openriti/openriti-auth';
 import {
   createApiEntitiesFromNewWorkload,
   buildComponentDependsOnRefs,
@@ -66,7 +66,7 @@ import {
   getDescription,
   getDisplayName,
   getName,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   RemoteTemplateContext,
   RemoteTemplateFetcher,

@@ -9,7 +9,7 @@ import {
   mergeOverrides,
   ComponentTypeUtils,
   type ComponentResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   getName,
   getNamespace,
@@ -21,7 +21,7 @@ import {
   isReady,
   isCreated,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import type {
   EnvironmentEntityV1alpha1,
   DataplaneEntityV1alpha1,

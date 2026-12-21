@@ -1,5 +1,5 @@
 import { rootHttpRouterServiceFactory } from '@backstage/backend-defaults/rootHttpRouter';
-import { createIdpTokenHeaderMiddleware } from '@openchoreo/openchoreo-auth';
+import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
 
 /**
  * Root HTTP router service factory pre-configured with the OpenRiti IDP

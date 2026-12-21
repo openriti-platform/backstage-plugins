@@ -11,13 +11,13 @@ import { Alert } from '@material-ui/lab';
 import type { JSONSchema7 } from 'json-schema';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   DetailPageLayout,
   ForbiddenState,
   useProjectUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
-import { RjsfForm, Skeleton } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RjsfForm, Skeleton } from '@openriti/backstage-design-system';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import { isForbiddenError, getErrorMessage } from '../../utils/errorUtils';
 import { useNotification } from '../../hooks';

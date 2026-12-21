@@ -2,7 +2,7 @@ import { Box, Typography, Paper, Divider, Chip } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import CheckCircleIcon from '@material-ui/icons/CheckCircle';
 import BlockIcon from '@material-ui/icons/Block';
-import { NotificationBanner } from '@openchoreo/backstage-plugin-react';
+import { NotificationBanner } from '@openriti/backstage-plugin-react';
 import { WizardStepProps } from './types';
 import { getEntitlementClaim } from '../../hooks';
 import { BindingScope, SCOPE_NAMESPACE } from '../../constants';

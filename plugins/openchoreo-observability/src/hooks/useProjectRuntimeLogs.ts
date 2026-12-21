@@ -5,7 +5,7 @@ import { observabilityApiRef } from '../api/ObservabilityApi';
 import {
   calculateTimeRange,
   useOpenChoreoInfiniteQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   LogEntry,
   RuntimeLogsFilters,

@@ -4,7 +4,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   useAssistantEnabled,
   useComponentEntityDetails,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { Box, Button, makeStyles } from '@material-ui/core';
 import ChatOutlinedIcon from '@material-ui/icons/ChatOutlined';
 import { useSearchParams } from 'react-router-dom';

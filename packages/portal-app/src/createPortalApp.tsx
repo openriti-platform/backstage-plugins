@@ -1,6 +1,6 @@
 import { createApp } from '@backstage/frontend-defaults';
 import type { FrontendFeature } from '@backstage/frontend-plugin-api';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 
 import portalFeatureLoader from './alpha';
 

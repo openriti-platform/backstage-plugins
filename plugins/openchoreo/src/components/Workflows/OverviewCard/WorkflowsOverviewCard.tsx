@@ -8,15 +8,15 @@ import {
 import {
   useBuildPermission,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { Link } from '@backstage/core-components';
 import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import CodeIcon from '@material-ui/icons/Code';
 import ArrowForwardIcon from '@material-ui/icons/ArrowForward';
 import BuildIcon from '@material-ui/icons/Build';
 import BlockIcon from '@material-ui/icons/Block';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
-import { formatRelativeTime } from '@openchoreo/backstage-plugin-react';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
+import { formatRelativeTime } from '@openriti/backstage-plugin-react';
 import { BuildStatusChip } from '../BuildStatusChip';
 import { useWorkflowsSummary } from './useWorkflowsSummary';
 import { useOverviewCardStyles } from './styles';

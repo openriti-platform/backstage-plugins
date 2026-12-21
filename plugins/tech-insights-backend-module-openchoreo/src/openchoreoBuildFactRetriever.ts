@@ -1,6 +1,6 @@
 import type { FactRetriever } from '@backstage-community/plugin-tech-insights-node';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
 import {
   collectOpenChoreoFacts,
   createServiceClient,

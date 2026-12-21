@@ -14,7 +14,7 @@ import {
   Environment,
   EnvironmentFilter,
   TimeRangeFilter,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useDebouncedSearch } from '../../hooks/useDebouncedSearch';
 import { useFilterRowStyles } from '../common/styles';
 

@@ -4,7 +4,7 @@ import type {
   ModelsBuild,
   ComponentLogEntry,
   WorkflowRunStatusResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 // ============================================
 // Response Types
@@ -118,7 +118,7 @@ export interface OpenChoreoCiClientApi {
  *
  * Usage:
  * ```typescript
- * import { openChoreoCiClientApiRef } from '@openchoreo/backstage-plugin-openchoreo-ci';
+ * import { openChoreoCiClientApiRef } from '@openriti/backstage-plugin-openriti-ci';
  *
  * const client = useApi(openChoreoCiClientApiRef);
  * ```

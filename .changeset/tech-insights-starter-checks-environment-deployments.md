@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': patch
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': patch
 ---
 
 The OpenChoreo starter checks on plain-text secrets and pinned images judge every environment a

@@ -1,8 +1,8 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
 import { createApiRef } from '@backstage/core-plugin-api';
-import { createQueryWrapper } from '@openchoreo/test-utils';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { createQueryWrapper } from '@openriti/test-utils';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useIncidentsSummary } from './useIncidentsSummary';
 import type { Environment } from './useEnvironmentData';
 
@@ -28,8 +28,8 @@ const entity: Entity = {
 };
 
 let mockReleaseLine: string | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useReleaseLine: () => ({ releaseLine: mockReleaseLine }),
 }));
 

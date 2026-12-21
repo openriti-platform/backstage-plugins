@@ -8,9 +8,9 @@ import {
   openChoreoFetchApiRef,
   portalAssistantIntegrationApiRef,
   type PortalAssistantIntegration,
-} from '@openchoreo/backstage-plugin-react';
-import { LogRowActionBlueprint } from '@openchoreo/backstage-plugin-openchoreo-observability/alpha';
-import { CheckAuthoringAssistantBlueprint } from '@openchoreo/backstage-plugin-tech-insights-scorecards/alpha';
+} from '@openriti/backstage-plugin-react';
+import { LogRowActionBlueprint } from '@openriti/backstage-plugin-openriti-observability/alpha';
+import { CheckAuthoringAssistantBlueprint } from '@openriti/backstage-plugin-tech-insights-scorecards/alpha';
 
 import {
   portalAssistantApiRef,
@@ -101,7 +101,7 @@ const checkAuthoringAssistant = CheckAuthoringAssistantBlueprint.make({
  * Everything the Portal Assistant contributes to a host app.
  *
  * The assistant is a PRIVATE plugin, and keeping its wiring here rather than in
- * `@openchoreo/backstage-portal-app` means the published shell carries no
+ * `@openriti/backstage-portal-app` means the published shell carries no
  * dependency on it — a portal that should not ship the assistant simply drops
  * the install.
  *

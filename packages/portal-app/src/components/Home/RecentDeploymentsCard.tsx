@@ -3,10 +3,10 @@ import useAsync from 'react-use/esm/useAsync';
 import { useApi } from '@backstage/core-plugin-api';
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
 import { catalogApiRef, EntityRefLink } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { openChoreoClientApiRef } from '@openchoreo/backstage-plugin';
-import { getNodeColor } from '@openchoreo/backstage-plugin-react';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { openChoreoClientApiRef } from '@openriti/backstage-plugin';
+import { getNodeColor } from '@openriti/backstage-plugin-react';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import {
   List,
   ListItem,
@@ -30,7 +30,7 @@ const NUM_DEPLOYMENTS_TOTAL = 8;
 const MAX_COMPONENTS = 20;
 
 /** Environment entry shape returned by fetchEnvironmentInfo (see
- *  useEnvironmentData in @openchoreo/backstage-plugin). */
+ *  useEnvironmentData in @openriti/backstage-plugin). */
 interface EnvironmentInfo {
   name: string;
   deployment: {

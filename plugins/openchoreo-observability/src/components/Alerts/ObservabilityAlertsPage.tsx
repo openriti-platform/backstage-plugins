@@ -1,11 +1,11 @@
 import { useEffect, useRef, useMemo, useState, useCallback } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box, Typography, Button } from '@material-ui/core';
 import { EmptyState, WarningIcon } from '@backstage/core-components';
 import { Alert } from '@material-ui/lab';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { AlertsFilter } from './AlertsFilter';
 import { AlertsTable } from './AlertsTable';
 import { AlertsActions } from './AlertsActions';
@@ -18,7 +18,7 @@ import {
   useAlertsPermission,
   pickRangeForAge,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 import { componentDefaultReleaseLine } from '../../hooks/useSelectedReleaseLine';
 import { useRuntimeLogsStyles } from '../RuntimeLogs/styles';

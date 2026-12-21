@@ -5,7 +5,7 @@ import {
   createOpenChoreoApiClient,
   fetchAllPages,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   checkPromotion,
   emptyEndpointFollowResult,
@@ -14,7 +14,7 @@ import {
   type EndpointFollowAction,
   type EndpointFollowResult,
   type FollowingEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   listComponentEndpoints,
   type ComponentRef,

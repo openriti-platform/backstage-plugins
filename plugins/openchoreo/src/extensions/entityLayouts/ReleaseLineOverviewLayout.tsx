@@ -5,7 +5,7 @@ import { Progress } from '@backstage/core-components';
 import {
   FeatureGate,
   useReleaseLineComponentEntity,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   WorkflowsOverviewCard,
   DeploymentStatusCard,

@@ -6,12 +6,12 @@ import {
   getDisplayName,
   getDescription,
   getCreatedAt,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
 import {
   type ImmediateCatalogService,
   translateNamespaceToDomainEntity,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 export const createNamespaceAction = (
   config: Config,

@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-backend': patch
+'@openriti/backstage-plugin-backend': patch
 ---
 
 Show the OpenChoreo API's error message when saving a component's traits or

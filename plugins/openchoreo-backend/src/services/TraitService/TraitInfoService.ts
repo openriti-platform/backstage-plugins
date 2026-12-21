@@ -3,12 +3,12 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   fetchAllPages,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import type {
   TraitResponse,
   ComponentTraitResponse,
   UpdateComponentTraitsRequest as UpdateTraitsRequest,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   getName,
   getDisplayName,

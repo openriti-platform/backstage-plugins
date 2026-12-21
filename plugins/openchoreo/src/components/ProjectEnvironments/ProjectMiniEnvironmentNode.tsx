@@ -20,11 +20,11 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
+import { StatusBadge } from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   useProjectUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import type { ProjectEnvironment } from '../../api/OpenChoreoClientApi';
 import { useProjectMiniEnvironmentNodeStyles } from './styles';
 import { useProjectEnvironmentsContext } from './ProjectEnvironmentsContext';

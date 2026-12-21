@@ -1,5 +1,5 @@
 import type { DiscoveryApi, FetchApi } from '@backstage/core-plugin-api';
-import type { ReleaseLineResource } from '@openchoreo/backstage-plugin-common';
+import type { ReleaseLineResource } from '@openriti/backstage-plugin-common';
 
 interface ReleaseLineRef {
   namespaceName: string;

@@ -71,7 +71,7 @@ export const useProjectDeployFlowCanvasStyles = makeStyles(theme => ({
 /**
  * Compact `Set up` tile shown as the leftmost node on the deploy canvas.
  * Width/height come from MINI_SETUP_NODE_* constants in
- * @openchoreo/backstage-plugin-react so the dagre layout reserves the
+ * @openriti/backstage-plugin-react so the dagre layout reserves the
  * correct space.
  */
 export const useProjectSetupCardCompactStyles = makeStyles(theme => ({

@@ -27,7 +27,7 @@ const main = (argv: string[]) => {
     )
     .option(
       '--registry <url>',
-      `npm registry the scaffold resolves @openchoreo/* packages from (default: the registry npm uses for @openchoreo, else ${DEFAULT_REGISTRY})`,
+      `npm registry the scaffold resolves @openriti/* packages from (default: the registry npm uses for @openriti, else ${DEFAULT_REGISTRY})`,
     )
     .option(
       '--skip-install',

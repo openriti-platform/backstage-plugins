@@ -1,7 +1,7 @@
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef } from '@backstage/catalog-model';
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoFinopsUpdatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoFinopsUpdatePermission } from '@openriti/backstage-plugin-common';
 
 export interface UseFinopsUpdatePermissionResult {
   /** Whether the user has permission to apply/dismiss FinOps recommendations */

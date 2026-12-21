@@ -1,11 +1,11 @@
-import { translateProjectToEntity } from '@openchoreo/backstage-plugin-catalog-backend-module';
+import { translateProjectToEntity } from '@openriti/backstage-plugin-catalog-backend-module';
 import { createProjectAction } from './project';
 
 const mockPOST = jest.fn();
 const mockGET = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     POST: mockPOST,
     GET: mockGET,
@@ -14,7 +14,7 @@ jest.mock('@openchoreo/openchoreo-client-node', () => ({
   })),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-catalog-backend-module', () => ({
+jest.mock('@openriti/backstage-plugin-catalog-backend-module', () => ({
   translateProjectToEntity: jest.fn((data: any, _ns: string, opts: any) => ({
     apiVersion: 'backstage.io/v1alpha1',
     kind: 'System',

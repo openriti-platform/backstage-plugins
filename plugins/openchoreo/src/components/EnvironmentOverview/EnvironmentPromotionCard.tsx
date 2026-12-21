@@ -4,7 +4,7 @@ import AccountTreeIcon from '@material-ui/icons/AccountTree';
 import { Link } from '@backstage/core-components';
 import { useNavigate } from 'react-router-dom';
 import { parseEntityRef } from '@backstage/catalog-model';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import { useEnvironmentOverviewStyles } from './styles';
 import { useEnvironmentPipelines } from './useEnvironmentPipelines';
 import { shouldNavigateOnRowClick } from '../../utils/shouldNavigateOnRowClick';

@@ -5,8 +5,8 @@ import type {
   FactRetrieverContext,
   TechInsightFact,
 } from '@backstage-community/plugin-tech-insights-node';
-import { createOpenChoreoApiClient } from '@openchoreo/openchoreo-client-node';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import { createOpenChoreoApiClient } from '@openriti/openriti-client-node';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
 
 export type OpenChoreoApiClient = ReturnType<typeof createOpenChoreoApiClient>;
 

@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useDoraBreakdown } from './useDoraBreakdown';
 import { observabilityApiRef } from '../../api/ObservabilityApi';
 import type { DoraMetricsResponse } from '../../types';

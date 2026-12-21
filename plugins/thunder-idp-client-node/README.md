@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-thunder-idp-client-node
+# @openriti/backstage-plugin-thunder-idp-client-node
 
 Auto-generated TypeScript API clients for [Thunder Identity Provider](https://github.com/asgardeo/thunder) User and Group Management APIs.
 
@@ -29,7 +29,7 @@ yarn install
 import {
   createThunderUserClient,
   createThunderGroupClient,
-} from '@openchoreo/backstage-plugin-thunder-idp-client-node';
+} from '@openriti/backstage-plugin-thunder-idp-client-node';
 
 // Create API clients
 const userClient = createThunderUserClient({
@@ -72,7 +72,7 @@ const { data: groups, error: groupError } = await groupClient.GET('/groups', {
 For Backstage backend modules, use the config-based factory:
 
 ```typescript
-import { createThunderClientsFromConfig } from '@openchoreo/backstage-plugin-thunder-idp-client-node';
+import { createThunderClientsFromConfig } from '@openriti/backstage-plugin-thunder-idp-client-node';
 import { LoggerService } from '@backstage/backend-plugin-api';
 import { Config } from '@backstage/config';
 
@@ -360,7 +360,7 @@ Current Thunder version: Check `thunderVersion` in `package.json`
 Generated clients are version-specific to the Thunder release. The version constant is exported:
 
 ```typescript
-import { THUNDER_VERSION } from '@openchoreo/backstage-plugin-thunder-idp-client-node';
+import { THUNDER_VERSION } from '@openriti/backstage-plugin-thunder-idp-client-node';
 
 console.log('Using Thunder version:', THUNDER_VERSION); // e.g., "v0.10.0"
 ```

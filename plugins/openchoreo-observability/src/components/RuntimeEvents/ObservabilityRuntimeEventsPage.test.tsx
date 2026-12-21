@@ -12,7 +12,7 @@ jest.mock('../common/ReleaseLineFilter', () => ({
 
 const mockUseEventsPermission = jest.fn();
 const mockUseProjectEnvironments = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useEventsPermission: (...args: any[]) => mockUseEventsPermission(...args),
   ForbiddenState: ({ message }: any) => (
     <div data-testid="forbidden-state">{message}</div>

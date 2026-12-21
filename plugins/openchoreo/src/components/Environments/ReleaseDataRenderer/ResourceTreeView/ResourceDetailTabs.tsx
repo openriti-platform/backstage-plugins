@@ -9,7 +9,7 @@ import {
 } from '@material-ui/core';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import YAML from 'yaml';
-import { YamlViewer } from '@openchoreo/backstage-design-system';
+import { YamlViewer } from '@openriti/backstage-design-system';
 import { useTreeStyles } from './treeStyles';
 import { ResourceEventsTable } from './ResourceEventsTable';
 import { ResourcePodLogsViewer } from './ResourcePodLogsViewer';

@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { WorkflowRunDetailsPage } from './WorkflowRunDetailsPage';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 
 // ---- Mocks ----
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   VerticalTabNav: ({ tabs, onChange, children }: any) => (
     <div data-testid="vertical-tab-nav">
       {tabs.map((t: any) => (
@@ -22,7 +22,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   formatRelativeTime: (ts: string) => `relative(${ts})`,
   useUrlSyncedTab: ({ defaultTab }: any) => {
     const [tab, setTab] = require('react').useState(defaultTab);

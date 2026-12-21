@@ -9,14 +9,14 @@ import {
 } from '@material-ui/core';
 import ToggleButton from '@material-ui/lab/ToggleButton';
 import ToggleButtonGroup from '@material-ui/lab/ToggleButtonGroup';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import { Filters, MetricsViewMode } from '../../types';
 import { Component } from '../../hooks/useGetComponentsByProject';
 import {
   EnvironmentFilter,
   TimeRangeFilter,
   Environment,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useMetricsViewToggleStyles } from './styles';
 import { useFilterRowStyles } from '../common/styles';
 

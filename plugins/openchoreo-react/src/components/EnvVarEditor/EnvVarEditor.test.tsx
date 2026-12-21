@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { EnvVar } from '@openchoreo/backstage-plugin-common';
+import type { EnvVar } from '@openriti/backstage-plugin-common';
 import { EnvVarEditor } from './EnvVarEditor';
 
 function renderEditor(

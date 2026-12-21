@@ -1,7 +1,7 @@
 // Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import type { Project } from '@openchoreo/cell-diagram';
+import type { Project } from '@openriti/cell-diagram';
 import {
   diagramReleaseLines,
   filterProjectByReleaseLine,

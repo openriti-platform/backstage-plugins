@@ -1,5 +1,5 @@
 ---
-'@openchoreo/cell-diagram': patch
+'@openriti/cell-diagram': patch
 ---
 
 Replace the `gsap` dependency with CSS keyframe animations for the diagram

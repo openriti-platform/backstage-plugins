@@ -1,9 +1,9 @@
-# @openchoreo/backstage-plugin-tech-insights-scorecards
+# @openriti/backstage-plugin-tech-insights-scorecards
 
 Scorecards over Backstage Tech Insights: a catalog-wide page with a pass-rate summary and a
 breakdown by kind, the checks table and editor (draft, dry-run, publish), and a Data sources
 panel; plus a scorecard tab on each entity page. Checks are managed through
-`@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks`, without a config
+`@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks`, without a config
 change or restart.
 
 ## Install
@@ -11,7 +11,7 @@ change or restart.
 The plugin supports the New Frontend System and frontend feature discovery:
 
 ```bash
-yarn --cwd packages/app add @openchoreo/backstage-plugin-tech-insights-scorecards \
+yarn --cwd packages/app add @openriti/backstage-plugin-tech-insights-scorecards \
   @backstage-community/plugin-tech-insights-maturity
 ```
 
@@ -33,7 +33,7 @@ flag, but a portal whose other `maturityApiRef` users do can add `techInsightsMa
 from `./alpha`, which passes it through.
 
 Backend: `@backstage-community/plugin-tech-insights-backend`,
-`@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks`, and any fact
+`@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks`, and any fact
 collector modules, each with a `techInsights.factRetrievers.<id>` schedule.
 
 ## Configure
@@ -134,7 +134,7 @@ techInsights:
 ## Permissions
 
 Check management is guarded by the permissions in
-`@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common`. The page needs
+`@openriti/backstage-plugin-tech-insights-dynamic-checks-common`. The page needs
 `tech-insights.dynamic-check.read` when it shows checks, and disables the actions a user isn't
 allowed to take; the backend enforces the same permissions. With `showChecks: false` the page
 doesn't require that permission, and the scores it shows are subject to tech-insights' own.

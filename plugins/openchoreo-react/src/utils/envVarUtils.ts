@@ -1,7 +1,7 @@
 import type {
   EnvVar,
   ModelsWorkload,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Status of an environment variable in the override context.

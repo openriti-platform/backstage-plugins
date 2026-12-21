@@ -12,7 +12,7 @@ import {
 import {
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { WorkflowPlaneEntityV1alpha1 } from '../kinds/WorkflowPlaneEntityV1alpha1';
 
 /**

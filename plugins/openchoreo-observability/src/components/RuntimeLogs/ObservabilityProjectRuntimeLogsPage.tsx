@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box, Typography, Button } from '@material-ui/core';
 
 import { useApiHolder } from '@backstage/core-plugin-api';
 import { Alert } from '@material-ui/lab';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { LogsFilter } from './LogsFilter';
 import { LogsTable } from './LogsTable';
 import { LogsActions } from './LogsActions';
@@ -19,13 +19,13 @@ import {
   useLogsPermission,
   ForbiddenState,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 import { useProjectReleaseLineComponents } from '../../hooks/useComponentReleaseLines';
 import { useSelectedReleaseLine } from '../../hooks/useSelectedReleaseLine';
 import { parseComponentsParam } from '../../utils/urlComponents';
 import { componentLogsUrl } from '../../utils/componentLogsUrl';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useRuntimeLogsStyles } from './styles';
 import type { RenderLogRowAction } from './LogEntry';
 import { logRowActionRendererApiRef } from '../../api/LogRowActionRendererApi';

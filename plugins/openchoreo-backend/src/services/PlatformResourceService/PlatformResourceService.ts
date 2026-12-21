@@ -2,7 +2,7 @@ import { LoggerService } from '@backstage/backend-plugin-api';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 // Type for GET definition response - returns full CRD as unstructured JSON
 type ResourceDefinitionResponse = {

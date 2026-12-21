@@ -17,7 +17,7 @@ import {
   Box,
 } from '@material-ui/core';
 import { alpha, useTheme } from '@material-ui/core/styles';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 
 type SecretType = 'basic-auth' | 'ssh-auth';
 

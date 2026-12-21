@@ -8,8 +8,8 @@ import { PlatformOverviewPage } from './PlatformOverviewPage';
 
 let capturedGraphViewProps: Record<string, any> = {};
 
-jest.mock('@openchoreo/backstage-plugin-react', () => {
-  const actual = jest.requireActual('@openchoreo/backstage-plugin-react');
+jest.mock('@openriti/backstage-plugin-react', () => {
+  const actual = jest.requireActual('@openriti/backstage-plugin-react');
   return {
     ...actual,
     // PlatformOverviewGraphView uses d3-zoom, MutationObserver, SVG — needs real DOM

@@ -1,4 +1,4 @@
-import type { ComponentEndpointSummary } from '@openchoreo/backstage-plugin-common';
+import type { ComponentEndpointSummary } from '@openriti/backstage-plugin-common';
 import {
   endpointCards,
   newWorkloadEndpointName,

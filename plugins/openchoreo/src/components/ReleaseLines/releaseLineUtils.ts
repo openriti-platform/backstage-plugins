@@ -6,7 +6,7 @@ import {
   type ReleaseLineOverrides,
   type ReleaseLineResource,
   type ReleaseLineSummary,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /** Release line names are Kubernetes object names (DNS-1123 labels). */
 export const RELEASE_LINE_NAME_PATTERN = /^[a-z0-9]([-a-z0-9]*[a-z0-9])?$/;

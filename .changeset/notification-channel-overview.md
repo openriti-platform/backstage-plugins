@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Restore the Overview tab of notification channels, which has been empty since the entity pages moved to the

@@ -17,7 +17,7 @@ import {
   RELATION_PIPELINE_USED_BY,
   RELATION_NOTIFIES,
   RELATION_NOTIFIED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 import { ClusterComponentTypeEntityProcessor } from './ClusterComponentTypeEntityProcessor';
 import { ClusterResourceTypeEntityProcessor } from './ClusterResourceTypeEntityProcessor';

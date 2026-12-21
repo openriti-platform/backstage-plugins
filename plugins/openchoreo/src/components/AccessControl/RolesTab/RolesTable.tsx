@@ -29,7 +29,7 @@ import DeleteIcon from '@material-ui/icons/DeleteOutlined';
 import EditIcon from '@material-ui/icons/EditOutlined';
 import SearchIcon from '@material-ui/icons/Search';
 import WarningIcon from '@material-ui/icons/Warning';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { useStyles } from './styles';
 import { SCOPE_CLUSTER, type BindingScope } from '../constants';
 import { useActions } from '../hooks';

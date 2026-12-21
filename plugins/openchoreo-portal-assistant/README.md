@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-portal-assistant
+# @openriti/backstage-plugin-openriti-portal-assistant
 
 The Backstage frontend for the **Portal Assistant** — the OpenRiti AI assistant. Provides
 the chat drawer and the contextual launchers mounted on component pages
@@ -7,7 +7,7 @@ is no global FAB — see "Status" below.
 
 ## Requirements
 
-Requires [`@openchoreo/backstage-plugin`](../openchoreo) (the OpenRiti
+Requires [`@openriti/backstage-plugin`](../openchoreo) (the OpenRiti
 core plugin) to be installed in the same Backstage app. The core plugin
 provides the fetch / permission / auth APIs this plugin uses.
 
@@ -61,7 +61,7 @@ app:
 A host that does not use discovery installs the same export by hand:
 
 ```tsx
-import assistantFeature from '@openchoreo/backstage-plugin-openchoreo-portal-assistant/alpha';
+import assistantFeature from '@openriti/backstage-plugin-openriti-portal-assistant/alpha';
 
 export default createPortalApp({ features: [assistantFeature] }).createRoot();
 ```
@@ -69,14 +69,14 @@ export default createPortalApp({ features: [assistantFeature] }).createRoot();
 Keep it the _default_ export either way — discovery reads nothing else.
 
 The wiring deliberately does **not** live in
-`@openchoreo/backstage-portal-app`: this is a private plugin, and keeping it
+`@openriti/backstage-portal-app`: this is a private plugin, and keeping it
 out of the shell is what lets the shell be published. A portal that should not
 ship the assistant drops the install.
 
 The drawer mounts itself at the app root via `AppRootWrapperBlueprint`, so
 hosts no longer wrap the shell in `<AssistantDrawerProvider>` by hand. The
 remaining surfaces reach the host through `portalAssistantIntegrationApiRef`
-(see `usePortalAssistant` in `@openchoreo/backstage-plugin-react`), which
+(see `usePortalAssistant` in `@openriti/backstage-plugin-react`), which
 renders nothing when no implementation is registered.
 
 `BuildPagePromptLauncher` and `LogsPageDebugPrompt` are exported but currently

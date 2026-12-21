@@ -1,8 +1,8 @@
 ---
-'@openchoreo/backstage-plugin': minor
+'@openriti/backstage-plugin': minor
 ---
 
-Make `@openchoreo/backstage-plugin/alpha` work under Backstage feature
+Make `@openriti/backstage-plugin/alpha` work under Backstage feature
 discovery. The default export is now a feature loader that yields the plugin
 together with `openChoreoAppModule`, instead of the plugin on its own.
 

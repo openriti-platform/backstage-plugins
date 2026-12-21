@@ -1,6 +1,6 @@
 import { Entity } from '@backstage/catalog-model';
 import { useMemo } from 'react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 export interface UseGetNamespaceAndProjectByEntityResult {
   namespace: string | undefined;

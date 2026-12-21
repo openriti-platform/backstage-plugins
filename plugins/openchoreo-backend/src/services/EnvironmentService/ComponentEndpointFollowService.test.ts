@@ -1,12 +1,12 @@
 import { mockServices } from '@backstage/backend-test-utils';
 import { ConflictError, NotFoundError } from '@backstage/errors';
-import { createOkResponse } from '@openchoreo/test-utils';
+import { createOkResponse } from '@openriti/test-utils';
 import { ComponentEndpointFollowService } from './ComponentEndpointFollowService';
 
 const mockGET = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({ GET: mockGET })),
   fetchAllPages: jest.fn((fetchPage: (cursor?: string) => Promise<any>) =>
     fetchPage(undefined).then((page: any) => page.items),

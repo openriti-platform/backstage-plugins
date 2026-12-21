@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-openchoreo-ci",
+  "name": "@openriti/backstage-plugin-openriti-ci",
   "version": "1.4.0-m.3",
   "description": "Backstage frontend plugin for OpenRiti CI: build and workflow runs, run logs, and manual build triggers on component pages.",
   "license": "Apache-2.0",
@@ -35,7 +35,7 @@
     "role": "frontend-plugin",
     "pluginId": "openchoreo-ci",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-openchoreo-ci"
+      "@openriti/backstage-plugin-openriti-ci"
     ]
   },
   "sideEffects": false,
@@ -58,9 +58,9 @@
     "@material-ui/core": "4.12.4",
     "@material-ui/icons": "4.11.3",
     "@material-ui/lab": "4.0.0-alpha.61",
-    "@openchoreo/backstage-design-system": "workspace:^",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/backstage-plugin-react": "workspace:^",
+    "@openriti/backstage-design-system": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/backstage-plugin-react": "workspace:^",
     "@rjsf/core": "5.24.13",
     "@rjsf/material-ui": "5.24.13",
     "@rjsf/utils": "5.24.13",
@@ -70,7 +70,7 @@
     "yaml": "^2.8.1"
   },
   "peerDependencies": {
-    "@openchoreo/backstage-plugin": "^1.4.0-m.3",
+    "@openriti/backstage-plugin": "^1.4.0-m.3",
     "react": "^18.0.0",
     "react-router-dom": "^6.0.0"
   },
@@ -79,7 +79,7 @@
     "@backstage/core-app-api": "^1.20.7",
     "@backstage/dev-utils": "^1.2.0",
     "@backstage/test-utils": "^1.8.0",
-    "@openchoreo/test-utils": "workspace:^",
+    "@openriti/test-utils": "workspace:^",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "14.3.1",
     "@testing-library/user-event": "14.6.1",

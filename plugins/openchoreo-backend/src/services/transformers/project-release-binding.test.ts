@@ -1,4 +1,4 @@
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 import {
   transformProjectReleaseBinding,
   deriveProjectDeploymentStatus,

@@ -6,11 +6,11 @@ import {
   Paper,
   Typography,
 } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import {
   VirtualizedLogList,
   useAutoLoadWhenEmpty,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useFillPageHeight } from '../../hooks/useFillPageHeight';
 import { AuditEventRow } from './AuditEventRow';
 import { getAuditColumnStyle } from './columns';

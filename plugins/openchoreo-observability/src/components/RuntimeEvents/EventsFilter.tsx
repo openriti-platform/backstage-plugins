@@ -11,7 +11,7 @@ import {
   Environment,
   EnvironmentFilter,
   TimeRangeFilter,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   RuntimeEventsFilters,
   SELECTED_FIELDS,

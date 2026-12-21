@@ -5,8 +5,8 @@ import LockOpenIcon from '@material-ui/icons/LockOpen';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import type { Entity } from '@backstage/catalog-model';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   openChoreoClientApiRef,
   type ResourceTypeOutput,

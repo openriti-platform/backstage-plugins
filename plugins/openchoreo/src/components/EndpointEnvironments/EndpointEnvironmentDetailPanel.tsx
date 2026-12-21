@@ -25,14 +25,14 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import ReportProblemOutlinedIcon from '@material-ui/icons/ReportProblemOutlined';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import { useNavigate } from 'react-router-dom';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
-import type { ResolvedEndpointBackend } from '@openchoreo/backstage-plugin-common';
+import { StatusBadge } from '@openriti/backstage-design-system';
+import type { ResolvedEndpointBackend } from '@openriti/backstage-plugin-common';
 import {
   formatRelativeTime,
   useEndpointPromoteToEnvPermission,
   useEndpointReleaseBindingDeletePermission,
   useEndpointReleaseBindingUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useNotification } from '../../hooks';
 import { NotificationBanner } from '../Environments/components';
 import { URLRow } from '../Environments/components/InvokeUrlsDialog';

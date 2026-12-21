@@ -49,7 +49,7 @@ import {
 } from '@backstage/plugin-techdocs-common';
 
 import { AboutField } from '@backstage/plugin-catalog';
-import { useResourceDefinitionPermission } from '@openchoreo/backstage-plugin-react';
+import { useResourceDefinitionPermission } from '@openriti/backstage-plugin-react';
 
 const useStyles = makeStyles({
   gridItemCard: {

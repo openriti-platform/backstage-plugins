@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { EmptyState } from '@backstage/core-components';
-import type { FeatureName } from '@openchoreo/backstage-plugin-common';
+import type { FeatureName } from '@openriti/backstage-plugin-common';
 import { useOpenChoreoFeatures } from '../../hooks/useOpenChoreoFeatures';
 
 export interface FeatureGatedContentProps {

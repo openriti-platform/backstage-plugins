@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ComponentProps } from 'react';
 import { makeStyles } from '@material-ui/core/styles';
 import { EntityCatalogGraphCard } from '@backstage/plugin-catalog-graph';
-import { CustomGraphNode } from '@openchoreo/backstage-plugin-react';
+import { CustomGraphNode } from '@openriti/backstage-plugin-react';
 
 /**
  * Match the OverviewCard title convention used by DeploymentStatusCard /

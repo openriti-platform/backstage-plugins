@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-backend-module-github
+# @openriti/backstage-plugin-tech-insights-backend-module-github
 
 A Tech Insights fact retriever, `githubRepositoryFactRetriever`, that reads the GitHub repository
 behind each Component and ReleaseLine and the protection of the branch it builds from, through the
@@ -32,7 +32,7 @@ request and forbidding force pushes are examples, since the other source can't l
 
 ```ts
 backend.add(
-  import('@openchoreo/backstage-plugin-tech-insights-backend-module-github'),
+  import('@openriti/backstage-plugin-tech-insights-backend-module-github'),
 );
 ```
 

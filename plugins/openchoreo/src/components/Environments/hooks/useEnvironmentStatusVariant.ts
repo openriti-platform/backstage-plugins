@@ -1,4 +1,4 @@
-import type { StatusType } from '@openchoreo/backstage-design-system';
+import type { StatusType } from '@openriti/backstage-design-system';
 
 export interface EnvironmentStatusVariant {
   variant: StatusType;

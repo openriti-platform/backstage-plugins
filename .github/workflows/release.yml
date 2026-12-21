@@ -19,7 +19,7 @@ jobs:
   # dependency tree (this repo needs them — see enableScripts in .yarnrc.yml).
   # If that ran in the job holding `id-token: write`, any compromised
   # dependency could mint an npm publish credential from the OIDC endpoint and
-  # ship arbitrary code as @openchoreo. The `npm-publish` environment approval
+  # ship arbitrary code as @openriti. The `npm-publish` environment approval
   # does not help: it gates job start, so scripts still run after approval.
   #
   # So: `build` installs and compiles with no OIDC access and emits tarballs;
@@ -174,7 +174,7 @@ jobs:
     # Bound to a protected environment with required reviewers. npm matches the
     # OIDC claim against repository + workflow filename + THIS environment name,
     # so renaming it here also requires updating every package's trusted
-    # publisher (`npm trust github @openchoreo/<pkg> --environment ...`).
+    # publisher (`npm trust github @openriti/<pkg> --environment ...`).
     environment: npm-publish
     permissions:
       # Deliberately minimal. No `contents: read` — this job does not check out
@@ -281,7 +281,7 @@ jobs:
 
       - name: Wait for the release on npm
         # A just-published version can take a while to show up in the
-        # registry's metadata, and the scaffold pins every @openchoreo/*
+        # registry's metadata, and the scaffold pins every @openriti/*
         # package to it.
         run: |
           while read -r loc; do
@@ -298,12 +298,12 @@ jobs:
           done < publish-order.txt
 
       # Runs after publish, because the scaffold installs the just-published
-      # @openchoreo/* versions. By then those packages are already on npm, so
+      # @openriti/* versions. By then those packages are already on npm, so
       # a failure here stops only the template push, not the npm release or
       # the image retag.
       - name: Smoke-test the portal scaffold
         run: |
-          create-portal --name openchoreo-portal --path /tmp/verify-portal --skip-install
+          create-portal --name openriti-portal --path /tmp/verify-portal --skip-install
           cd /tmp/verify-portal
           yarn install --no-immutable
           yarn tsc
@@ -311,7 +311,7 @@ jobs:
       - name: Package the template for publishing
         # Tarred so file modes survive the artifact round trip.
         run: |
-          create-portal --name openchoreo-portal --path /tmp/portal-template-render --skip-install
+          create-portal --name openriti-portal --path /tmp/portal-template-render --skip-install
           rm -rf /tmp/portal-template-render/.git
           tar -czf portal-template.tgz -C /tmp/portal-template-render .
 

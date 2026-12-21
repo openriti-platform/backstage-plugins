@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import { useContainerForm, UseContainerFormOptions } from './useContainerForm';
-import type { Container } from '@openchoreo/backstage-plugin-common';
+import type { Container } from '@openriti/backstage-plugin-common';
 
 describe('useContainerForm', () => {
   const makeContainer = (overrides: Partial<Container> = {}): Container => ({

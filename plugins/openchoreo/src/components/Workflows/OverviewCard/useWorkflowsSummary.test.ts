@@ -1,8 +1,8 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useWorkflowsSummary } from './useWorkflowsSummary';
 
 const entity: Entity = {
@@ -19,8 +19,8 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
 
 // Keep the real query/mutation seams; stub only the catalog-traversing entity
 // resolver so we don't have to wire up the catalog API for the ref walk.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useComponentEntityDetails: () => ({
     getEntityDetails: jest.fn().mockResolvedValue({
       componentName: 'checkout',

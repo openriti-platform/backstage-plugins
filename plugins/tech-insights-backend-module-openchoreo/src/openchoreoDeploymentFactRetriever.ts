@@ -3,9 +3,9 @@ import type {
   FactRetriever,
   TechInsightFact,
 } from '@backstage-community/plugin-tech-insights-node';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
-import { fetchAllPages } from '@openchoreo/openchoreo-client-node';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
+import { fetchAllPages } from '@openriti/openriti-client-node';
 import {
   collectOpenChoreoFacts,
   createServiceClient,

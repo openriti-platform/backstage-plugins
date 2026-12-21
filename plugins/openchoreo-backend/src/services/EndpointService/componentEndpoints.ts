@@ -3,14 +3,14 @@ import {
   fetchAllPages,
   type createOpenChoreoApiClient,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   endpointManagingComponent,
   endpointManagingReleaseLine,
   isSameReleaseLine,
   toStoredReleaseLine,
   type ComponentEndpointSummary,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 type OpenChoreoApiClient = ReturnType<typeof createOpenChoreoApiClient>;
 type Endpoint = OpenChoreoComponents['schemas']['Endpoint'];

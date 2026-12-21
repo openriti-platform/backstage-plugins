@@ -29,7 +29,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => ({ entity }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   DetailPageLayout: ({ title, actions, children }: any) => (
     <div>
       <h1>{title}</h1>
@@ -42,8 +42,8 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   RjsfForm: ({ onChange }: any) => (
     <button
       data-testid="rjsf-change"

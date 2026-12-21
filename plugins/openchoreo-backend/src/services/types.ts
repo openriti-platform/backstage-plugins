@@ -1,7 +1,7 @@
 import type {
   APIResponse,
   ListResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Shared response wrappers for the *InfoService BFF services.

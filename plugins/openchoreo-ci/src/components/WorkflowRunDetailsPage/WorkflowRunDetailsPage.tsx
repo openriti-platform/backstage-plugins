@@ -6,18 +6,18 @@ import EventNoteOutlinedIcon from '@material-ui/icons/EventNoteOutlined';
 import {
   VerticalTabNav,
   TabItemData,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   useUrlSyncedTab,
   DetailPageLayout,
-} from '@openchoreo/backstage-plugin-react';
-import type { RunDetailsTab } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
+import type { RunDetailsTab } from '@openriti/backstage-plugin-react';
 import { BuildStatusChip } from '../BuildStatusChip';
 import { LogsContent } from '../BuildLogs';
 import { EventsContent } from '../BuildEvents';
 import { RunMetadataContent } from '../RunMetadataContent';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 import type { GitFieldMapping } from '../../utils/schemaExtensions';
 
 interface WorkflowRunDetailsPageProps {

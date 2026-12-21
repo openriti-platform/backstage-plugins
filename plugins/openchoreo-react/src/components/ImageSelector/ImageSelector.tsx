@@ -6,7 +6,7 @@ import {
   MenuItem,
   InputLabel,
 } from '@material-ui/core';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 import { formatRelativeTime } from '../../utils/timeUtils';
 
 export interface ImageSelectorProps {

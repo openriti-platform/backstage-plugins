@@ -14,7 +14,7 @@ import {
 } from '@backstage/plugin-catalog-react';
 import { catalogApiMock } from '@backstage/plugin-catalog-react/testUtils';
 import { scaffolderPlugin } from '@backstage/plugin-scaffolder';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { CustomTemplateListPage } from './CustomTemplateListPage';
 
 jest.mock('@backstage/plugin-scaffolder-react/alpha', () => ({

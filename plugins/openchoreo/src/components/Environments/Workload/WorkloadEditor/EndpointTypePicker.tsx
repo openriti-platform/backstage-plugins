@@ -11,7 +11,7 @@ import {
   parseEndpointTypeKey,
   type AllowedEndpointTypeEntry,
   type EndpointTypeOption,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 const useStyles = makeStyles(theme => ({
   panel: {

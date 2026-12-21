@@ -1,4 +1,4 @@
-import type { EnvVar } from '@openchoreo/backstage-plugin-common';
+import type { EnvVar } from '@openriti/backstage-plugin-common';
 import {
   mergeEnvVarsWithStatus,
   getBaseEnvVarsForContainer,

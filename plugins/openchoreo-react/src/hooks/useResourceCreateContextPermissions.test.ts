@@ -35,7 +35,7 @@ jest.mock('./useOpenChoreoFeatures', () => ({
   useAuthzEnabled: () => mockUseAuthzEnabled(),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   openchoreoResourceCreatePermission: {
     type: 'basic',
     name: 'openchoreo.resource.create',

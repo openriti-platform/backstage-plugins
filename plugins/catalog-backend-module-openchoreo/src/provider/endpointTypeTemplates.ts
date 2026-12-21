@@ -5,7 +5,7 @@ import {
   getDisplayName,
   getName,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { EtdToTemplateConverter } from '../converters/EtdToTemplateConverter';
 import type { OpenChoreoApiClient } from '../utils/openChoreoApiClient';
 

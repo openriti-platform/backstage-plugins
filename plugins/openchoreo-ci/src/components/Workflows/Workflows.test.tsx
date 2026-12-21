@@ -3,8 +3,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { TestApiProvider } from '@backstage/test-utils';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { openChoreoCiClientApiRef } from '../../api/OpenChoreoCiClientApi';
 import { Workflows } from './Workflows';
 
@@ -56,10 +56,10 @@ jest.mock('@backstage/core-components', () => ({
   ),
 }));
 
-// Mock @openchoreo/backstage-plugin-react
+// Mock @openriti/backstage-plugin-react
 const mockUseBuildPermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useComponentEntityDetails: () => ({
     getEntityDetails: jest.fn().mockResolvedValue({
       componentName: 'test-component',
@@ -81,8 +81,8 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   BuildFailureNotifierSlot: () => null,
 }));
 
-// Mock @openchoreo/backstage-plugin-common
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+// Mock @openriti/backstage-plugin-common
+jest.mock('@openriti/backstage-plugin-common', () => ({
   CHOREO_LABELS: {
     WORKFLOW_PROJECT: 'openchoreo.io/project',
     WORKFLOW_COMPONENT: 'openchoreo.io/component',
@@ -98,8 +98,8 @@ jest.mock('../../utils/schemaExtensions', () => ({
   walkSchemaForGitFields: () => ({}),
 }));
 
-// Mock @openchoreo/backstage-design-system
-jest.mock('@openchoreo/backstage-design-system', () => ({
+// Mock @openriti/backstage-design-system
+jest.mock('@openriti/backstage-design-system', () => ({
   VerticalTabNav: ({ children, tabs }: any) => (
     <div data-testid="vertical-tab-nav">
       {tabs?.map((t: any) => (

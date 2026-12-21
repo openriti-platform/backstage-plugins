@@ -1,5 +1,5 @@
 /**
- * @openchoreo/backstage-plugin-react
+ * @openriti/backstage-plugin-react
  *
  * Shared React components, hooks, and utilities for OpenRiti Backstage plugins
  */

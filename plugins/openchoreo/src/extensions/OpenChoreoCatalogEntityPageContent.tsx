@@ -17,13 +17,13 @@ import {
   useEntity,
   type EntityLoadingStatus,
 } from '@backstage/plugin-catalog-react';
-import { VisuallyHidden } from '@openchoreo/backstage-design-system';
+import { VisuallyHidden } from '@openriti/backstage-design-system';
 import {
   OpenChoreoEntityLayout,
   useReleaseLineComponentEntity,
   useResourceDefinitionPermission,
-} from '@openchoreo/backstage-plugin-react';
-import { isOpenChoreoReleaseLine } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-react';
+import { isOpenChoreoReleaseLine } from '@openriti/backstage-plugin-common';
 import { selectEntityRoutes } from './selectEntityRoutes';
 import {
   useDeleteEntityMenuItems,

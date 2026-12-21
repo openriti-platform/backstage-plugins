@@ -6,7 +6,7 @@ import {
   getName,
   getDisplayName,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 // Type definitions from the OpenAPI spec
 export type ActionInfo = OpenChoreoComponents['schemas']['ActionInfo'];

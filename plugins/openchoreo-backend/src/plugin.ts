@@ -30,16 +30,16 @@ import { ClusterDataPlaneInfoService } from './services/ClusterDataPlaneService/
 import { PlatformResourceService } from './services/PlatformResourceService/PlatformResourceService';
 import { WirelogsInfoService } from './services/WirelogsService/WirelogsInfoService';
 import { VersionService } from './services/VersionService/VersionService';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
-import { openchoreoPermissions } from '@openchoreo/backstage-plugin-common';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
+import { openchoreoPermissions } from '@openriti/backstage-plugin-common';
 import {
   matchesCapability,
   openchoreoNamespacedResourceRef,
-} from '@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy';
+} from '@openriti/backstage-plugin-permission-backend-module-openriti-policy';
 import {
   annotationStoreRef,
   immediateCatalogServiceRef,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 /**
  * choreoPlugin backend plugin

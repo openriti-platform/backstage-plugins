@@ -17,12 +17,12 @@ import {
   JsonRulesEngineFactCheckerFactory,
   type TechInsightJsonRuleCheck,
 } from '@backstage-community/plugin-tech-insights-backend-module-jsonfc';
-import githubFacts from '@openchoreo/backstage-plugin-tech-insights-backend-module-github';
-import openChoreoFacts from '@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo';
+import githubFacts from '@openriti/backstage-plugin-tech-insights-backend-module-github';
+import openChoreoFacts from '@openriti/backstage-plugin-tech-insights-backend-module-openriti';
 import {
   OpenChoreoTokenService,
   openChoreoTokenServiceRef,
-} from '@openchoreo/openchoreo-auth';
+} from '@openriti/openriti-auth';
 import { DynamicCheckRegistry } from './DynamicCheckRegistry';
 import {
   EvaluableCheckRegistry,
@@ -39,7 +39,7 @@ async function createDatabase() {
   const knex = await databases.init('SQLITE_3');
   await knex.migrate.latest({
     directory: resolvePackagePath(
-      '@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks',
+      '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks',
       'migrations',
     ),
     tableName: 'dynamic_checks_migrations',

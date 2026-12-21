@@ -24,10 +24,10 @@ jest.mock('@backstage/core-components', () => ({
   },
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   // Use the real design-system exports (so the real Skeleton renders); only
   // stub StatusBadge to keep the label-assertions below simple.
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+  ...jest.requireActual('@openriti/backstage-design-system'),
   StatusBadge: ({ label }: any) => (
     <span data-testid="status-badge">{label}</span>
   ),

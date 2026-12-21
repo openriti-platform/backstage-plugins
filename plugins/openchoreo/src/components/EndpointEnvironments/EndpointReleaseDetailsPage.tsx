@@ -3,8 +3,8 @@ import { Box, Button, CircularProgress, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { DetailPageLayout } from '@openchoreo/backstage-plugin-react';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { DetailPageLayout } from '@openriti/backstage-plugin-react';
 import {
   openChoreoClientApiRef,
   type EndpointEnvironment,

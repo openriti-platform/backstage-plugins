@@ -2,8 +2,8 @@ import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
-import type { ComponentResponse } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-client-node';
+import type { ComponentResponse } from '@openriti/backstage-plugin-common';
 import { Config } from '@backstage/config';
 import {
   buildComponentResource,
@@ -15,12 +15,12 @@ import {
   CHOREO_ANNOTATIONS,
   ComponentTypeUtils,
   parseWorkflowParametersAnnotation,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   type ImmediateCatalogService,
   type AnnotationStore,
   translateComponentToEntity,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 import type { AuthService } from '@backstage/backend-plugin-api';
 
 /**

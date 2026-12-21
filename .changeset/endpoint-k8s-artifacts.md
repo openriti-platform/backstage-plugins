@@ -1,7 +1,7 @@
 ---
-'@openchoreo/openchoreo-client-node': minor
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
+'@openriti/openriti-client-node': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
 ---
 
 Show the Kubernetes artifacts of an Endpoint on its deploy page.

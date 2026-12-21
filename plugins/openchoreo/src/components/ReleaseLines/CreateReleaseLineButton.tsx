@@ -1,7 +1,7 @@
 import Button from '@material-ui/core/Button';
 import Tooltip from '@material-ui/core/Tooltip';
 import AddIcon from '@material-ui/icons/Add';
-import { useComponentUpdatePermission } from '@openchoreo/backstage-plugin-react';
+import { useComponentUpdatePermission } from '@openriti/backstage-plugin-react';
 
 export interface CreateReleaseLineButtonProps {
   onClick: () => void;

@@ -16,7 +16,7 @@ import {
   useChoreoTokens,
   lightTokens,
   darkTokens,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   container: {

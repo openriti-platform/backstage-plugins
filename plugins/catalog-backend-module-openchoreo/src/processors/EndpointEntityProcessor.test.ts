@@ -10,7 +10,7 @@ import {
   RELATION_INSTANCE_OF,
   RELATION_ROUTED_BY,
   RELATION_ROUTES_TO,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { EndpointEntityProcessor } from './EndpointEntityProcessor';
 
 const location = { type: 'url', target: 'http://example.com' };

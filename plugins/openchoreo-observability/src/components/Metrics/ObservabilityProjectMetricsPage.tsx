@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   PageLoader,
   RefreshOverlay,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   Grid,
   Card,
@@ -16,12 +16,12 @@ import {
 } from '@material-ui/core';
 import { Alert } from '@material-ui/lab';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   useProjectEnvironments,
   useMetricsPermission,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 import { MetricsFilters } from './MetricsFilters';
 import { MetricsActions } from './MetricsActions';

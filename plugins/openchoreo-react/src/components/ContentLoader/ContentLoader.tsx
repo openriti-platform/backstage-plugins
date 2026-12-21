@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import { Box, CircularProgress } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import { ErrorState } from '../ErrorState';
 import { EmptyState } from '../EmptyState';
 

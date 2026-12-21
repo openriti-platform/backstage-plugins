@@ -18,7 +18,7 @@ import {
   CHOREO_ANNOTATIONS,
   MAX_ENDPOINT_BACKEND_WEIGHT,
   isEndpointBackendWeight,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import {
   useProjectWorkloadEndpoints,

@@ -12,9 +12,9 @@ import {
 } from '@material-ui/core';
 import { Alert } from '@material-ui/lab';
 import { useApi } from '@backstage/core-plugin-api';
-import { useReleaseLine } from '@openchoreo/backstage-plugin-react';
+import { useReleaseLine } from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { getErrorMessage } from '../../../utils/errorUtils';
 

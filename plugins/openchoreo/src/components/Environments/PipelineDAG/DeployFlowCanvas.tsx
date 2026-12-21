@@ -12,7 +12,7 @@ import {
   useMediaQuery,
   useTheme,
 } from '@material-ui/core';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import {
   buildEnvPipelineNodes,
   computePipelineLayout,
@@ -23,7 +23,7 @@ import {
   MINI_SETUP_NODE_WIDTH,
   PipelineEdge,
   useHtmlGraphZoom,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useDeployFlowCanvasStyles } from '../styles';
 import { MiniEnvironmentNode } from '../components/MiniEnvironmentNode';
 import { SetupCard } from '../components/SetupCard';

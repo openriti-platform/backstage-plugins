@@ -2,7 +2,7 @@ import { usePermission } from '@backstage/plugin-permission-react';
 import {
   dynamicCheckManagePermission,
   dynamicCheckReadPermission,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 export interface CheckPermissions {
   loading: boolean;

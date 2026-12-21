@@ -14,8 +14,8 @@ import {
 import DeleteIcon from '@material-ui/icons/Delete';
 import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
 import { NoTraitsAvailableMessage } from './NoTraitsAvailableMessage';
 import { generateUiSchemaWithTitles } from '../utils/rjsfUtils';

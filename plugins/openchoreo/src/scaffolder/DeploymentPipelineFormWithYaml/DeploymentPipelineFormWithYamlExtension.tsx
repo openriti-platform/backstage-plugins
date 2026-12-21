@@ -17,9 +17,9 @@ import AddIcon from '@material-ui/icons/Add';
 import DeleteIcon from '@material-ui/icons/Delete';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { YamlEditor } from '@openchoreo/backstage-plugin-react';
-import { FormYamlToggle } from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { YamlEditor } from '@openriti/backstage-plugin-react';
+import { FormYamlToggle } from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import YAML from 'yaml';
 import { useStyles } from './styles';
 import {

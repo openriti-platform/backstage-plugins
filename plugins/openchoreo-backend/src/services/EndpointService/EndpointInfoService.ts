@@ -4,7 +4,7 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   MAX_ENDPOINT_BACKENDS,
   buildComponentEndpoint,
@@ -22,7 +22,7 @@ import {
   type ComponentEndpointInput,
   type ComponentEndpointSummary,
   type EndpointTypeKind,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type { ApiSchemaResponse } from '../types';
 import {
   isLineBackend,

@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoComponentWorkflowCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoComponentWorkflowCreatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useComponentWorkflowPermission hook.

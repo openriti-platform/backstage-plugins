@@ -1,5 +1,5 @@
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import { observabilityApiRef } from '../api/ObservabilityApi';
 import { AuditQueryToken } from '../components/AuditLogs/types';
 import { AuditWindow, buildAuditQuery } from '../components/AuditLogs/query';

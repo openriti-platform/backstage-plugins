@@ -51,7 +51,7 @@ yarn workspace {plugin-name} start
 Example:
 
 ```bash
-yarn workspace @openchoreo/backstage-plugin-backend start
+yarn workspace @openriti/backstage-plugin-backend start
 ```
 
 Create new plugins:
@@ -87,7 +87,7 @@ For repo-only changes (docs, internal refactor, CI tweaks), run `yarn changeset 
 
 ### Bump types and the linked group
 
-`.changeset/config.json` declares a `linked` group containing every published `@openchoreo/*` package. When `yarn release:version` runs, every package in that group bumps to the **same** new version, using the **highest** bump type seen across all queued changesets. Practically:
+`.changeset/config.json` declares a `linked` group containing every published `@openriti/*` package. When `yarn release:version` runs, every package in that group bumps to the **same** new version, using the **highest** bump type seen across all queued changesets. Practically:
 
 - One `minor` changeset anywhere in the queue promotes the whole linked group from `1.1.x` to `1.2.0`.
 - If you're targeting a patch release branch (`release-v*`), every changeset in your PR must declare `patch`.
@@ -103,13 +103,14 @@ The `Changeset Check` workflow ([`.github/workflows/changeset-check.yml`](.githu
 
 ## Releasing
 
-Releases are tag-driven. Pushing a `v*.*.*` tag triggers the [release workflow](.github/workflows/release.yml), which publishes every public `@openchoreo/*` package to the **public npm registry** and then retags the Docker image in GHCR.
+Releases are tag-driven. Pushing a `v*.*.*` tag triggers the [release workflow](.github/workflows/release.yml), which publishes every public `@openriti/*` package to the **public npm registry** and then retags the Docker image in GHCR.
 
 **There are no publish secrets.** Authentication is [npm trusted publishing](https://docs.npmjs.com/trusted-publishers): the workflow mints a short-lived OIDC token (`id-token: write`) that npm exchanges for a publish credential. npm only accepts it from `openriti-platform/backstage-plugins`, from `release.yml`, in the `npm-publish` environment — a trusted publisher is configured per package with those exact claims. As a side effect every published version gets a signed [provenance attestation](https://docs.npmjs.com/generating-provenance-statements).
 
 Two consequences worth knowing:
 
-- **Moving the repository, renaming `release.yml`, or renaming the `npm-publish` environment breaks publishing** until every package's trusted publisher is reconfigured (`npm trust github @openchoreo/<pkg> --repository openriti-platform/backstage-plugins --file release.yml --environment npm-publish --allow-publish`). npm does not validate the config when it is saved, and a mismatch surfaces as a misleading `404` on publish, not an auth error.
+- **Moving the repository, renaming `release.yml`, or renaming the `npm-publish` environment breaks publishing** until every package's trusted publisher is reconfigured (`npm trust github @openriti/<pkg> --repository openriti-platform/backstage-plugins --file release.yml --environment npm-publish --allow-publish`). npm does not validate the config when it is saved, and a mismatch surfaces as a misleading `404` on publish, not an auth error.
+- **A new package cannot be published by CI until its name exists on npm.** npm cannot configure a trusted publisher for a name it has never seen. Before the first release that includes a new package, run `scripts/bootstrap-npm-packages.sh --execute` (publishes a `0.0.0-bootstrap.0` placeholder under the `bootstrap` dist-tag, without `latest`), then `scripts/configure-npm-trusted-publishers.sh --execute`. Both need an npm session with publish rights on `@openriti` and 2FA.
 - **The publish job never installs dependencies.** `yarn install` executes lifecycle scripts from the whole transitive tree, so running it alongside `id-token: write` would let a compromised dependency mint a publish credential. The environment approval does not help — it gates job _start_, so scripts would still run after approval. Hence the build/publish split described below, and hence the publish job runs on Node 24 (whose bundled npm already supports OIDC) rather than installing an npm from the registry.
 
 ### Cutting a release
@@ -161,22 +162,22 @@ move, so it would report the previous release as if nothing had happened.
 ```bash
 VERSION=1.3.0-rc.1   # the version just released, without the leading v
 
-yarn npm info "@openchoreo/backstage-plugin@${VERSION}"
-yarn npm info "@openchoreo/backstage-design-system@${VERSION}"
+yarn npm info "@openriti/backstage-plugin@${VERSION}"
+yarn npm info "@openriti/backstage-design-system@${VERSION}"
 ```
 
 Both should show that version. Then confirm the dist-tags moved as intended — stable releases move `latest`, prereleases move `next`:
 
 ```bash
-npm view @openchoreo/backstage-plugin dist-tags
+npm view @openriti/backstage-plugin dist-tags
 ```
 
-To confirm `workspace:^` rewriting worked, inspect the `dependencies` field of any published `@openchoreo/*` package — every version specifier should be a concrete range (e.g. `^1.1.0`), never `workspace:^`.
+To confirm `workspace:^` rewriting worked, inspect the `dependencies` field of any published `@openriti/*` package — every version specifier should be a concrete range (e.g. `^1.1.0`), never `workspace:^`.
 
 Confirm provenance was attached:
 
 ```bash
-npm view "@openchoreo/backstage-plugin@${VERSION}" dist.attestations
+npm view "@openriti/backstage-plugin@${VERSION}" dist.attestations
 ```
 
 This prints the attestation block when provenance is present and nothing at all when it is absent. (Avoid `npm view --json | jq '.dist.attestations'` — without a pinned version npm may return an array of matching versions rather than a single object, and the `jq` path silently yields `null` on npm 12.)
@@ -186,7 +187,7 @@ Output means the OIDC path worked. Empty output means the package was published 
 Finally, prove an unauthenticated consumer can install it. In a scratch directory with no `.npmrc` and no npm login:
 
 ```bash
-yarn add @openchoreo/backstage-plugin@next
+yarn add @openriti/backstage-plugin@next
 ```
 
 ### Re-running a tag
@@ -195,7 +196,7 @@ The publish step is idempotent: before publishing each tarball it runs `npm view
 
 ### Registry history
 
-`@openchoreo/*` packages were published to GitHub Packages (`https://npm.pkg.github.com`) until the move to public npm. Versions from `1.1.0` through the `1.2.x` line were copied across by [`scripts/migrate-gh-packages-to-npmjs.js`](scripts/migrate-gh-packages-to-npmjs.js) and carry no provenance attestation (they predate trusted publishing). Versions older than `1.1.0` were not migrated and remain available only from GitHub Packages, which is now frozen and receives no new releases. Everything from `1.3.0` onward is published to npm by CI with provenance.
+`@openriti/*` packages were published to GitHub Packages (`https://npm.pkg.github.com`) until the move to public npm. Versions from `1.1.0` through the `1.2.x` line were copied across by [`scripts/migrate-gh-packages-to-npmjs.js`](scripts/migrate-gh-packages-to-npmjs.js) and carry no provenance attestation (they predate trusted publishing). Versions older than `1.1.0` were not migrated and remain available only from GitHub Packages, which is now frozen and receives no new releases. Everything from `1.3.0` onward is published to npm by CI with provenance.
 
 ### One-time local dry run
 

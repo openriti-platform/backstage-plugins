@@ -2,8 +2,8 @@ import { useMemo } from 'react';
 import {
   deepCompareObjects,
   type Change,
-} from '@openchoreo/backstage-plugin-react';
-import type { WorkloadResource } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-react';
+import type { WorkloadResource } from '@openriti/backstage-plugin-common';
 
 /**
  * Workload changes grouped by section

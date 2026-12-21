@@ -1,4 +1,4 @@
-import { lightTokens, darkTokens } from '@openchoreo/backstage-design-system';
+import { lightTokens, darkTokens } from '@openriti/backstage-design-system';
 import {
   getNodeColor,
   getNodeTintFill,

@@ -4,7 +4,7 @@ import {
   openchoreoRoleCreatePermission,
   openchoreoRoleUpdatePermission,
   openchoreoRoleDeletePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useRolePermissions hook.

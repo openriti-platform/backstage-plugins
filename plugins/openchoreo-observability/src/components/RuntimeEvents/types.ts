@@ -1,4 +1,4 @@
-import type { ComponentEventEntry } from '@openchoreo/backstage-plugin-common';
+import type { ComponentEventEntry } from '@openriti/backstage-plugin-common';
 
 /**
  * A single Kubernetes event entry as returned by POST /api/v1/events/query.

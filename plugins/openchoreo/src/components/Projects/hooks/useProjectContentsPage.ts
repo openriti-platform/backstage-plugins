@@ -7,8 +7,8 @@ import {
   hasReleaseLines,
   CHOREO_LABELS,
   ENDPOINT_SCOPE,
-} from '@openchoreo/backstage-plugin-common';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-common';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import {
   openChoreoClientApiRef,
   type EndpointEnvironment,

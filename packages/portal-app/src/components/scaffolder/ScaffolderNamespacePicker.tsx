@@ -6,7 +6,7 @@ import {
   useEntityList,
   EntityNamespaceFilter,
 } from '@backstage/plugin-catalog-react';
-import { NamespaceScopeFilter } from '@openchoreo/backstage-plugin-react';
+import { NamespaceScopeFilter } from '@openriti/backstage-plugin-react';
 
 const useStyles = makeStyles(theme => ({
   label: {

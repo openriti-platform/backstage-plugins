@@ -1,8 +1,8 @@
-# @openchoreo/create-portal
+# @openriti/create-portal
 
 Scaffolds a **custom OpenRiti Portal**: a thin Backstage app that depends on
-the published `@openchoreo/backstage-portal-app` and
-`@openchoreo/backstage-portal-backend` packages, pinned to one portal release.
+the published `@openriti/backstage-portal-app` and
+`@openriti/backstage-portal-backend` packages, pinned to one portal release.
 You own the generated repo — add plugins, replace pages, re-brand — and
 upgrading to the next OpenRiti release is a single lockstep version bump
 plus a small skeleton diff.
@@ -20,7 +20,7 @@ plus a small skeleton diff.
 ## Usage
 
 ```sh
-npx @openchoreo/create-portal
+npx @openriti/create-portal
 ```
 
 The CLI prompts for a name, renders the template, seeds
@@ -33,15 +33,15 @@ Flags:
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `--name <name>`         | Portal name (lowercase, digits, dashes); skips the prompt. `OPENCHOREO_PORTAL_NAME` works too.                         |
 | `--path <dir>`          | Scaffold into an existing directory instead of `./<name>`.                                                             |
-| `--registry <url>`      | npm registry the scaffold resolves `@openchoreo/*` from. Default: the registry npm uses for `@openchoreo`, else npmjs. |
+| `--registry <url>`      | npm registry the scaffold resolves `@openriti/*` from. Default: the registry npm uses for `@openriti`, else npmjs. |
 | `--skip-install`        | Skip `yarn install` + `yarn tsc` after scaffolding.                                                                    |
 | `--template-path <dir>` | Use an external template directory instead of the built-in one.                                                        |
 
 Without `--registry`, the CLI uses the registry npm itself resolves
-`@openchoreo/*` from, which is the registry `npm init @openchoreo/portal`
-installed the CLI from: `@openchoreo:registry` if set, else npm's `registry`.
-So a mirror set up once in `.npmrc` (`@openchoreo:registry=https://npm.example.com`)
-carries over with no flag, and so does `npm init @openchoreo/portal --registry <url>`
+`@openriti/*` from, which is the registry `npm init @openriti/portal`
+installed the CLI from: `@openriti:registry` if set, else npm's `registry`.
+So a mirror set up once in `.npmrc` (`@openriti:registry=https://npm.example.com`)
+carries over with no flag, and so does `npm init @openriti/portal --registry <url>`
 (npm consumes that flag itself, but passes it on as its `registry` setting).
 Otherwise the default is npmjs.
 
@@ -61,7 +61,7 @@ my-portal/
 ├── plugins/                 # your in-house plugins (`yarn new`)
 ├── app-config*.yaml         # stock portal configuration, yours to edit
 ├── templates/, examples/    # the OpenRiti scaffolder templates
-└── .openchoreo-portal.json  # which template release this repo started from
+└── .openriti-portal.json  # which template release this repo started from
 ```
 
 The image is a drop-in replacement for the stock `openriti-ui` image: point
@@ -85,7 +85,7 @@ published CLI version carries a template matching its release):
   Assistant) are stripped and `workspace:^` ranges become the CLI's own
   exact version — correct because releases stamp every workspace to one
   version. The root manifest also gets a `resolutions` entry pinning every
-  public `@openchoreo/*` package to that version, because the published
+  public `@openriti/*` package to that version, because the published
   packages depend on each other with `^` ranges.
 - The monorepo `yarn.lock` ships as a seed lockfile, so a scaffold installs
   the dependency set the release was tested with rather than whatever is
@@ -104,12 +104,12 @@ itself and by `src/generateTemplate.test.ts`.
 From the monorepo, render the template and run the CLI straight from source:
 
 ```sh
-yarn workspace @openchoreo/create-portal generate-template
+yarn workspace @openriti/create-portal generate-template
 node packages/create-portal/bin/create-portal --name my-portal --path /tmp/my-portal
 ```
 
 Until a release containing your changes is published, the scaffold's pinned
-`@openchoreo/*` versions won't carry them. To exercise the real release path,
+`@openriti/*` versions won't carry them. To exercise the real release path,
 pack the changed packages the way `release.yml` does
 (`yarn workspace <pkg> pack`), publish them to a throwaway local registry
 such as [Verdaccio](https://verdaccio.org) that proxies npmjs, and scaffold

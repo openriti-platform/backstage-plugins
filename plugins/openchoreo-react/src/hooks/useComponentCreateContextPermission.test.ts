@@ -36,7 +36,7 @@ jest.mock('./useOpenChoreoFeatures', () => ({
 
 // Stand-in for the imported permission constant. The hook only reads
 // `permission.name`, so we don't need the full Permission type here.
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   openchoreoComponentCreatePermission: {
     type: 'basic',
     name: 'openchoreo.component.create',

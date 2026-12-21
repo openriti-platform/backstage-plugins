@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { Dependency } from '@openchoreo/backstage-plugin-common';
+import type { Dependency } from '@openriti/backstage-plugin-common';
 import {
   DependencyEditor,
   type DependencyEditorProps,

@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert } from '@material-ui/lab';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '@backstage/core-components';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box } from '@material-ui/core';
 
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { ForbiddenState } from '@openchoreo/backstage-plugin-react';
+import { ForbiddenState } from '@openriti/backstage-plugin-react';
 import {
   openChoreoClientApiRef,
   type ProjectEnvironment,

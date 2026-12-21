@@ -13,7 +13,7 @@ import {
   Environment,
   EnvironmentFilter,
   TimeRangeFilter,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 interface RCAFiltersProps {
   filters: Filters;

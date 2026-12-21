@@ -1,10 +1,10 @@
-import { Organization, Project } from '@openchoreo/cell-diagram';
-import type { ObservabilityComponents } from '@openchoreo/openchoreo-client-node';
+import { Organization, Project } from '@openriti/cell-diagram';
+import type { ObservabilityComponents } from '@openriti/openriti-client-node';
 import type {
   WorkloadResource,
   ReleaseBindingCondition,
   ResolvedEndpointBackend,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type { ModelsSecretReferences } from './services/SecretReferencesService/SecretReferencesService';
 import type {
   SecretResponse,
@@ -254,55 +254,6 @@ export interface ProjectEnvironment {
   latestRelease?: string;
 }
 
-export type ObjectToFetch = {
-  group: string;
-  apiVersion: string;
-  plural: string;
-  objectType: 'customresources';
-};
-
-export const environmentChoreoWorkflowTypes: ObjectToFetch[] = [
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'environments',
-    objectType: 'customresources',
-  },
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'deployments',
-    objectType: 'customresources',
-  },
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'endpoints',
-    objectType: 'customresources',
-  },
-];
-
-export const cellChoreoWorkflowTypes: ObjectToFetch[] = [
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'projects',
-    objectType: 'customresources',
-  },
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'components',
-    objectType: 'customresources',
-  },
-  {
-    group: 'core.choreo.dev',
-    apiVersion: 'v1',
-    plural: 'endpoints',
-    objectType: 'customresources',
-  },
-];
-
 export interface CellDiagramService {
   fetchProjectInfo(
     request: {
@@ -400,4 +351,4 @@ export interface SecretsService {
 }
 
 // LogEntry and RuntimeLogsResponse are now imported from the generated observability client
-// See @openchoreo/openchoreo-client-node/src/generated/observability/types
+// See @openriti/openriti-client-node/src/generated/observability/types

@@ -8,7 +8,7 @@ import {
   type Dependency,
   type ResourceDependency,
   type ResourceTypeOutput,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   DependencyEditor,
   type ProjectOption,

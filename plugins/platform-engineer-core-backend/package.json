@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-platform-engineer-core-backend",
+  "name": "@openriti/backstage-plugin-platform-engineer-core-backend",
   "version": "1.4.0-m.3",
   "description": "Backstage backend plugin serving cross-platform environment and plane information for the OpenRiti platform engineer view.",
   "license": "Apache-2.0",
@@ -19,7 +19,7 @@
     "role": "backend-plugin",
     "pluginId": "platform-engineer-core",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-platform-engineer-core-backend"
+      "@openriti/backstage-plugin-platform-engineer-core-backend"
     ]
   },
   "scripts": {
@@ -37,8 +37,8 @@
     "@backstage/catalog-client": "^1.16.4",
     "@backstage/config": "^1.3.11",
     "@backstage/errors": "^1.4.0",
-    "@openchoreo/openchoreo-auth": "workspace:^",
-    "@openchoreo/openchoreo-client-node": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
     "express": "4.22.3",
     "express-promise-router": "4.1.1",
     "uri-template": "2.0.0"

@@ -1,6 +1,6 @@
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 
 /**
  * Fetches the ttlAfterCompletion from the Workflow or ClusterWorkflow catalog entity.

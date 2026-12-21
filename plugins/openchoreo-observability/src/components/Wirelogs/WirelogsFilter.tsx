@@ -8,7 +8,7 @@ import ClearAllIcon from '@material-ui/icons/ClearAll';
 import {
   EnvironmentFilter,
   type Environment,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useDebouncedSearch } from '../../hooks/useDebouncedSearch';
 import { useWirelogsStyles } from './styles';
 import type { WirelogsFilters, WirelogStreamStatus } from './types';

@@ -10,8 +10,8 @@ import {
   FormHelperText,
 } from '@material-ui/core';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import type { BuildTemplateResponse } from '@openchoreo/backstage-plugin-common';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import type { BuildTemplateResponse } from '@openriti/backstage-plugin-common';
 
 type ModelsBuildTemplate = BuildTemplateResponse;
 

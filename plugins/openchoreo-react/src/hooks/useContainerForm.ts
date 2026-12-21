@@ -3,7 +3,7 @@ import type {
   Container,
   EnvVar,
   FileVar,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 export interface UseContainerFormOptions {
   /** Initial containers state */

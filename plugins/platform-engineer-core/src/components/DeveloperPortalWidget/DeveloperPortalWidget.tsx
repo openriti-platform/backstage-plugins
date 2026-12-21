@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { fetchDistinctDeployedComponentsCount } from '../../api/distinctDeployedComponents';
-import { SummaryWidgetWrapper } from '@openchoreo/backstage-plugin-react';
+import { SummaryWidgetWrapper } from '@openriti/backstage-plugin-react';
 import DeveloperModeIcon from '@material-ui/icons/DeveloperMode';
 
 /**

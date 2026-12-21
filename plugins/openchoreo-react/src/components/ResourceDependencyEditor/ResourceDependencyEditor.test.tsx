@@ -2,7 +2,7 @@ import { render, screen, fireEvent, within } from '@testing-library/react';
 import type {
   ResourceDependency,
   ResourceTypeOutput,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ResourceDependencyEditor } from './ResourceDependencyEditor';
 
 const dbOutputs: ResourceTypeOutput[] = [

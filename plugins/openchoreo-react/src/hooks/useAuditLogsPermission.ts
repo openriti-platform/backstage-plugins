@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoAuditLogsViewPermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoAuditLogsViewPermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useAuditLogsPermission hook.

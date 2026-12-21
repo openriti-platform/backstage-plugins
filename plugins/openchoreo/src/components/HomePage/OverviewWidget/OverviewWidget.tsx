@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { SummaryWidgetWrapper } from '@openchoreo/backstage-plugin-react';
+import { SummaryWidgetWrapper } from '@openriti/backstage-plugin-react';
 import DashboardIcon from '@material-ui/icons/Dashboard';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 
 interface OverviewWidgetProps {

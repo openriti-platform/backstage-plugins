@@ -1,5 +1,5 @@
 import { Chip } from '@material-ui/core';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import { getKindLabel, getKindPalette } from './kindPalette';
 
 /** A small colored chip identifying an item's kind (Component, Resource, …). */

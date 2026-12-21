@@ -24,7 +24,7 @@ import {
   Card,
   RefreshOverlay,
   Skeleton,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   useEnvironmentDeployedComponents,
   type DeployedComponent,

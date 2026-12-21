@@ -3,11 +3,11 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   CHOREO_ANNOTATIONS,
   type DeploymentPipelineResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useOpenChoreoQuery,
   type PipelinePromotionPath,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 
 interface DeploymentPipelineData {

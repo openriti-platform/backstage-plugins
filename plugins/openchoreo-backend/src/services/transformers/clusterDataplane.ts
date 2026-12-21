@@ -1,8 +1,8 @@
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 import type {
   ClusterDataPlaneResponse,
   AgentConnectionStatusResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   getName,
   getCreatedAt,

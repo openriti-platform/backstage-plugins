@@ -9,7 +9,7 @@ import {
   exposableVisibilities,
   type ComponentEndpointSummary,
   type ExposableEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   fallbackTypeDescription,
   type EndpointTypeDetails,

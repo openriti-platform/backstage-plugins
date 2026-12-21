@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { renderInTestApp, TestApiProvider } from '@backstage/test-utils';
 import { visitsApiRef } from '@backstage/plugin-home';
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   getNodeColor: () => '#336699',
   getDefaultNodeColor: () => '#999999',
   KIND_FULL_LABELS: {},
 }));
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   useChoreoTokens: () => ({ entityKindDefault: { accent: '#123456' } }),
 }));
 jest.mock('@backstage/plugin-catalog-react', () => ({

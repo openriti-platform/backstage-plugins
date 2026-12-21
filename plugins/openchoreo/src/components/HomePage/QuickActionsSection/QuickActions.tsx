@@ -10,7 +10,7 @@ import {
 import LaunchIcon from '@material-ui/icons/Launch';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
-import { useComponentCreatePermission } from '@openchoreo/backstage-plugin-react';
+import { useComponentCreatePermission } from '@openriti/backstage-plugin-react';
 import { useStyles } from './styles';
 
 interface QuickActionsSectionProps {

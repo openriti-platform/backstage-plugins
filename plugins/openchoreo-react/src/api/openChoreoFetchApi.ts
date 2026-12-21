@@ -2,7 +2,7 @@ import { createApiRef, type FetchApi } from '@backstage/core-plugin-api';
 import {
   OPENCHOREO_DIRECT_HEADER,
   OPENCHOREO_TOKEN_HEADER,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type { OpenChoreoTokenApi } from './openChoreoTokenApiRef';
 
 /**

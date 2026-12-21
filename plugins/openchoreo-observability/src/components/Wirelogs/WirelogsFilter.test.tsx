@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { WirelogsFilter } from './WirelogsFilter';
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   EnvironmentFilter: ({ value, onChange, environments, disabled }: any) => (
     <select
       data-testid="env"

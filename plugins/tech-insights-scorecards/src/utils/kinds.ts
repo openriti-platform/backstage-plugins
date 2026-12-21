@@ -3,14 +3,14 @@ import useAsync from 'react-use/lib/useAsync';
 import { configApiRef, useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import type { MaturityApi } from '@backstage-community/plugin-tech-insights-maturity';
-import { kindsOfFilter } from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+import { kindsOfFilter } from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 // Shared with the dynamic-checks backend, which validates the same filters.
 export {
   filterCoversKinds,
   isKindKey,
   kindsOfFilter,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 type Check = Awaited<ReturnType<MaturityApi['getAllChecks']>>[number];
 

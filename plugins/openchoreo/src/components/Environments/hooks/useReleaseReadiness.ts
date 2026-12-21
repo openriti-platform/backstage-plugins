@@ -1,11 +1,11 @@
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { ModelsBuild } from '@openriti/backstage-plugin-common';
 import {
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { isFromSourceComponent } from '../../../utils/componentUtils';
 

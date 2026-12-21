@@ -364,7 +364,7 @@ import type {
   ComponentResponse,
   ComponentWorkflowRunStatusResponse,
 } from './types/bff-types';
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 
 export type ModelsBuild = BuildResponse;
 export type ModelsWorkload = WorkloadResponse;
@@ -397,13 +397,13 @@ export type {
   OpenChoreoComponents,
   ObservabilityComponents,
   AIRCAAgentComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 // Workflow status helpers (shared by build/workflow log + event tabs)
 export { isTerminalStatus, isStepLive } from './workflowStatus';
 
 // Observability types — aligned with /api/v1/logs/query response schema
-import type { ObservabilityComponents } from '@openchoreo/openchoreo-client-node';
+import type { ObservabilityComponents } from '@openriti/openriti-client-node';
 
 /** A single component log entry returned by the unified logs query endpoint */
 export type ComponentLogEntry =

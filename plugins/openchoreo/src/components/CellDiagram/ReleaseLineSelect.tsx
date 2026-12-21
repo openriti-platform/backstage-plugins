@@ -3,7 +3,7 @@
 
 import MenuItem from '@material-ui/core/MenuItem';
 import TextField from '@material-ui/core/TextField';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
 import { useReleaseLineSelectStyles } from './styles';
 
 export interface ReleaseLineSelectProps {

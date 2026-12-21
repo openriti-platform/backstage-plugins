@@ -14,7 +14,7 @@ import {
   type ComponentEndpointInput,
   type ComponentEndpointSummary,
   type EndpointTypeKind,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { CLUSTER_SCOPED_RESOURCE_KINDS } from './OpenChoreoClientApi';
 import type {
   OpenChoreoClientApi,

@@ -1,4 +1,4 @@
-# @openchoreo/backstage-portal-app
+# @openriti/backstage-portal-app
 
 The OpenRiti Portal's frontend shell: app assembly, sign-in, navigation,
 custom catalog/entity/scaffolder pages, and scaffolder field extensions.
@@ -19,7 +19,7 @@ app:
 ```tsx
 // packages/app/src/App.tsx
 import { createApp } from '@backstage/frontend-defaults';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 
 export default createApp({
   // Optional. Branded Suspense fallback, rendered before any feature loads —
@@ -38,7 +38,7 @@ usual; discovered features are installed ahead of those.
 call one function than edit `app-config.yaml`:
 
 ```tsx
-import { createPortalApp } from '@openchoreo/backstage-portal-app';
+import { createPortalApp } from '@openriti/backstage-portal-app';
 
 export default createPortalApp().createRoot();
 ```
@@ -60,12 +60,12 @@ already the upstream `defaultTarget` of each external route ref.
 
 ## Status
 
-Published in lockstep with the rest of `@openchoreo/*`: every release ships
+Published in lockstep with the rest of `@openriti/*`: every release ships
 this package at the same version as the plugins it composes, so one version
 number identifies a whole portal. The shell carries no dependency on the
 private Portal Assistant: the assistant ships its own wiring from
-`@openchoreo/backstage-plugin-openchoreo-portal-assistant/alpha`, and the stock
+`@openriti/backstage-plugin-openriti-portal-assistant/alpha`, and the stock
 `app` package installs it through discovery like any other plugin.
 
 To scaffold a portal of your own from this package, see
-[`@openchoreo/create-portal`](../create-portal/README.md).
+[`@openriti/create-portal`](../create-portal/README.md).

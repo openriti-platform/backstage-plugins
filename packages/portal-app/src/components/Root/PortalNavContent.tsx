@@ -39,7 +39,7 @@ import type {
 import {
   queryClient,
   useDeliveryInsightsEnabled,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import LogoFull from './LogoFull';
 import LogoIcon from './LogoIcon';
 import { CustomSearchModal } from '../search/CustomSearchModal';
@@ -161,7 +161,7 @@ const PLATFORM_ID = 'page:platform-engineer-core/platform-overview';
 const AUDIT_LOGS_ID = 'page:openchoreo-observability/audit-logs';
 const COST_INSIGHTS_ID = 'page:openchoreo-observability/cost-insights';
 const DELIVERY_INSIGHTS_ID = 'page:openchoreo-observability/delivery-insights';
-// Present only when the host adds @openchoreo/backstage-plugin-tech-insights-scorecards.
+// Present only when the host adds @openriti/backstage-plugin-tech-insights-scorecards.
 const SCORING_ID = 'page:tech-insights-scorecards';
 const APIS_ID = 'page:api-docs';
 const CREATE_ID = 'page:scaffolder';

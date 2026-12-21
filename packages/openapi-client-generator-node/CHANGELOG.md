@@ -1,4 +1,4 @@
-# @openchoreo/openapi-client-generator-node
+# @openriti/openapi-client-generator-node
 
 ## 1.3.0
 

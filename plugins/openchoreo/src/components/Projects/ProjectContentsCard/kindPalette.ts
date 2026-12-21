@@ -1,4 +1,4 @@
-import type { ThemeTokens } from '@openchoreo/backstage-design-system';
+import type { ThemeTokens } from '@openriti/backstage-design-system';
 
 export interface KindPalette {
   /** Foreground color — text, dot, and border. */

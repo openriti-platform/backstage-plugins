@@ -30,7 +30,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => ({ entity: holder.entity }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-openchoreo-ci', () => ({
+jest.mock('@openriti/backstage-plugin-openriti-ci', () => ({
   useLatestFailedRun: () => ({
     builds: holder.builds,
     latestRun: holder.latestRun,
@@ -39,7 +39,7 @@ jest.mock('@openchoreo/backstage-plugin-openchoreo-ci', () => ({
   }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useAssistantEnabled: () => holder.enabled,
   useComponentEntityDetails: () => ({
     getEntityDetails: holder.getEntityDetails,

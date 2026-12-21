@@ -1,8 +1,8 @@
-# @openchoreo/backstage-plugin-tech-insights-dynamic-checks-common
+# @openriti/backstage-plugin-tech-insights-dynamic-checks-common
 
 Backstage permissions for managing Tech Insights checks stored by
-`@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks`. The backend module
-enforces them and `@openchoreo/backstage-plugin-tech-insights-scorecards` uses them to decide what
+`@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks`. The backend module
+enforces them and `@openriti/backstage-plugin-tech-insights-scorecards` uses them to decide what
 the UI offers.
 
 | Permission                           | Action | Guards                                                                                     |
@@ -17,7 +17,7 @@ scorecard tab needs), stay on upstream's `tech-insights.check.read`, `tech-insig
 Both are basic (non-resource) permissions, so a policy can allow or deny each one outright:
 
 ```ts
-import { dynamicCheckManagePermission } from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+import { dynamicCheckManagePermission } from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 if (isPermission(request.permission, dynamicCheckManagePermission)) {
   return {

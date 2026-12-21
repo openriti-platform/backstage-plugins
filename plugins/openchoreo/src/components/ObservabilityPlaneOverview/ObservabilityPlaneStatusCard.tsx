@@ -6,8 +6,8 @@ import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import LinkIcon from '@material-ui/icons/Link';
 import clsx from 'clsx';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 export const ObservabilityPlaneStatusCard = () => {

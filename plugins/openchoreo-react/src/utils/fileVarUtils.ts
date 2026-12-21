@@ -1,7 +1,7 @@
 import type {
   FileVar,
   ModelsWorkload,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Status of a file mount in the override context.

@@ -13,7 +13,7 @@
  * {@link createPortalApp} is the no-config alternative for hosts that would
  * rather call one function; both read the same loader.
  *
- * Published in lockstep with the rest of `@openchoreo/*`, so one version number
+ * Published in lockstep with the rest of `@openriti/*`, so one version number
  * identifies a whole portal.
  *
  * @packageDocumentation
@@ -25,5 +25,5 @@ export {
   brandName,
   useBranding,
   DEFAULT_BRAND_NAME,
-} from '@openchoreo/backstage-design-system';
-export type { BrandingConfig } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
+export type { BrandingConfig } from '@openriti/backstage-design-system';

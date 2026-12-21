@@ -32,7 +32,7 @@ jest.mock('@backstage/core-components', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   YamlViewer: () => null,
   Card: ({ children }: any) => <div data-testid="card">{children}</div>,
   StatusBadge: ({ status }: any) => (
@@ -42,7 +42,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
   useChoreoTokens: () => ({ graph: { canvasDotPattern: '' } }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   ForbiddenState: ({ message }: any) => (
     <div data-testid="forbidden">{message}</div>
   ),

@@ -4,7 +4,7 @@ import { TestApiProvider } from '@backstage/test-utils';
 import {
   createMockOpenChoreoClient,
   type MockOpenChoreoClient,
-} from '@openchoreo/test-utils';
+} from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../../api/OpenChoreoClientApi';
 import type { PodLogEntry } from '../../../../api/OpenChoreoClientApi';
 import { ResourcePodLogsViewer } from './ResourcePodLogsViewer';

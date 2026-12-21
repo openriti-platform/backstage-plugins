@@ -1,5 +1,5 @@
 import { makeStyles } from '@material-ui/core/styles';
-import { lightTokens, darkTokens } from '@openchoreo/backstage-design-system';
+import { lightTokens, darkTokens } from '@openriti/backstage-design-system';
 
 export const useProjectContentsCardStyles = makeStyles(theme => {
   const tokens = theme.palette.type === 'dark' ? darkTokens : lightTokens;

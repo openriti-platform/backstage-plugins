@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
-import type { ExposableEndpoint } from '@openchoreo/backstage-plugin-common';
+import { mockComponentEntity } from '@openriti/test-utils';
+import type { ExposableEndpoint } from '@openriti/backstage-plugin-common';
 import type { ComponentEndpointsState } from '../hooks/useComponentEndpoints';
 import { EndpointContent } from './EndpointContent';
 
@@ -13,7 +13,7 @@ jest.mock('../WorkloadContext', () => ({
 
 // The list stub shows which form is rendered: the Endpoints form passes
 // row details and per-row editor settings, the legacy form neither.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   endpointProtocolChanges: (_endpoint: any, protocol: string) => [
     ['protocol', protocol],
     ['type', protocol],

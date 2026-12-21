@@ -9,7 +9,7 @@ import type {
   OpenChoreoSessionState,
   OpenChoreoTokenApi,
   OpenChoreoTokenRequestOptions,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 type OpenChoreoOAuthApi = OAuthApi &
   ProfileInfoApi &

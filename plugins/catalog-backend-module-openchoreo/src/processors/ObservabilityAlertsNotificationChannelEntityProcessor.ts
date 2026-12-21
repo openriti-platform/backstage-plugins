@@ -7,7 +7,7 @@ import { LocationSpec } from '@backstage/plugin-catalog-common';
 import {
   RELATION_NOTIFIED_BY,
   RELATION_NOTIFIES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ObservabilityAlertsNotificationChannelEntityV1alpha1 } from '../kinds/ObservabilityAlertsNotificationChannelEntityV1alpha1';
 
 /**

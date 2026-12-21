@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Routes, Route } from 'react-router-dom';
 import { Box, Typography, Button } from '@material-ui/core';
 import { RCAFilters } from '../RCA/RCAFilters';
@@ -10,7 +10,7 @@ import {
   CHOREO_ANNOTATIONS,
   isSameReleaseLine,
   toStoredReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type { FinOpsReportSummary } from '../../types';
 import { useUrlFilters, useFinOpsReports } from '../../hooks';
 import { useSelectedReleaseLine } from '../../hooks/useSelectedReleaseLine';
@@ -20,7 +20,7 @@ import {
   useRcaPermission,
   ForbiddenState,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 import { CostAnalysisReport } from './CostAnalysisReport';
 import { EntityLinkContext } from '../RCA/RCAReport/EntityLinkContext';

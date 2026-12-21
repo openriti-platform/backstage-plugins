@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { TracesFilters } from './TracesFilters';
 import { Filters } from '../../types';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 
 // ---- Helpers ----
 

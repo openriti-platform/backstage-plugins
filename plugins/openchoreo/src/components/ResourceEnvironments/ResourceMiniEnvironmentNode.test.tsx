@@ -7,7 +7,7 @@ import {
 } from './ResourceEnvironmentsContext';
 import type { ResourceEnvironment } from '../../api/OpenChoreoClientApi';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: ({ status }: any) => (
     <span data-testid="status-badge">{status}</span>
   ),
@@ -15,7 +15,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
 
 const mockPromotePerm = jest.fn();
 const mockUpdatePerm = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   formatRelativeTime: () => 'just now',
   useResourcePromoteToEnvPermission: (env: string) => mockPromotePerm(env),
   useResourceReleaseBindingUpdatePermission: (env?: string) =>

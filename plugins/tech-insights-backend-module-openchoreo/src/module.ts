@@ -1,6 +1,6 @@
 import { createBackendModule } from '@backstage/backend-plugin-api';
 import { techInsightsFactRetrieversExtensionPoint } from '@backstage-community/plugin-tech-insights-node';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
 import {
   createOpenChoreoAlertingFactRetriever,
   OPENCHOREO_ALERTING_FACT_RETRIEVER_ID,

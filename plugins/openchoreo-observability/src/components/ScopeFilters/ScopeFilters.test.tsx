@@ -13,7 +13,7 @@ jest.mock('../../hooks/useGetComponentsByProject', () => ({
   useGetComponentsByProject: () => ({ components: [] }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useOpenChoreoQuery: () => ({ data: [] }),
 }));
 

@@ -6,7 +6,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import FileCopyOutlinedIcon from '@material-ui/icons/FileCopyOutlined';
 import { WarningPanel } from '@backstage/core-components';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { YamlEditor } from '@openchoreo/backstage-plugin-react';
+import { YamlEditor } from '@openriti/backstage-plugin-react';
 
 const useStyles = makeStyles(theme => ({
   container: {

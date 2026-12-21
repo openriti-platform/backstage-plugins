@@ -1,7 +1,7 @@
 import { Entity } from '@backstage/catalog-model';
 import { useNavigate } from 'react-router-dom';
 import AddIcon from '@material-ui/icons/Add';
-import { SplitButton } from '@openchoreo/backstage-design-system';
+import { SplitButton } from '@openriti/backstage-design-system';
 import {
   useCreateComponentPath,
   useCreateEndpointPath,
@@ -9,7 +9,7 @@ import {
   useEndpointCreatePermission,
   useScopedComponentCreatePermission,
   useResourceCreatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 /**
  * "Create" split button for the Project Contents table. The primary action

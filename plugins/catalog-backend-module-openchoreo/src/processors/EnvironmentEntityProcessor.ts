@@ -14,7 +14,7 @@ import {
   CHOREO_ANNOTATIONS,
   RELATION_HOSTED_ON,
   RELATION_HOSTS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Processor for Environment entities

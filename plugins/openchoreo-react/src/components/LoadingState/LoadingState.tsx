@@ -1,6 +1,6 @@
 import { Box, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { Spinner, VisuallyHidden } from '@openchoreo/backstage-design-system';
+import { Spinner, VisuallyHidden } from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   container: {

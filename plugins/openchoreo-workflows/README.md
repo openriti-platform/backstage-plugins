@@ -1,19 +1,19 @@
-# @openchoreo/backstage-plugin-openchoreo-workflows
+# @openriti/backstage-plugin-openriti-workflows
 
 Backstage frontend plugin for OpenRiti **generic workflows** — platform-defined
 workflows (beyond build/CI) that developers can browse, trigger, and inspect from the
 portal, with run history on the relevant catalog entity.
 
 This is an optional add-on to the OpenRiti **Core** install
-([`@openchoreo/backstage-plugin`](https://www.npmjs.com/package/@openchoreo/backstage-plugin)),
+([`@openriti/backstage-plugin`](https://www.npmjs.com/package/@openriti/backstage-plugin)),
 which provides the fetch, permission, and auth APIs this plugin uses to reach the
 OpenRiti backend.
 
 ## Installation
 
 ```bash
-yarn workspace app add @openchoreo/backstage-plugin-openchoreo-workflows
-yarn workspace backend add @openchoreo/backstage-plugin-openchoreo-workflows-backend
+yarn workspace app add @openriti/backstage-plugin-openriti-workflows
+yarn workspace backend add @openriti/backstage-plugin-openriti-workflows-backend
 ```
 
 The backend half is required — it serves the workflow definitions and runs.

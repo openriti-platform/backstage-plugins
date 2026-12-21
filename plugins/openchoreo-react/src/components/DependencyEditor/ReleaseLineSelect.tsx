@@ -1,6 +1,6 @@
 import type { FC } from 'react';
 import { FormControl, InputLabel, MenuItem, Select } from '@material-ui/core';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
 
 export interface ReleaseLineOption {
   name: string;

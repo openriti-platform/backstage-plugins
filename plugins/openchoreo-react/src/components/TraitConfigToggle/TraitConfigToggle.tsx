@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef, ReactNode } from 'react';
-import { FormYamlToggle } from '@openchoreo/backstage-design-system';
+import { FormYamlToggle } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
 import YAML from 'yaml';
 import { YamlEditor } from '../YamlEditor';

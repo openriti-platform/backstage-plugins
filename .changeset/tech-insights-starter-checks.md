@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
 ---
 
 Add OpenChoreo starter checks behind `techInsights.dynamicChecks.openchoreoStarterChecks`. When

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { RunMetadataContent } from './RunMetadataContent';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 
 // ---- Mocks ----
 

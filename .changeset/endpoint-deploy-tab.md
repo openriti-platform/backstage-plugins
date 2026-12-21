@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
 ---
 
 Add a Deploy tab to Endpoint entities. It shows the project's deployment

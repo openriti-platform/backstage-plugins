@@ -13,8 +13,8 @@ const option = (value: string) => ({ value, label: value });
 // The catalog queries run through useOpenChoreoQuery; stub it to resolve
 // synchronously with a fixed catalog: namespaces a/b, projects p1/p2 in a,
 // components c1/c2 in a/p1.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useOpenChoreoQuery: (key: any[], _fn: unknown, opts?: any) => {
     if (opts && opts.enabled === false)
       return { data: undefined, loading: false };
@@ -29,7 +29,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
 
 // Surface each filter's props as data attributes, plus buttons for the two
 // selections that matter: one value, or every value.
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   MultiSelectFilter: ({
     label,
     allValues,

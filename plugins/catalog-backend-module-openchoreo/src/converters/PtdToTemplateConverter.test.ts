@@ -2,7 +2,7 @@ import {
   PtdToTemplateConverter,
   ProjectTypeCRD,
 } from './PtdToTemplateConverter';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 describe('PtdToTemplateConverter', () => {
   let converter: PtdToTemplateConverter;

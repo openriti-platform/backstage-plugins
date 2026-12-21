@@ -9,14 +9,14 @@ import {
   type WorkflowTab,
   type RunDetailsTab,
   useEntityPagePath,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 // Re-export types for backwards compatibility
 export type {
   WorkflowView,
   WorkflowTab,
   RunDetailsTab,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export interface WorkflowRoutingState {
   view: WorkflowView;

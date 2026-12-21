@@ -1,11 +1,11 @@
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { fetchPlatformOverview } from '../../api/platformOverview';
 import {
   SummaryWidgetWrapper,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import InfrastructureIcon from '@material-ui/icons/Storage';
 import BuildIcon from '@material-ui/icons/Build';
 import VisibilityIcon from '@material-ui/icons/Visibility';

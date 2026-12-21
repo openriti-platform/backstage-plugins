@@ -4,7 +4,7 @@ import {
 } from '@backstage/backend-plugin-api';
 import { createRouter } from './router';
 import { PlatformEnvironmentInfoService } from './services/PlatformEnvironmentService';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
 
 /**
  * platformEngineerCorePlugin backend plugin

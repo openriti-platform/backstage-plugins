@@ -5,7 +5,7 @@ import {
   UserSettingsAppearanceCard,
   UserSettingsIdentityCard,
 } from '@backstage/plugin-user-settings';
-import { PlatformAboutCard } from '@openchoreo/backstage-plugin';
+import { PlatformAboutCard } from '@openriti/backstage-plugin';
 
 export const OpenChoreoGeneralSettings = () => (
   <Content>

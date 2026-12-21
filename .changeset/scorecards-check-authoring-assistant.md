@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-scorecards': minor
+'@openriti/backstage-plugin-tech-insights-scorecards': minor
 ---
 
 Add `CheckAuthoringAssistantBlueprint` (alpha), an extension blueprint for an

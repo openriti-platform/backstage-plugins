@@ -6,7 +6,7 @@ import { ProjectParametersField } from './ProjectParametersField';
 // the field forwards and drive its onChange.
 let rjsfProps: any = {};
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   RjsfForm: (props: any) => {
     rjsfProps = props;
     return <div data-testid="rjsf-form" />;

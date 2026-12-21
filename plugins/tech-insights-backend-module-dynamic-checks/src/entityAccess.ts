@@ -9,7 +9,7 @@ import { parseEntityRef, stringifyEntityRef } from '@backstage/catalog-model';
 import { InputError, NotAllowedError } from '@backstage/errors';
 import { AuthorizeResult } from '@backstage/plugin-permission-common';
 import type { CatalogService } from '@backstage/plugin-catalog-node';
-import { dynamicCheckReadPermission } from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+import { dynamicCheckReadPermission } from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 interface EntityAccessGateOptions {
   catalog: CatalogService;

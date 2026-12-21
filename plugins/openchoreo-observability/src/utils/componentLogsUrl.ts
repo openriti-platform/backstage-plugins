@@ -1,7 +1,7 @@
 // Copyright 2026 The OpenRiti Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import { toStoredReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { toStoredReleaseLine } from '@openriti/backstage-plugin-common';
 import { RELEASE_LINE_PARAM } from '../hooks/useSelectedReleaseLine';
 
 /**

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { DependencyGraphTypes } from '@backstage/core-components';
 import { useTheme } from '@material-ui/core/styles';
 import { EntityEdgeData } from '@backstage/plugin-catalog-graph';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 
 export function DefaultRenderLabel({
   edge: { relations },

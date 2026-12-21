@@ -4,7 +4,7 @@ import { Link } from '@backstage/core-components';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef, useEntity } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef, type Entity } from '@backstage/catalog-model';
-import { Card, PageLoader } from '@openchoreo/backstage-design-system';
+import { Card, PageLoader } from '@openriti/backstage-design-system';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 import { useOverviewCardStyles } from '../Environments/OverviewCard/styles';
 

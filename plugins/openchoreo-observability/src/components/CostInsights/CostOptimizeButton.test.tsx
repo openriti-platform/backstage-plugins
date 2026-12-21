@@ -33,7 +33,7 @@ const mockResolve = resolveReleaseBindingName as jest.MockedFunction<
 
 const mockPermission = jest.fn();
 const mockUseOpenChoreoQuery = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useEnvScopedPermission: (opts: unknown) => mockPermission(opts),
   useOpenChoreoQuery: () => mockUseOpenChoreoQuery(),
   // Lightweight stand-in for the real ChangesList diff renderer.
@@ -63,7 +63,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-common', () => ({
+jest.mock('@openriti/backstage-plugin-common', () => ({
   CHOREO_ANNOTATIONS: { NAMESPACE: 'ns', PROJECT: 'proj' },
   MAIN_RELEASE_LINE: 'main',
   openchoreoReleaseBindingUpdatePermission: { name: 'releasebinding.update' },

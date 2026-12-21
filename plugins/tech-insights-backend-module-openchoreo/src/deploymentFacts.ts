@@ -2,7 +2,7 @@ import {
   endpointManagingComponent,
   endpointManagingReleaseLine,
   type EndpointOwner,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /** An environment variable of a Workload or a release binding override. */
 export interface EnvVar {

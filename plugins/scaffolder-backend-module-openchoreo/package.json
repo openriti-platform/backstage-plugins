@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-scaffolder-backend-module",
+  "name": "@openriti/backstage-plugin-scaffolder-backend-module",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Backstage scaffolder actions for OpenRiti: create projects, components, and related control plane resources from software templates.",
@@ -34,10 +34,10 @@
     "@backstage/config": "^1.3.11",
     "@backstage/plugin-catalog-node": "^3.0.0",
     "@backstage/plugin-scaffolder-node": "^1.0.0",
-    "@openchoreo/backstage-plugin-catalog-backend-module": "workspace:^",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/openchoreo-auth": "workspace:^",
-    "@openchoreo/openchoreo-client-node": "workspace:^",
+    "@openriti/backstage-plugin-catalog-backend-module": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
     "yaml": "^2.8.1",
     "zod": "3.25.76"
   },

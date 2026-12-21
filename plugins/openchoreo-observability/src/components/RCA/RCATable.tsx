@@ -13,7 +13,7 @@ import {
   StatusBadge,
   StatusType,
   Skeleton,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import { RCAReportSummary } from '../../types';
 import { FormattedText } from './RCAReport/FormattedText';
 

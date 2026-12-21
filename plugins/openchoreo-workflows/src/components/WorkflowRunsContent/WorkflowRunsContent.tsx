@@ -43,13 +43,13 @@ import {
   RjsfForm,
   RefreshOverlay,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   DetailPageLayout,
   formatRelativeTime,
   YamlEditor,
   useYamlEditor,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useWorkflowRuns } from '../../hooks/useWorkflowRuns';
 import { useWorkflowRunDetails } from '../../hooks/useWorkflowRunDetails';
 import { useWorkflowSchema } from '../../hooks/useWorkflowSchema';

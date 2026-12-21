@@ -4,7 +4,7 @@ import type { WirelogEvent } from './types';
 
 // JsonViewer is loaded via the drawer's tabs; stub it to avoid pulling in the
 // design-system editor (which expects a richer DOM than jsdom provides).
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   JsonViewer: ({ value }: any) => (
     <pre data-testid="json-viewer">{JSON.stringify(value)}</pre>
   ),

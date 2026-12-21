@@ -11,8 +11,8 @@ import {
   PlatformLogsFilters,
 } from './types';
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   TimeRangeFilter: () => <div data-testid="time-range" />,
 }));
 

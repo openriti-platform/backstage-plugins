@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { ResourceDependency } from '@openchoreo/backstage-plugin-common';
+import type { ResourceDependency } from '@openriti/backstage-plugin-common';
 
 /** Tracks which resource dependency row is currently being edited. */
 export interface ResourceDependencyEditingRowState {

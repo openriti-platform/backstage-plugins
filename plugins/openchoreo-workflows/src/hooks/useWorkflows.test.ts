@@ -1,5 +1,5 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { genericWorkflowsClientApiRef } from '../api';
 import type { Workflow } from '../types';
 import { useWorkflows } from './useWorkflows';

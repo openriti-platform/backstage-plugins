@@ -1,9 +1,9 @@
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import type { Entity } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
-import type { MultiSelectOption } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
+import type { MultiSelectOption } from '@openriti/backstage-design-system';
 import type {
   CostComponentRef,
   CostProjectRef,

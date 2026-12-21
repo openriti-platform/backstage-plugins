@@ -8,7 +8,7 @@ import { CompoundEntityRef, parseEntityRef } from '@backstage/catalog-model';
 import {
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ClusterDataplaneEntityV1alpha1 } from '../kinds/ClusterDataplaneEntityV1alpha1';
 
 /**

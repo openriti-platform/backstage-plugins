@@ -1,4 +1,4 @@
-# @openchoreo/test-utils
+# @openriti/test-utils
 
 ## 1.3.0
 

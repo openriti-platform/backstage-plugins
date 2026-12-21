@@ -1,11 +1,11 @@
 import { mockServices } from '@backstage/backend-test-utils';
 import { ProjectReleaseInfoService } from './ProjectReleaseInfoService';
-import { createOkResponse, createErrorResponse } from '@openchoreo/test-utils';
+import { createOkResponse, createErrorResponse } from '@openriti/test-utils';
 
 const mockGET = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     GET: mockGET,
   })),

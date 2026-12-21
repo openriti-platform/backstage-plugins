@@ -7,7 +7,7 @@ import { LocationSpec } from '@backstage/plugin-catalog-common';
 import {
   RELATION_USES_WORKFLOW,
   RELATION_WORKFLOW_USED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ClusterComponentTypeEntityV1alpha1 } from '../kinds/ClusterComponentTypeEntityV1alpha1';
 
 /**

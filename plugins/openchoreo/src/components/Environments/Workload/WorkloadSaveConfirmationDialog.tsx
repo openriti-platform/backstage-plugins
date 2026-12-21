@@ -15,7 +15,7 @@ import {
   deepCompareObjects,
   type ChangesSection,
   type Change,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import type { WorkloadChanges } from './hooks/useWorkloadChanges';
 import type { TraitWithState } from '../../Traits/types';
 

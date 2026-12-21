@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-openriti': minor
 ---
 
 The deployment retriever reports `openchoreoEnvironmentDeployments`, a list with one entry per

@@ -1,6 +1,6 @@
 import { mockServices } from '@backstage/backend-test-utils';
 import { InputError, NotFoundError } from '@backstage/errors';
-import { createOkResponse, createErrorResponse } from '@openchoreo/test-utils';
+import { createOkResponse, createErrorResponse } from '@openriti/test-utils';
 import {
   EnvironmentInfoService,
   PipelineUnavailableError,
@@ -11,8 +11,8 @@ const mockPOST = jest.fn();
 const mockPUT = jest.fn();
 const mockDELETE = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     GET: mockGET,
     POST: mockPOST,

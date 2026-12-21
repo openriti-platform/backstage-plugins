@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': minor
+'@openriti/backstage-plugin': minor
 ---
 
 Contribute Access Control and Secrets as tabs on Backstage's user-settings

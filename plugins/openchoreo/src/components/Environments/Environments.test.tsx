@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { Environments } from './Environments';
 
 // ---- Mocks ----
@@ -51,11 +51,11 @@ jest.mock('@backstage/core-components', () => ({
   Progress: () => <div data-testid="progress">Loading...</div>,
 }));
 
-// Mock permission + assistant hooks from @openchoreo/backstage-plugin-react
+// Mock permission + assistant hooks from @openriti/backstage-plugin-react
 const mockUseEnvironmentReadPermission = jest.fn();
 const mockUseReleaseBindingPermission = jest.fn();
 const mockUsePortalAssistant = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useEnvironmentReadPermission: () => mockUseEnvironmentReadPermission(),
   useReleaseBindingPermission: () => mockUseReleaseBindingPermission(),
   usePortalAssistant: () => mockUsePortalAssistant(),

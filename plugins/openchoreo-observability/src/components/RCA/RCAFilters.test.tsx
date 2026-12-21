@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { RCAFilters } from './RCAFilters';
 import { Filters } from '../../types';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 
 // ---- Helpers ----
 

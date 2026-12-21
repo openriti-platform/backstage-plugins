@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { identityApiRef, useApi } from '@backstage/core-plugin-api';
-import { useAssistantEnabled } from '@openchoreo/backstage-plugin-react';
+import { useAssistantEnabled } from '@openriti/backstage-plugin-react';
 import { AssistantChatDrawer } from '../AssistantChatDrawer/AssistantChatDrawer';
 import {
   portalAssistantApiRef,

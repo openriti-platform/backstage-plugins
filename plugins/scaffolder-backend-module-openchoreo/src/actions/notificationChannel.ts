@@ -2,12 +2,12 @@ import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
 import {
   type ImmediateCatalogService,
   translateNotificationChannelToEntity,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 /** Matches the maxLength of spec.emailConfig.fromName in the CRD. */
 const MAX_FROM_NAME_LENGTH = 128;

@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import type { Entity } from '@backstage/catalog-model';
 import { RowDeleteButton } from './RowDeleteButton';
 
 const mockUseEntityDeletePermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useEntityDeletePermission: (...args: any[]) =>
     mockUseEntityDeletePermission(...args),
 }));

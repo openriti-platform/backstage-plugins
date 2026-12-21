@@ -58,7 +58,7 @@ import {
   openchoreoProjectUpdatePermission,
   openchoreoNamespaceUpdatePermission,
   openchoreoNamespaceDeletePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useComponentUpdateContextPermission } from './useComponentUpdateContextPermission';
 import { useResourceUpdateContextPermission } from './useResourceUpdateContextPermission';
 

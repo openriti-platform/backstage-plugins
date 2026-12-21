@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 
 interface ParametersContentProps {
   schema: Record<string, unknown>;

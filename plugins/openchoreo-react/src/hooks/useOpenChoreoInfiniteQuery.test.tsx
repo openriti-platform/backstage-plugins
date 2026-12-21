@@ -1,5 +1,5 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { createQueryClientWrapper } from '@openchoreo/test-utils';
+import { createQueryClientWrapper } from '@openriti/test-utils';
 import {
   useOpenChoreoInfiniteQuery,
   type OpenChoreoPage,

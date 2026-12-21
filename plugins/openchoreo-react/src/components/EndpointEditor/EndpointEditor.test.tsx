@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { WorkloadEndpoint } from '@openchoreo/backstage-plugin-common';
+import type { WorkloadEndpoint } from '@openriti/backstage-plugin-common';
 import { EndpointEditor } from './EndpointEditor';
 
 function renderEditor(

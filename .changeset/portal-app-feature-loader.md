@@ -1,9 +1,9 @@
 ---
-'@openchoreo/backstage-portal-app': minor
+'@openriti/backstage-portal-app': minor
 ---
 
 Make the portal shell installable by Backstage frontend feature discovery. The
-new `@openchoreo/backstage-portal-app/alpha` entry point default-exports a
+new `@openriti/backstage-portal-app/alpha` entry point default-exports a
 feature loader carrying the whole portal, and the package's `backstage.role`
 changes from `web-library` to `frontend-plugin-module` so discovery can see it.
 A host now installs the shell with a dependency plus `app.packages` in config,

@@ -16,11 +16,11 @@ import { makeStyles, Theme } from '@material-ui/core/styles';
 import AddIcon from '@material-ui/icons/Add';
 import CloseIcon from '@material-ui/icons/Close';
 import DeleteIcon from '@material-ui/icons/Delete';
-import { EditRowActions } from '@openchoreo/backstage-design-system';
+import { EditRowActions } from '@openriti/backstage-design-system';
 import type {
   ResourceDependency,
   ResourceTypeOutput,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {

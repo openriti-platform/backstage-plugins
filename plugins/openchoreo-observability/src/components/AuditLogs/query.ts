@@ -1,4 +1,4 @@
-import { calculateTimeRange } from '@openchoreo/backstage-plugin-react';
+import { calculateTimeRange } from '@openriti/backstage-plugin-react';
 import {
   AUDIT_MAX_WINDOW_DAYS,
   AuditCategory,

@@ -3,8 +3,8 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-react';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 
 export interface UseReleasesResult {

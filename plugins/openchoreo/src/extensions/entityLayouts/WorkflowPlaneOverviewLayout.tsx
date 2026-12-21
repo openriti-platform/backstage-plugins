@@ -6,7 +6,7 @@ import {
   RELATION_OBSERVES,
   RELATION_BUILDS_ON,
   RELATION_BUILDS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { WorkflowPlaneStatusCard } from '../../components/WorkflowPlaneOverview';
 import { EntityWarningStrip } from './EntityWarningStrip';
 import { OpenChoreoAboutCard } from '../../components/OpenChoreoAboutCard';

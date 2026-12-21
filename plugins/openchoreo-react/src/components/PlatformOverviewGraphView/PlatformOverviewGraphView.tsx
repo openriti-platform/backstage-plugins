@@ -21,7 +21,7 @@ import { useEntityGraphData } from '../../hooks/useEntityGraphData';
 import { useGraphZoom } from '../../hooks/useGraphZoom';
 import type { GraphViewDefinition } from '../../utils/platformOverviewConstants';
 import type { ProjectEntry } from '../../hooks/useProjects';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import { withAlpha } from '../../utils/graphUtils';
 
 const useStyles = makeStyles(theme => ({

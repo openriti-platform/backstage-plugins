@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Chip, Tooltip } from '@material-ui/core';
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import type { EnvVar } from '@openchoreo/backstage-plugin-common';
+import type { EnvVar } from '@openriti/backstage-plugin-common';
 import { formatEnvVarValue, type EnvVarStatus } from '../../utils/envVarUtils';
 
 export interface EnvVarStatusBadgeProps {

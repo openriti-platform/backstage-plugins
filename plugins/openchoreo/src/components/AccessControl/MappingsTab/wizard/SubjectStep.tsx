@@ -10,7 +10,7 @@ import {
 import { alpha, makeStyles } from '@material-ui/core/styles';
 import PersonIcon from '@material-ui/icons/Person';
 import SettingsIcon from '@material-ui/icons/Settings';
-import { NotificationBanner } from '@openchoreo/backstage-plugin-react';
+import { NotificationBanner } from '@openriti/backstage-plugin-react';
 import { WizardStepProps } from './types';
 import { getEntitlementClaim } from '../../hooks';
 

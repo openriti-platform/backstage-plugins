@@ -1,9 +1,9 @@
 import { createBackendFeatureLoader } from '@backstage/backend-plugin-api';
-import { OpenChoreoAuthModule } from '@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth';
+import { OpenChoreoAuthModule } from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
 import {
   immediateCatalogServiceFactory,
   annotationStoreFactory,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 import { portalRootHttpRouterServiceFactory } from './rootHttpRouter';
 
 /**
@@ -59,7 +59,7 @@ export const portalFeatureLoaders = [
   // Falls back to ALLOW for non-OpenChoreo permissions (composable with other policies)
   () =>
     import(
-      '@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy'
+      '@openriti/backstage-plugin-permission-backend-module-openriti-policy'
     ),
 
   // search plugin, engine and collators
@@ -74,22 +74,22 @@ export const portalFeatureLoaders = [
   // IMPORTANT: catalog-backend-module MUST be registered before openchoreo-backend
   // because openchoreo-backend depends on the AnnotationStore which is initialized
   // by the catalog module.
-  () => import('@openchoreo/backstage-plugin-catalog-backend-module'),
-  () => import('@openchoreo/backstage-plugin-backend'),
-  () => import('@openchoreo/backstage-plugin-scaffolder-backend-module'),
+  () => import('@openriti/backstage-plugin-catalog-backend-module'),
+  () => import('@openriti/backstage-plugin-backend'),
+  () => import('@openriti/backstage-plugin-scaffolder-backend-module'),
   () =>
     import(
-      '@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users'
+      '@openriti/backstage-plugin-catalog-backend-module-openriti-users'
     ),
-  () => import('@openchoreo/backstage-plugin-platform-engineer-core-backend'),
-  () => import('@openchoreo/backstage-plugin-openchoreo-observability-backend'),
-  () => import('@openchoreo/backstage-plugin-openchoreo-ci-backend'),
+  () => import('@openriti/backstage-plugin-platform-engineer-core-backend'),
+  () => import('@openriti/backstage-plugin-openriti-observability-backend'),
+  () => import('@openriti/backstage-plugin-openriti-ci-backend'),
 
   // External CI Platform Integrations
   // Jenkins: Handles missing config gracefully (API calls fail, not startup)
   () => import('@backstage-community/plugin-jenkins-backend'),
 
-  () => import('@openchoreo/backstage-plugin-openchoreo-workflows-backend'),
+  () => import('@openriti/backstage-plugin-openriti-workflows-backend'),
 ];
 
 /**
@@ -109,7 +109,7 @@ export const portalFeatureLoaders = [
  * bundle (adding a second root-router factory fails startup with a duplicate
  * service error) — compose your backend from {@link portalServiceFactories}
  * and {@link portalFeatureLoaders} instead, and make sure your router still
- * applies `createIdpTokenHeaderMiddleware` from `@openchoreo/openchoreo-auth`.
+ * applies `createIdpTokenHeaderMiddleware` from `@openriti/openriti-auth`.
  *
  * @public
  */

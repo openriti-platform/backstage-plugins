@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': patch
+'@openriti/backstage-plugin-openriti-observability': patch
 ---
 
 Show a cost-specific search placeholder on the cost reports page instead of

@@ -1,4 +1,4 @@
-import type { EndpointFollowResult } from '@openchoreo/backstage-plugin-common';
+import type { EndpointFollowResult } from '@openriti/backstage-plugin-common';
 
 function list(names: string[]): string {
   return names.join(', ');

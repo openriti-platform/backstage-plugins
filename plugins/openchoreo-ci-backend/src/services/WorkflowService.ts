@@ -5,13 +5,13 @@ import {
   assertApiResponse,
   fetchAllPages,
   ObservabilityUrlResolver,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   CHOREO_LABELS,
   type ComponentWorkflowRunResponse,
   type ComponentWorkflowRunStatusResponse,
   type WorkflowResponse,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   LogEntry,
   RuntimeLogsResponse,

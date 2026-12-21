@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Configure npm trusted publishing (OIDC) for every published @openchoreo/*
+# Configure npm trusted publishing (OIDC) for every published @openriti/*
 # package.
 #
 # npm binds a trusted publisher to an exact (repository, workflow file,
@@ -15,7 +15,7 @@
 #
 # Prerequisites
 #   - npm >= 11.15.0                (`npm install -g npm@latest`)
-#   - an interactive npm session    (`npm login`; publish rights on @openchoreo)
+#   - an interactive npm session    (`npm login`; publish rights on @openriti)
 #   - 2FA enabled on the npm account — `npm trust` rejects granular tokens
 #     using the bypass-2FA setting
 #   - each package must ALREADY EXIST on the registry; npm cannot configure a

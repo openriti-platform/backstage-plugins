@@ -14,11 +14,11 @@ import {
   ForbiddenState,
   TimeRangeFilter,
   useAuditLogsPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   PageLoader,
   RefreshOverlay,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   AuditLogsForbiddenError,
   AuditLogsNotEnabledError,

@@ -13,7 +13,7 @@ import {
   CHOREO_ANNOTATIONS,
   RELATION_BUILDS_ON,
   RELATION_BUILDS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { WorkflowEntityV1alpha1 } from '../kinds/WorkflowEntityV1alpha1';
 
 /**

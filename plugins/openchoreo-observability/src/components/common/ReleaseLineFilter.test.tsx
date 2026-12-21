@@ -11,7 +11,7 @@ jest.mock('../../hooks/useComponentReleaseLines', () => ({
 }));
 
 let mockPageLine: string | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useReleaseLine: () => ({ releaseLine: mockPageLine }),
 }));
 

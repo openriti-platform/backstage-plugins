@@ -13,7 +13,7 @@ import {
   TableRow,
 } from '@material-ui/core';
 import YAML from 'yaml';
-import { YamlViewer } from '@openchoreo/backstage-design-system';
+import { YamlViewer } from '@openriti/backstage-design-system';
 import { useTreeStyles } from './treeStyles';
 import { useReleaseInfoStyles } from '../styles';
 import { formatTimestamp, getHealthChipClass } from '../utils';

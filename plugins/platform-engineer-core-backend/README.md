@@ -13,13 +13,13 @@ This is the backend plugin for the Platform Engineer Core, which provides APIs t
 1. Install the plugin package:
 
 ```bash
-yarn add @openchoreo/backstage-plugin-platform-engineer-core-backend
+yarn add @openriti/backstage-plugin-platform-engineer-core-backend
 ```
 
 2. Add the plugin to your backend in `packages/backend/src/index.ts`:
 
 ```typescript
-import { platformEngineerCorePlugin } from '@openchoreo/backstage-plugin-platform-engineer-core-backend';
+import { platformEngineerCorePlugin } from '@openriti/backstage-plugin-platform-engineer-core-backend';
 
 const backend = createBackend();
 backend.add(platformEngineerViewPlugin);

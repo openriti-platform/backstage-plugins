@@ -1,7 +1,7 @@
 import { Box, Typography } from '@material-ui/core';
 import { EntityRefLink, useEntity } from '@backstage/plugin-catalog-react';
 import { parseEntityRef } from '@backstage/catalog-model';
-import { Card } from '@openchoreo/backstage-design-system';
+import { Card } from '@openriti/backstage-design-system';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 /**

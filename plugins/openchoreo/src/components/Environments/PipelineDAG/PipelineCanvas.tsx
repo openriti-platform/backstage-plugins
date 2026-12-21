@@ -18,12 +18,12 @@ import { EnvironmentDetailPanel, NotificationBanner } from '../components';
 import { useEnvironmentsContext, type Selection } from '../EnvironmentsContext';
 import { useIncidentsSummary } from '../hooks/useIncidentsSummary';
 import { isForbiddenError, getErrorMessage } from '../../../utils/errorUtils';
-import { ForbiddenState } from '@openchoreo/backstage-plugin-react';
+import { ForbiddenState } from '@openriti/backstage-plugin-react';
 import {
   Card,
   useChoreoTokens,
   Skeleton,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   useDeployFlowCanvasStyles,
   useEnvironmentDetailPanelStyles,

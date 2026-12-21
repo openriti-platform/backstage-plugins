@@ -7,7 +7,7 @@ import {
 import {
   filterCoversKinds,
   kindsOfFilter,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 export type CheckProblemCode =
   | 'unknown-retriever'

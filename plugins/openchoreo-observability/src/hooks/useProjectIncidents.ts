@@ -5,9 +5,9 @@ import { observabilityApiRef } from '../api/ObservabilityApi';
 import {
   calculateTimeRange,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { IncidentSummary } from '../types';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useSelectedReleaseLine } from './useSelectedReleaseLine';
 
 export interface UseProjectIncidentsFilters {

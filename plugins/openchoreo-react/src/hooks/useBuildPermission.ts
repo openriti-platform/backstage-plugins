@@ -4,7 +4,7 @@ import { usePermission } from '@backstage/plugin-permission-react';
 import {
   openchoreoComponentBuildPermission,
   openchoreoComponentViewBuildsPermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useWorkflowScopedPermission,
   type WorkflowContext,

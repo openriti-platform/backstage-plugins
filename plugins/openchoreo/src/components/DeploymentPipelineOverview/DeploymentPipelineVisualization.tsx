@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { Box, Typography } from '@material-ui/core';
 import TimelineIcon from '@material-ui/icons/Timeline';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Card } from '@openchoreo/backstage-design-system';
+import { Card } from '@openriti/backstage-design-system';
 import {
   PipelineFlowVisualization,
   type PipelinePromotionPath,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useDeploymentPipelineOverviewStyles } from './styles';
 
 interface RawPromotionPath {

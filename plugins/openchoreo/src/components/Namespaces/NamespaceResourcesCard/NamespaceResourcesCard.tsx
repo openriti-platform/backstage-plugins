@@ -4,8 +4,8 @@ import { useApp } from '@backstage/core-plugin-api';
 import { Entity, RELATION_HAS_PART } from '@backstage/catalog-model';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Box, Typography } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
-import { useRelatedEntitiesQuery } from '@openchoreo/backstage-plugin-react';
+import { Skeleton } from '@openriti/backstage-design-system';
+import { useRelatedEntitiesQuery } from '@openriti/backstage-plugin-react';
 import { useNavigate } from 'react-router-dom';
 import {
   isMarkedForDeletion,

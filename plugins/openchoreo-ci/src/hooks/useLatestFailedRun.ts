@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import type {
   ModelsBuild,
   ModelsCompleteComponent,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useWorkflowData } from './useWorkflowData';
 
 /** Failure heuristic — kept in sync with BuildStatusChip. */

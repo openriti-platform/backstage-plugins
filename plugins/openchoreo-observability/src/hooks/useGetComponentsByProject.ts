@@ -1,8 +1,8 @@
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { Entity } from '@backstage/catalog-model';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 export interface Component {
   uid?: string;

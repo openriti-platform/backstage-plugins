@@ -18,7 +18,7 @@ import {
   UnsavedChangesDialog,
   NotificationBanner,
   useResourceDefinitionPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useResourceDefinition } from './useResourceDefinition';
 import { isForbiddenError, getErrorMessage } from '../../utils/errorUtils';
 import { isSupportedKind } from './utils';

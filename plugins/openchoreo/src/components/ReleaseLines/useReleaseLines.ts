@@ -3,11 +3,11 @@ import { stringifyEntityRef, type Entity } from '@backstage/catalog-model';
 import type {
   ReleaseLineOverrides,
   ReleaseLineSummary,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useOpenChoreoMutation,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 
 /** Query key of a component's release lines. */

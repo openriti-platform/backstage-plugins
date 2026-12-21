@@ -9,7 +9,7 @@ import CropFreeOutlinedIcon from '@material-ui/icons/CropFreeOutlined';
 import FullscreenIcon from '@material-ui/icons/Fullscreen';
 import FullscreenExitIcon from '@material-ui/icons/FullscreenExit';
 import InfoOutlinedIcon from '@material-ui/icons/InfoOutlined';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   root: {

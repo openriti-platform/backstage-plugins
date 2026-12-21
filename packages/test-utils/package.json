@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/test-utils",
+  "name": "@openriti/test-utils",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Shared test utilities for OpenRiti Backstage plugins",

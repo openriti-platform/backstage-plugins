@@ -3,8 +3,8 @@ import { NotFoundError } from '@backstage/errors';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 
 export type SecretType = OpenChoreoComponents['schemas']['SecretType'];
 export type TargetPlaneRef = OpenChoreoComponents['schemas']['TargetPlaneRef'];

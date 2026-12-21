@@ -16,14 +16,14 @@ import CheckIcon from '@material-ui/icons/Check';
 import {
   isStepLive,
   isTerminalStatus,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type {
   ModelsBuild,
   ComponentLogEntry,
   WorkflowRunStatusResponse,
   WorkflowStepStatus,
-} from '@openchoreo/backstage-plugin-common';
-import { VirtualizedLogList } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-common';
+import { VirtualizedLogList } from '@openriti/backstage-plugin-react';
 import { openChoreoCiClientApiRef } from '../../api/OpenChoreoCiClientApi';
 import { BuildStatusChip } from '../BuildStatusChip';
 import { useStyles } from './styles';

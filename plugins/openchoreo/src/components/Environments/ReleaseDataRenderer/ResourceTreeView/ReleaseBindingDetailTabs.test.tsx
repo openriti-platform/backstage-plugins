@@ -4,7 +4,7 @@ import { ReleaseBindingDetailTabs } from './ReleaseBindingDetailTabs';
 import type { ExecContext } from './treeTypes';
 
 // Mock design-system YamlViewer
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   YamlViewer: ({ value }: { value: string }) => (
     <pre data-testid="yaml-viewer">{value}</pre>
   ),

@@ -213,16 +213,16 @@ For day-to-day development commands (test, lint, build, plugin development workf
 
 ## Available Plugins
 
-- **`@openchoreo/backstage-plugin`** - Frontend UI components
-- **`@openchoreo/backstage-plugin-backend`** - Backend API services
-- **`@openchoreo/backstage-plugin-common`** - Shared types and API client
-- **`@openchoreo/backstage-plugin-react`** - Shared React components and hooks
-- **`@openchoreo/backstage-design-system`** - Design system primitives
-- **`@openchoreo/backstage-plugin-catalog-backend-module`** - Catalog entity provider
-- **`@openchoreo/backstage-plugin-scaffolder-backend-module`** - Scaffolder actions
-- **`@openchoreo/backstage-portal-app`** - The complete portal frontend shell (`createPortalApp`)
-- **`@openchoreo/backstage-portal-backend`** - The complete portal backend (`portalBackendFeatures`)
-- **`@openchoreo/create-portal`** - CLI that scaffolds a custom portal on the two packages above
+- **`@openriti/backstage-plugin`** - Frontend UI components
+- **`@openriti/backstage-plugin-backend`** - Backend API services
+- **`@openriti/backstage-plugin-common`** - Shared types and API client
+- **`@openriti/backstage-plugin-react`** - Shared React components and hooks
+- **`@openriti/backstage-design-system`** - Design system primitives
+- **`@openriti/backstage-plugin-catalog-backend-module`** - Catalog entity provider
+- **`@openriti/backstage-plugin-scaffolder-backend-module`** - Scaffolder actions
+- **`@openriti/backstage-portal-app`** - The complete portal frontend shell (`createPortalApp`)
+- **`@openriti/backstage-portal-backend`** - The complete portal backend (`portalBackendFeatures`)
+- **`@openriti/create-portal`** - CLI that scaffolds a custom portal on the two packages above
 
 ## Building a Custom Portal
 
@@ -230,7 +230,7 @@ To run your own OpenRiti Portal — your plugins, pages, and branding on top
 of the full OpenRiti experience — scaffold one instead of forking this repo:
 
 ```bash
-npx @openchoreo/create-portal
+npx @openriti/create-portal
 ```
 
 The result is a standard Backstage app pinned to one OpenRiti release,
@@ -240,24 +240,24 @@ and [`packages/portal-app`](packages/portal-app/README.md) for details.
 
 ## Installation
 
-The plugins are published to the public npm registry under the [`@openchoreo`](https://www.npmjs.com/org/openchoreo) scope. No registry configuration or authentication is required.
+The plugins are published to the public npm registry under the [`@openriti`](https://www.npmjs.com/org/openchoreo) scope. No registry configuration or authentication is required.
 
 In your **app** workspace:
 
 ```bash
 yarn workspace app add \
-  @openchoreo/backstage-design-system \
-  @openchoreo/backstage-plugin-common \
-  @openchoreo/backstage-plugin-react \
-  @openchoreo/backstage-plugin
+  @openriti/backstage-design-system \
+  @openriti/backstage-plugin-common \
+  @openriti/backstage-plugin-react \
+  @openriti/backstage-plugin
 ```
 
 In your **backend** workspace:
 
 ```bash
 yarn workspace backend add \
-  @openchoreo/backstage-plugin-backend \
-  @openchoreo/backstage-plugin-catalog-backend-module
+  @openriti/backstage-plugin-backend \
+  @openriti/backstage-plugin-catalog-backend-module
 ```
 
 See the [installation guide](https://openriti.dev/docs/platform-engineer-guide/backstage-plugins/installing-into-existing-backstage/) for the full wiring, including the optional tab packs.
@@ -270,11 +270,11 @@ backend:
   # Or restrict it explicitly:
   # packages:
   #   include:
-  #     - '@openchoreo/backstage-plugin-backend'
-  #     - '@openchoreo/backstage-plugin-catalog-backend-module'
+  #     - '@openriti/backstage-plugin-backend'
+  #     - '@openriti/backstage-plugin-catalog-backend-module'
 ```
 
-Each package's default export carries everything that package contributes — for the catalog module that includes the `AnnotationStore` and `ImmediateCatalogService` factories that `@openchoreo/backstage-plugin-backend` depends on. Adding any of them explicitly as well is safe: an explicitly installed service factory takes precedence over one offered by a loader.
+Each package's default export carries everything that package contributes — for the catalog module that includes the `AnnotationStore` and `ImmediateCatalogService` factories that `@openriti/backstage-plugin-backend` depends on. Adding any of them explicitly as well is safe: an explicitly installed service factory takes precedence over one offered by a loader.
 
 Two further notes if you turn discovery on. Discovery does not cover the root HTTP router, so the IDP token middleware still has to be wired by hand. And with `packages: all` you must drop or exclude `@backstage/plugin-permission-backend-module-allow-all-policy`, or the backend fails to start with `Policy already set` once the OpenRiti policy is discovered alongside it.
 
@@ -283,7 +283,7 @@ Releases from `1.3.0` onward are published from CI using [npm trusted publishing
 To check a published version without installing anything:
 
 ```bash
-npm view @openchoreo/backstage-plugin dist.attestations
+npm view @openriti/backstage-plugin dist.attestations
 ```
 
 To audit a whole dependency tree, `npm audit signatures` works in projects installed with npm (it reads an npm lockfile, so it does not apply to a Yarn Berry workspace).
@@ -299,10 +299,10 @@ import { createApp } from '@backstage/frontend-defaults';
 import openchoreoPluginAlpha, {
   // Opt-in feature — see "Entity page chrome" below
   openChoreoEntityPageOverride,
-} from '@openchoreo/backstage-plugin/alpha';
-import openchoreoCiPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-observability/alpha';
-import openchoreoWorkflowsPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-workflows/alpha';
+} from '@openriti/backstage-plugin/alpha';
+import openchoreoCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openchoreoObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openchoreoWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
 
 const app = createApp({
   features: [
@@ -320,7 +320,7 @@ const app = createApp({
 
 [Feature discovery](https://backstage.io/docs/frontend-system/building-apps/installing-plugins) — `app.packages: all`, the default in new apps — works too: adding the package as a dependency is enough. The `/alpha` default export is a feature loader carrying both the plugin and the `openChoreoAppModule` it depends on, so discovery cannot pick up one without the other. Add `openChoreoEntityGroupsModule` explicitly if you want OpenRiti's canonical entity tab order.
 
-If you want the entire OpenRiti portal (custom pages, sign-in, catalog view, everything), install `@openchoreo/backstage-portal-app` instead — that package composes all of the above plus a lot more. Its `/alpha` default export is a feature loader too, so with discovery on, the dependency is the whole installation:
+If you want the entire OpenRiti portal (custom pages, sign-in, catalog view, everything), install `@openriti/backstage-portal-app` instead — that package composes all of the above plus a lot more. Its `/alpha` default export is a feature loader too, so with discovery on, the dependency is the whole installation:
 
 ```yaml
 app:
@@ -330,13 +330,13 @@ app:
 Or call it directly, if you would rather not configure anything:
 
 ```ts
-import { createPortalApp } from '@openchoreo/backstage-portal-app';
+import { createPortalApp } from '@openriti/backstage-portal-app';
 export default createPortalApp().createRoot();
 ```
 
 ### What you get automatically
 
-Installing `@openchoreo/backstage-plugin` (and the sibling plugins for CI / observability / workflows) contributes the following via NFS blueprints, consumed by upstream's canonical `page:catalog/entity`:
+Installing `@openriti/backstage-plugin` (and the sibling plugins for CI / observability / workflows) contributes the following via NFS blueprints, consumed by upstream's canonical `page:catalog/entity`:
 
 - **Tabs** (`EntityContentBlueprint`) — Definition (~21 OC-owned kinds), Deploy (component / resource), Build (component), Cell Diagram (system), Logs / Events / Metrics / Alerts / Wirelogs (component), Logs / Traces / Incidents / RCA Reports / Cost Analysis (system), Runs (workflow)
 - **Cards** (`EntityCardBlueprint`) — 28 kind-scoped cards feeding the Overview tab (DeploymentStatusCard for component, EnvironmentStatusSummaryCard for environment, and so on)
@@ -347,7 +347,7 @@ Installing `@openchoreo/backstage-plugin` (and the sibling plugins for CI / obse
 
 ### Themes and branding
 
-`@openchoreo/backstage-plugin` registers two themes, `openchoreo-light` and `openchoreo-dark`. They appear in Settings next to whatever themes your app already has, and the OpenRiti cards and tabs are designed against their palette — under the stock Backstage themes some surfaces lose contrast, and dark mode paints the page background grey.
+`@openriti/backstage-plugin` registers two themes, `openchoreo-light` and `openchoreo-dark`. They appear in Settings next to whatever themes your app already has, and the OpenRiti cards and tabs are designed against their palette — under the stock Backstage themes some surfaces lose contrast, and dark mode paints the page background grey.
 
 To make one of them the only choice, switch the upstream pair off:
 

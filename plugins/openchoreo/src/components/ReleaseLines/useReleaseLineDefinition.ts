@@ -4,12 +4,12 @@ import { stringifyEntityRef, type Entity } from '@backstage/catalog-model';
 import {
   CHOREO_ANNOTATIONS,
   type ReleaseLineResource,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useOpenChoreoMutation,
   useOpenChoreoQuery,
   useReleaseLineComponentEntity,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import {
   pickOverridableProperties,

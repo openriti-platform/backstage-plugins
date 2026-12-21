@@ -29,7 +29,7 @@ jest.mock('@backstage/catalog-model', () => ({
 // Stub the diagram lib: in org mode render one clickable button per cell
 // (with id={p.id}, matching the real lib, so the preview can anchor to it); in
 // project mode render a preview marker.
-jest.mock('@openchoreo/cell-diagram', () => ({
+jest.mock('@openriti/cell-diagram', () => ({
   CellDiagram: ({ organization, project, onComponentDoubleClick }: any) => {
     if (project) {
       return (
@@ -90,12 +90,12 @@ jest.mock('@backstage/core-components', () => ({
   Progress: () => <div data-testid="progress" />,
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   useChoreoTokens: () => ({ mode: 'light' }),
   PageLoader: () => <div data-testid="page-loader" />,
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   EmptyState: ({ title, description, action }: any) => (
     <div data-testid="empty-state">
       <div>{title}</div>

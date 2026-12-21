@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import {
   Grid,
   Card,
@@ -20,11 +20,11 @@ import {
   useUrlFilters,
   useMetrics,
 } from '../../hooks';
-import { useProjectEnvironments } from '@openchoreo/backstage-plugin-react';
+import { useProjectEnvironments } from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 import { componentDefaultReleaseLine } from '../../hooks/useSelectedReleaseLine';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import {
   ResourceMetrics,
@@ -37,7 +37,7 @@ import { Alert } from '@material-ui/lab';
 import {
   useMetricsPermission,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 const ObservabilityMetricsContent = () => {
   const classes = useObservabilityMetricsPageStyles();

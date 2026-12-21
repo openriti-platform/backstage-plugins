@@ -37,7 +37,7 @@ import {
   CHOREO_LABELS,
   GENERIC_SECRET_TYPE_VALUE,
   GIT_SECRET_TYPE_VALUE,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 export interface TargetPlaneOption {
   name: string;

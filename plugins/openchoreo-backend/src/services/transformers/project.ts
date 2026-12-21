@@ -1,5 +1,5 @@
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
-import type { ProjectResponse } from '@openchoreo/backstage-plugin-common';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
+import type { ProjectResponse } from '@openriti/backstage-plugin-common';
 import {
   getName,
   getNamespace,

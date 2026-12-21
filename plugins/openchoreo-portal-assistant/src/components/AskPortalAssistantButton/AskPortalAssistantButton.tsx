@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import Button from '@material-ui/core/Button';
 import SvgIcon, { type SvgIconProps } from '@material-ui/core/SvgIcon';
-import { useAssistantEnabled } from '@openchoreo/backstage-plugin-react';
+import { useAssistantEnabled } from '@openriti/backstage-plugin-react';
 import {
   factFieldsOf,
   kindsOfFilter,
   type DynamicCheck,
   type FactSchema,
-} from '@openchoreo/backstage-plugin-tech-insights-scorecards';
+} from '@openriti/backstage-plugin-tech-insights-scorecards';
 import type { ChatScope, FactRetriever } from '../../api/PortalAssistantApi';
 import { useAssistantDrawer } from '../AssistantContext/AssistantDrawerContext';
 

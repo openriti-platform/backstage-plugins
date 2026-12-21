@@ -3,8 +3,8 @@ import { MenuItem, TextField } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { Entity } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import {
   useGetComponentsByProject,
   type Component,

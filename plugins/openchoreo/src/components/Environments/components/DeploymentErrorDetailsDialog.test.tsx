@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { DeploymentErrorDetailsDialog } from './DeploymentErrorDetailsDialog';
 
 describe('DeploymentErrorDetailsDialog', () => {

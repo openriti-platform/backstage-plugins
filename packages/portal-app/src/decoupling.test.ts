@@ -8,7 +8,7 @@ import pkg from '../package.json';
  * published shell un-shippable again.
  *
  * The assistant ships its own wiring from
- * `@openchoreo/backstage-plugin-openchoreo-portal-assistant/alpha`; the `app`
+ * `@openriti/backstage-plugin-openriti-portal-assistant/alpha`; the `app`
  * package installs it.
  */
 describe('portal-app shell dependencies', () => {
@@ -19,7 +19,7 @@ describe('portal-app shell dependencies', () => {
       ...((pkg as any).peerDependencies ?? {}),
     };
     expect(Object.keys(all)).not.toContain(
-      '@openchoreo/backstage-plugin-openchoreo-portal-assistant',
+      '@openriti/backstage-plugin-openriti-portal-assistant',
     );
   });
 });

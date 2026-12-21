@@ -10636,9 +10636,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openchoreo/backstage-design-system@workspace:^, @openchoreo/backstage-design-system@workspace:packages/design-system":
+"@openriti/backstage-design-system@workspace:^, @openriti/backstage-design-system@workspace:packages/design-system":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-design-system@workspace:packages/design-system"
+  resolution: "@openriti/backstage-design-system@workspace:packages/design-system"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/core-plugin-api": "npm:^1.13.0"
@@ -10660,9 +10660,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth@workspace:^, @openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth@workspace:plugins/auth-backend-module-openchoreo-auth":
+"@openriti/backstage-plugin-auth-backend-module-openriti-auth@workspace:^, @openriti/backstage-plugin-auth-backend-module-openriti-auth@workspace:plugins/auth-backend-module-openchoreo-auth":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth@workspace:plugins/auth-backend-module-openchoreo-auth"
+  resolution: "@openriti/backstage-plugin-auth-backend-module-openriti-auth@workspace:plugins/auth-backend-module-openchoreo-auth"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/backend-test-utils": "npm:^1.12.0"
@@ -10679,9 +10679,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-backend@workspace:^, @openchoreo/backstage-plugin-backend@workspace:plugins/openchoreo-backend":
+"@openriti/backstage-plugin-backend@workspace:^, @openriti/backstage-plugin-backend@workspace:plugins/openchoreo-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-backend@workspace:plugins/openchoreo-backend"
+  resolution: "@openriti/backstage-plugin-backend@workspace:plugins/openchoreo-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -10694,13 +10694,13 @@ __metadata:
     "@backstage/plugin-kubernetes-backend": "npm:^0.21.15"
     "@backstage/plugin-kubernetes-node": "npm:^0.4.10"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@openchoreo/backstage-plugin-catalog-backend-module": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy": "workspace:^"
-    "@openchoreo/cell-diagram": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-plugin-catalog-backend-module": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-permission-backend-module-openriti-policy": "workspace:^"
+    "@openriti/cell-diagram": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@types/express": "npm:4.17.23"
     "@types/supertest": "npm:2.0.16"
     "@types/ws": "npm:^8.5.14"
@@ -10711,9 +10711,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users@workspace:^, @openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users@workspace:plugins/catalog-backend-module-openchoreo-users":
+"@openriti/backstage-plugin-catalog-backend-module-openriti-users@workspace:^, @openriti/backstage-plugin-catalog-backend-module-openriti-users@workspace:plugins/catalog-backend-module-openchoreo-users":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users@workspace:plugins/catalog-backend-module-openchoreo-users"
+  resolution: "@openriti/backstage-plugin-catalog-backend-module-openriti-users@workspace:plugins/catalog-backend-module-openchoreo-users"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/backend-test-utils": "npm:^1.12.0"
@@ -10721,13 +10721,13 @@ __metadata:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/config": "npm:^1.3.11"
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
-    "@openchoreo/backstage-plugin-thunder-idp-client-node": "workspace:^"
+    "@openriti/backstage-plugin-thunder-idp-client-node": "workspace:^"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-catalog-backend-module@workspace:^, @openchoreo/backstage-plugin-catalog-backend-module@workspace:plugins/catalog-backend-module-openchoreo":
+"@openriti/backstage-plugin-catalog-backend-module@workspace:^, @openriti/backstage-plugin-catalog-backend-module@workspace:plugins/catalog-backend-module-openchoreo":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-catalog-backend-module@workspace:plugins/catalog-backend-module-openchoreo"
+  resolution: "@openriti/backstage-plugin-catalog-backend-module@workspace:plugins/catalog-backend-module-openchoreo"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -10741,30 +10741,30 @@ __metadata:
     "@backstage/plugin-events-node": "npm:^0.5.0"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
     "@backstage/types": "npm:^1.2.2"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-permission-backend-module-openriti-policy": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     json-schema: "npm:0.4.0"
     knex: "npm:3.1.0"
     yaml: "npm:^2.8.1"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-common@workspace:^, @openchoreo/backstage-plugin-common@workspace:plugins/openchoreo-common":
+"@openriti/backstage-plugin-common@workspace:^, @openriti/backstage-plugin-common@workspace:plugins/openchoreo-common":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-common@workspace:plugins/openchoreo-common"
+  resolution: "@openriti/backstage-plugin-common@workspace:plugins/openchoreo-common"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/config": "npm:^1.3.11"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-ci-backend@workspace:^, @openchoreo/backstage-plugin-openchoreo-ci-backend@workspace:plugins/openchoreo-ci-backend":
+"@openriti/backstage-plugin-openriti-ci-backend@workspace:^, @openriti/backstage-plugin-openriti-ci-backend@workspace:plugins/openchoreo-ci-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-ci-backend@workspace:plugins/openchoreo-ci-backend"
+  resolution: "@openriti/backstage-plugin-openriti-ci-backend@workspace:plugins/openchoreo-ci-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -10772,9 +10772,9 @@ __metadata:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/errors": "npm:^1.4.0"
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     "@types/express": "npm:4.17.21"
     "@types/supertest": "npm:6.0.2"
     express: "npm:4.22.3"
@@ -10783,9 +10783,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-ci@workspace:^, @openchoreo/backstage-plugin-openchoreo-ci@workspace:plugins/openchoreo-ci":
+"@openriti/backstage-plugin-openriti-ci@workspace:^, @openriti/backstage-plugin-openriti-ci@workspace:plugins/openchoreo-ci":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-ci@workspace:plugins/openchoreo-ci"
+  resolution: "@openriti/backstage-plugin-openriti-ci@workspace:plugins/openchoreo-ci"
   dependencies:
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/cli": "npm:^0.36.8"
@@ -10800,10 +10800,10 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@rjsf/core": "npm:5.24.13"
     "@rjsf/material-ui": "npm:5.24.13"
     "@rjsf/utils": "npm:5.24.13"
@@ -10817,15 +10817,15 @@ __metadata:
     react-use: "npm:17.6.0"
     yaml: "npm:^2.8.1"
   peerDependencies:
-    "@openchoreo/backstage-plugin": ^1.4.0-m.3
+    "@openriti/backstage-plugin": ^1.4.0-m.3
     react: ^18.0.0
     react-router-dom: ^6.0.0
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-observability-backend@workspace:^, @openchoreo/backstage-plugin-openchoreo-observability-backend@workspace:plugins/openchoreo-observability-backend":
+"@openriti/backstage-plugin-openriti-observability-backend@workspace:^, @openriti/backstage-plugin-openriti-observability-backend@workspace:plugins/openchoreo-observability-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-observability-backend@workspace:plugins/openchoreo-observability-backend"
+  resolution: "@openriti/backstage-plugin-openriti-observability-backend@workspace:plugins/openchoreo-observability-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -10835,8 +10835,8 @@ __metadata:
     "@backstage/errors": "npm:^1.4.0"
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
     "@backstage/types": "npm:^1.2.2"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     "@types/express": "npm:4.17.23"
     "@types/supertest": "npm:2.0.16"
     express: "npm:4.22.3"
@@ -10846,9 +10846,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-observability@workspace:^, @openchoreo/backstage-plugin-openchoreo-observability@workspace:plugins/openchoreo-observability":
+"@openriti/backstage-plugin-openriti-observability@workspace:^, @openriti/backstage-plugin-openriti-observability@workspace:plugins/openchoreo-observability":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-observability@workspace:plugins/openchoreo-observability"
+  resolution: "@openriti/backstage-plugin-openriti-observability@workspace:plugins/openchoreo-observability"
   dependencies:
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/cli": "npm:^0.36.8"
@@ -10864,10 +10864,10 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@testing-library/jest-dom": "npm:6.9.1"
     "@testing-library/react": "npm:14.3.1"
     "@testing-library/user-event": "npm:14.6.1"
@@ -10879,15 +10879,15 @@ __metadata:
     remark-gfm: "npm:^4.0.1"
     remend: "npm:^1.0.0"
   peerDependencies:
-    "@openchoreo/backstage-plugin": ^1.4.0-m.3
+    "@openriti/backstage-plugin": ^1.4.0-m.3
     react: ^18.0.0
     react-router-dom: ^6.0.0
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend@workspace:^, @openchoreo/backstage-plugin-openchoreo-portal-assistant-backend@workspace:plugins/openchoreo-portal-assistant-backend":
+"@openriti/backstage-plugin-openriti-portal-assistant-backend@workspace:^, @openriti/backstage-plugin-openriti-portal-assistant-backend@workspace:plugins/openchoreo-portal-assistant-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend@workspace:plugins/openchoreo-portal-assistant-backend"
+  resolution: "@openriti/backstage-plugin-openriti-portal-assistant-backend@workspace:plugins/openchoreo-portal-assistant-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -10903,9 +10903,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-portal-assistant@workspace:^, @openchoreo/backstage-plugin-openchoreo-portal-assistant@workspace:plugins/openchoreo-portal-assistant":
+"@openriti/backstage-plugin-openriti-portal-assistant@workspace:^, @openriti/backstage-plugin-openriti-portal-assistant@workspace:plugins/openchoreo-portal-assistant":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-portal-assistant@workspace:plugins/openchoreo-portal-assistant"
+  resolution: "@openriti/backstage-plugin-openriti-portal-assistant@workspace:plugins/openchoreo-portal-assistant"
   dependencies:
     "@a2ui/react": "npm:0.15.0"
     "@a2ui/web_core": "npm:0.15.0"
@@ -10919,11 +10919,11 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-ci": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-observability": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-scorecards": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-openriti-ci": "workspace:^"
+    "@openriti/backstage-plugin-openriti-observability": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-scorecards": "workspace:^"
     "@testing-library/jest-dom": "npm:6.0.0"
     "@testing-library/react": "npm:15.0.0"
     "@types/node": "npm:20.19.13"
@@ -10935,32 +10935,32 @@ __metadata:
     remend: "npm:^1.0.0"
     zod: "npm:^3.25.76"
   peerDependencies:
-    "@openchoreo/backstage-plugin": ^1.4.0-m.3
+    "@openriti/backstage-plugin": ^1.4.0-m.3
     react: 18.0.0
     react-router-dom: 6.0.0
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-workflows-backend@workspace:^, @openchoreo/backstage-plugin-openchoreo-workflows-backend@workspace:plugins/openchoreo-workflows-backend":
+"@openriti/backstage-plugin-openriti-workflows-backend@workspace:^, @openriti/backstage-plugin-openriti-workflows-backend@workspace:plugins/openchoreo-workflows-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-workflows-backend@workspace:plugins/openchoreo-workflows-backend"
+  resolution: "@openriti/backstage-plugin-openriti-workflows-backend@workspace:plugins/openchoreo-workflows-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/backend-test-utils": "npm:^1.12.0"
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/errors": "npm:^1.4.0"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     "@types/express": "npm:4.17.21"
     express: "npm:4.22.3"
     express-promise-router: "npm:4.1.1"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-openchoreo-workflows@workspace:^, @openchoreo/backstage-plugin-openchoreo-workflows@workspace:plugins/openchoreo-workflows":
+"@openriti/backstage-plugin-openriti-workflows@workspace:^, @openriti/backstage-plugin-openriti-workflows@workspace:plugins/openchoreo-workflows":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-openchoreo-workflows@workspace:plugins/openchoreo-workflows"
+  resolution: "@openriti/backstage-plugin-openriti-workflows@workspace:plugins/openchoreo-workflows"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/core-app-api": "npm:^1.20.7"
@@ -10974,10 +10974,10 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@rjsf/core": "npm:5.24.13"
     "@rjsf/material-ui": "npm:5.24.13"
     "@rjsf/utils": "npm:5.24.13"
@@ -10990,15 +10990,15 @@ __metadata:
     react-use: "npm:17.6.0"
     yaml: "npm:^2.8.2"
   peerDependencies:
-    "@openchoreo/backstage-plugin": ^1.4.0-m.3
+    "@openriti/backstage-plugin": ^1.4.0-m.3
     react: ^18.0.0
     react-router-dom: ^6.0.0
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy@workspace:^, @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy@workspace:plugins/permission-backend-module-openchoreo-policy":
+"@openriti/backstage-plugin-permission-backend-module-openriti-policy@workspace:^, @openriti/backstage-plugin-permission-backend-module-openriti-policy@workspace:plugins/permission-backend-module-openchoreo-policy":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy@workspace:plugins/permission-backend-module-openchoreo-policy"
+  resolution: "@openriti/backstage-plugin-permission-backend-module-openriti-policy@workspace:plugins/permission-backend-module-openchoreo-policy"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/backend-test-utils": "npm:^1.12.0"
@@ -11011,10 +11011,10 @@ __metadata:
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
     "@backstage/plugin-permission-node": "npm:^0.11.6"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     "@types/express": "npm:4.17.21"
     express: "npm:4.22.3"
     express-promise-router: "npm:^4.1.1"
@@ -11022,9 +11022,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-platform-engineer-core-backend@workspace:^, @openchoreo/backstage-plugin-platform-engineer-core-backend@workspace:plugins/platform-engineer-core-backend":
+"@openriti/backstage-plugin-platform-engineer-core-backend@workspace:^, @openriti/backstage-plugin-platform-engineer-core-backend@workspace:plugins/platform-engineer-core-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-platform-engineer-core-backend@workspace:plugins/platform-engineer-core-backend"
+  resolution: "@openriti/backstage-plugin-platform-engineer-core-backend@workspace:plugins/platform-engineer-core-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.19.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -11033,8 +11033,8 @@ __metadata:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/config": "npm:^1.3.11"
     "@backstage/errors": "npm:^1.4.0"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     "@testing-library/jest-dom": "npm:6.9.1"
     "@types/express": "npm:4.17.23"
     "@types/supertest": "npm:2.0.16"
@@ -11045,9 +11045,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-platform-engineer-core@workspace:^, @openchoreo/backstage-plugin-platform-engineer-core@workspace:plugins/platform-engineer-core":
+"@openriti/backstage-plugin-platform-engineer-core@workspace:^, @openriti/backstage-plugin-platform-engineer-core@workspace:plugins/platform-engineer-core":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-platform-engineer-core@workspace:plugins/platform-engineer-core"
+  resolution: "@openriti/backstage-plugin-platform-engineer-core@workspace:plugins/platform-engineer-core"
   dependencies:
     "@backstage/catalog-client": "npm:^1.16.4"
     "@backstage/catalog-model": "npm:^1.10.3"
@@ -11064,9 +11064,9 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
     "@testing-library/dom": "npm:9.3.4"
     "@testing-library/jest-dom": "npm:6.9.1"
     "@testing-library/react": "npm:14.3.1"
@@ -11076,16 +11076,16 @@ __metadata:
     msw: "npm:1.3.5"
     react-use: "npm:17.6.0"
   peerDependencies:
-    "@openchoreo/backstage-plugin": ^1.4.0-m.3
+    "@openriti/backstage-plugin": ^1.4.0-m.3
     react: ^18.0.0
     react-dom: ^18.0.0
     react-router-dom: ^6.0.0
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-react@workspace:^, @openchoreo/backstage-plugin-react@workspace:plugins/openchoreo-react":
+"@openriti/backstage-plugin-react@workspace:^, @openriti/backstage-plugin-react@workspace:plugins/openchoreo-react":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-react@workspace:plugins/openchoreo-react"
+  resolution: "@openriti/backstage-plugin-react@workspace:plugins/openchoreo-react"
   dependencies:
     "@backstage/catalog-client": "npm:^1.16.4"
     "@backstage/catalog-model": "npm:^1.10.3"
@@ -11110,9 +11110,9 @@ __metadata:
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
     "@material-ui/pickers": "npm:3.3.11"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@react-hookz/web": "npm:^24.0.0"
     "@tanstack/react-query": "npm:^5.101.2"
     "@tanstack/react-virtual": "npm:^3.13.0"
@@ -11140,9 +11140,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-scaffolder-backend-module@workspace:^, @openchoreo/backstage-plugin-scaffolder-backend-module@workspace:plugins/scaffolder-backend-module-openchoreo":
+"@openriti/backstage-plugin-scaffolder-backend-module@workspace:^, @openriti/backstage-plugin-scaffolder-backend-module@workspace:plugins/scaffolder-backend-module-openchoreo":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-scaffolder-backend-module@workspace:plugins/scaffolder-backend-module-openchoreo"
+  resolution: "@openriti/backstage-plugin-scaffolder-backend-module@workspace:plugins/scaffolder-backend-module-openchoreo"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/cli": "npm:^0.36.8"
@@ -11150,18 +11150,18 @@ __metadata:
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
     "@backstage/plugin-scaffolder-node": "npm:^1.0.0"
     "@backstage/plugin-scaffolder-node-test-utils": "npm:^0.3.17"
-    "@openchoreo/backstage-plugin-catalog-backend-module": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/backstage-plugin-catalog-backend-module": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     yaml: "npm:^2.8.1"
     zod: "npm:3.25.76"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:^, @openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:plugins/tech-insights-backend-module-dynamic-checks":
+"@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:^, @openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:plugins/tech-insights-backend-module-dynamic-checks":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:plugins/tech-insights-backend-module-dynamic-checks"
+  resolution: "@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks@workspace:plugins/tech-insights-backend-module-dynamic-checks"
   dependencies:
     "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "npm:^0.9.0"
     "@backstage-community/plugin-tech-insights-node": "npm:^2.8.0"
@@ -11172,10 +11172,10 @@ __metadata:
     "@backstage/errors": "npm:^1.4.0"
     "@backstage/plugin-catalog-node": "npm:^3.0.0"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@openchoreo/backstage-plugin-tech-insights-backend-module-github": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-backend-module-github": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-backend-module-openriti": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
     "@types/express": "npm:4.17.21"
     "@types/supertest": "npm:^6.0.2"
     express: "npm:^4.21.2"
@@ -11185,9 +11185,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-tech-insights-backend-module-github@workspace:^, @openchoreo/backstage-plugin-tech-insights-backend-module-github@workspace:plugins/tech-insights-backend-module-github":
+"@openriti/backstage-plugin-tech-insights-backend-module-github@workspace:^, @openriti/backstage-plugin-tech-insights-backend-module-github@workspace:plugins/tech-insights-backend-module-github":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-tech-insights-backend-module-github@workspace:plugins/tech-insights-backend-module-github"
+  resolution: "@openriti/backstage-plugin-tech-insights-backend-module-github@workspace:plugins/tech-insights-backend-module-github"
   dependencies:
     "@backstage-community/plugin-tech-insights-backend-module-jsonfc": "npm:^0.9.0"
     "@backstage-community/plugin-tech-insights-node": "npm:^2.8.0"
@@ -11202,9 +11202,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo@workspace:^, @openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo@workspace:plugins/tech-insights-backend-module-openchoreo":
+"@openriti/backstage-plugin-tech-insights-backend-module-openriti@workspace:^, @openriti/backstage-plugin-tech-insights-backend-module-openriti@workspace:plugins/tech-insights-backend-module-openchoreo":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo@workspace:plugins/tech-insights-backend-module-openchoreo"
+  resolution: "@openriti/backstage-plugin-tech-insights-backend-module-openriti@workspace:plugins/tech-insights-backend-module-openchoreo"
   dependencies:
     "@backstage-community/plugin-tech-insights-node": "npm:^2.8.0"
     "@backstage/backend-plugin-api": "npm:^1.12.0"
@@ -11212,25 +11212,25 @@ __metadata:
     "@backstage/catalog-client": "npm:^1.16.4"
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/cli": "npm:^0.36.8"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
-    "@openchoreo/openchoreo-client-node": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
+    "@openriti/openriti-client-node": "workspace:^"
     luxon: "npm:^3.7.2"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common@workspace:^, @openchoreo/backstage-plugin-tech-insights-dynamic-checks-common@workspace:plugins/tech-insights-dynamic-checks-common":
+"@openriti/backstage-plugin-tech-insights-dynamic-checks-common@workspace:^, @openriti/backstage-plugin-tech-insights-dynamic-checks-common@workspace:plugins/tech-insights-dynamic-checks-common":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common@workspace:plugins/tech-insights-dynamic-checks-common"
+  resolution: "@openriti/backstage-plugin-tech-insights-dynamic-checks-common@workspace:plugins/tech-insights-dynamic-checks-common"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/plugin-permission-common": "npm:^0.9.13"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-tech-insights-scorecards@workspace:^, @openchoreo/backstage-plugin-tech-insights-scorecards@workspace:plugins/tech-insights-scorecards":
+"@openriti/backstage-plugin-tech-insights-scorecards@workspace:^, @openriti/backstage-plugin-tech-insights-scorecards@workspace:plugins/tech-insights-scorecards":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-tech-insights-scorecards@workspace:plugins/tech-insights-scorecards"
+  resolution: "@openriti/backstage-plugin-tech-insights-scorecards@workspace:plugins/tech-insights-scorecards"
   dependencies:
     "@backstage-community/plugin-tech-insights-maturity": "npm:^0.9.2"
     "@backstage-community/plugin-tech-insights-maturity-common": "npm:^0.6.0"
@@ -11257,7 +11257,7 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-dynamic-checks-common": "workspace:^"
     "@testing-library/jest-dom": "npm:6.9.1"
     "@testing-library/react": "npm:14.3.1"
     "@testing-library/user-event": "npm:14.6.1"
@@ -11274,9 +11274,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin-thunder-idp-client-node@workspace:^, @openchoreo/backstage-plugin-thunder-idp-client-node@workspace:plugins/thunder-idp-client-node":
+"@openriti/backstage-plugin-thunder-idp-client-node@workspace:^, @openriti/backstage-plugin-thunder-idp-client-node@workspace:plugins/thunder-idp-client-node":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin-thunder-idp-client-node@workspace:plugins/thunder-idp-client-node"
+  resolution: "@openriti/backstage-plugin-thunder-idp-client-node@workspace:plugins/thunder-idp-client-node"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/cli": "npm:^0.36.8"
@@ -11287,9 +11287,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-plugin@workspace:^, @openchoreo/backstage-plugin@workspace:plugins/openchoreo":
+"@openriti/backstage-plugin@workspace:^, @openriti/backstage-plugin@workspace:plugins/openchoreo":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-plugin@workspace:plugins/openchoreo"
+  resolution: "@openriti/backstage-plugin@workspace:plugins/openchoreo"
   dependencies:
     "@backstage/catalog-model": "npm:^1.10.3"
     "@backstage/cli": "npm:^0.36.8"
@@ -11319,11 +11319,11 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
-    "@openchoreo/cell-diagram": "workspace:^"
-    "@openchoreo/test-utils": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
+    "@openriti/cell-diagram": "workspace:^"
+    "@openriti/test-utils": "workspace:^"
     "@rjsf/core": "npm:5.24.13"
     "@rjsf/material-ui": "npm:5.24.13"
     "@rjsf/utils": "npm:5.24.13"
@@ -11354,9 +11354,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-portal-app@workspace:^, @openchoreo/backstage-portal-app@workspace:packages/portal-app":
+"@openriti/backstage-portal-app@workspace:^, @openriti/backstage-portal-app@workspace:packages/portal-app":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-portal-app@workspace:packages/portal-app"
+  resolution: "@openriti/backstage-portal-app@workspace:packages/portal-app"
   dependencies:
     "@backstage-community/plugin-github-actions": "npm:^1.6.0"
     "@backstage-community/plugin-jenkins": "npm:^0.36.0"
@@ -11405,14 +11405,14 @@ __metadata:
     "@material-ui/core": "npm:4.12.4"
     "@material-ui/icons": "npm:4.11.3"
     "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin": "workspace:^"
-    "@openchoreo/backstage-plugin-common": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-ci": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-observability": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-workflows": "workspace:^"
-    "@openchoreo/backstage-plugin-platform-engineer-core": "workspace:^"
-    "@openchoreo/backstage-plugin-react": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin": "workspace:^"
+    "@openriti/backstage-plugin-common": "workspace:^"
+    "@openriti/backstage-plugin-openriti-ci": "workspace:^"
+    "@openriti/backstage-plugin-openriti-observability": "workspace:^"
+    "@openriti/backstage-plugin-openriti-workflows": "workspace:^"
+    "@openriti/backstage-plugin-platform-engineer-core": "workspace:^"
+    "@openriti/backstage-plugin-react": "workspace:^"
     "@rjsf/core": "npm:5.24.13"
     "@rjsf/material-ui": "npm:5.24.13"
     "@rjsf/utils": "npm:5.24.13"
@@ -11440,9 +11440,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/backstage-portal-backend@workspace:^, @openchoreo/backstage-portal-backend@workspace:packages/portal-backend":
+"@openriti/backstage-portal-backend@workspace:^, @openriti/backstage-portal-backend@workspace:packages/portal-backend":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/backstage-portal-backend@workspace:packages/portal-backend"
+  resolution: "@openriti/backstage-portal-backend@workspace:packages/portal-backend"
   dependencies:
     "@backstage-community/plugin-jenkins-backend": "npm:^0.33.0"
     "@backstage/backend-defaults": "npm:^0.19.0"
@@ -11465,23 +11465,23 @@ __metadata:
     "@backstage/plugin-search-backend-module-pg": "npm:^0.5.61"
     "@backstage/plugin-techdocs-backend": "npm:^2.4.3"
     "@backstage/plugin-user-settings-backend": "npm:^0.4.9"
-    "@openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth": "workspace:^"
-    "@openchoreo/backstage-plugin-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-catalog-backend-module": "workspace:^"
-    "@openchoreo/backstage-plugin-catalog-backend-module-openchoreo-users": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-ci-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-observability-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-workflows-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy": "workspace:^"
-    "@openchoreo/backstage-plugin-platform-engineer-core-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-scaffolder-backend-module": "workspace:^"
-    "@openchoreo/openchoreo-auth": "workspace:^"
+    "@openriti/backstage-plugin-auth-backend-module-openriti-auth": "workspace:^"
+    "@openriti/backstage-plugin-backend": "workspace:^"
+    "@openriti/backstage-plugin-catalog-backend-module": "workspace:^"
+    "@openriti/backstage-plugin-catalog-backend-module-openriti-users": "workspace:^"
+    "@openriti/backstage-plugin-openriti-ci-backend": "workspace:^"
+    "@openriti/backstage-plugin-openriti-observability-backend": "workspace:^"
+    "@openriti/backstage-plugin-openriti-workflows-backend": "workspace:^"
+    "@openriti/backstage-plugin-permission-backend-module-openriti-policy": "workspace:^"
+    "@openriti/backstage-plugin-platform-engineer-core-backend": "workspace:^"
+    "@openriti/backstage-plugin-scaffolder-backend-module": "workspace:^"
+    "@openriti/openriti-auth": "workspace:^"
   languageName: unknown
   linkType: soft
 
-"@openchoreo/cell-diagram@workspace:^, @openchoreo/cell-diagram@workspace:packages/cell-diagram":
+"@openriti/cell-diagram@workspace:^, @openriti/cell-diagram@workspace:packages/cell-diagram":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/cell-diagram@workspace:packages/cell-diagram"
+  resolution: "@openriti/cell-diagram@workspace:packages/cell-diagram"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@emotion/react": "npm:^11.9.3"
@@ -11517,9 +11517,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/create-portal@workspace:packages/create-portal":
+"@openriti/create-portal@workspace:packages/create-portal":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/create-portal@workspace:packages/create-portal"
+  resolution: "@openriti/create-portal@workspace:packages/create-portal"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     "@types/fs-extra": "npm:^11.0.4"
@@ -11534,9 +11534,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/openapi-client-generator-node@workspace:^, @openchoreo/openapi-client-generator-node@workspace:packages/openapi-client-generator-node":
+"@openriti/openapi-client-generator-node@workspace:^, @openriti/openapi-client-generator-node@workspace:packages/openapi-client-generator-node":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/openapi-client-generator-node@workspace:packages/openapi-client-generator-node"
+  resolution: "@openriti/openapi-client-generator-node@workspace:packages/openapi-client-generator-node"
   dependencies:
     "@backstage/cli": "npm:^0.36.8"
     openapi-fetch: "npm:0.13.8"
@@ -11545,9 +11545,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/openchoreo-auth@workspace:^, @openchoreo/openchoreo-auth@workspace:packages/openchoreo-auth":
+"@openriti/openriti-auth@workspace:^, @openriti/openriti-auth@workspace:packages/openchoreo-auth":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/openchoreo-auth@workspace:packages/openchoreo-auth"
+  resolution: "@openriti/openriti-auth@workspace:packages/openchoreo-auth"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/cli": "npm:^0.36.8"
@@ -11559,15 +11559,15 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/openchoreo-client-node@workspace:^, @openchoreo/openchoreo-client-node@workspace:packages/openchoreo-client-node":
+"@openriti/openriti-client-node@workspace:^, @openriti/openriti-client-node@workspace:packages/openchoreo-client-node":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/openchoreo-client-node@workspace:packages/openchoreo-client-node"
+  resolution: "@openriti/openriti-client-node@workspace:packages/openchoreo-client-node"
   dependencies:
     "@backstage/backend-plugin-api": "npm:^1.12.0"
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/config": "npm:^1.3.11"
     "@backstage/errors": "npm:^1.4.0"
-    "@openchoreo/openapi-client-generator-node": "workspace:^"
+    "@openriti/openapi-client-generator-node": "workspace:^"
     json-schema: "npm:0.4.0"
     openapi-fetch: "npm:0.13.8"
     openapi-typescript: "npm:7.10.1"
@@ -11575,9 +11575,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@openchoreo/test-utils@workspace:^, @openchoreo/test-utils@workspace:packages/test-utils":
+"@openriti/test-utils@workspace:^, @openriti/test-utils@workspace:packages/test-utils":
   version: 0.0.0-use.local
-  resolution: "@openchoreo/test-utils@workspace:packages/test-utils"
+  resolution: "@openriti/test-utils@workspace:packages/test-utils"
   dependencies:
     "@backstage/backend-test-utils": "npm:^1.12.0"
     "@backstage/catalog-model": "npm:^1.10.3"
@@ -17974,10 +17974,10 @@ __metadata:
     "@backstage/cli": "npm:^0.36.8"
     "@backstage/frontend-defaults": "npm:^0.5.8"
     "@backstage/ui": "npm:^0.20.0"
-    "@openchoreo/backstage-design-system": "workspace:^"
-    "@openchoreo/backstage-plugin-openchoreo-portal-assistant": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-scorecards": "workspace:^"
-    "@openchoreo/backstage-portal-app": "workspace:^"
+    "@openriti/backstage-design-system": "workspace:^"
+    "@openriti/backstage-plugin-openriti-portal-assistant": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-scorecards": "workspace:^"
+    "@openriti/backstage-portal-app": "workspace:^"
     "@playwright/test": "npm:1.56.0"
     "@testing-library/dom": "npm:9.3.4"
     "@testing-library/jest-dom": "npm:6.9.1"
@@ -18612,11 +18612,11 @@ __metadata:
     "@backstage/plugin-search-backend-module-techdocs": "npm:^0.4.20"
     "@backstage/plugin-search-backend-node": "npm:^1.4.10"
     "@immobiliarelabs/backstage-plugin-gitlab-backend": "npm:^7.0.1"
-    "@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-backend-module-github": "workspace:^"
-    "@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo": "workspace:^"
-    "@openchoreo/backstage-portal-backend": "workspace:^"
+    "@openriti/backstage-plugin-openriti-portal-assistant-backend": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-backend-module-github": "workspace:^"
+    "@openriti/backstage-plugin-tech-insights-backend-module-openriti": "workspace:^"
+    "@openriti/backstage-portal-backend": "workspace:^"
     "@types/cookie-parser": "npm:1.4.8"
     "@types/express-session": "npm:1.18.2"
     app: "workspace:^"

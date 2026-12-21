@@ -4,7 +4,7 @@ import { InfoCard } from '@backstage/core-components';
 import AssessmentOutlinedIcon from '@material-ui/icons/AssessmentOutlined';
 import { FormattedText } from '../FormattedText';
 import { useRCAReportStyles } from '../styles';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 
 type NoRootCauseIdentified =
   AIRCAAgentComponents['schemas']['NoRootCauseIdentified'];

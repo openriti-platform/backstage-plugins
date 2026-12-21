@@ -17,8 +17,8 @@ import ClearIcon from '@material-ui/icons/Clear';
 import FiberManualRecord from '@material-ui/icons/FiberManualRecord';
 import FilterListIcon from '@material-ui/icons/FilterList';
 import Refresh from '@material-ui/icons/Refresh';
-import { Skeleton } from '@openchoreo/backstage-design-system';
-import { TimeRangeFilter } from '@openchoreo/backstage-plugin-react';
+import { Skeleton } from '@openriti/backstage-design-system';
+import { TimeRangeFilter } from '@openriti/backstage-plugin-react';
 import { useDebouncedSearch } from '../../hooks/useDebouncedSearch';
 import {
   CLUSTER_OBSERVABILITY_PLANE_KIND,

@@ -6,7 +6,7 @@ import { WizardState } from './types';
 
 // ---- Mocks ----
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   NotificationBanner: ({ message }: any) => (
     <div data-testid="notification-banner">{message}</div>
   ),

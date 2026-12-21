@@ -2,15 +2,15 @@ import { useEffect, useState, useRef, useMemo } from 'react';
 import { FieldExtensionComponentProps } from '@backstage/plugin-scaffolder-react';
 import { Typography, Box } from '@material-ui/core';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import {
   CHOREO_ANNOTATIONS,
   filterEmptyObjectProperties,
   parseWorkflowParametersAnnotation,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { JSONSchema7 } from 'json-schema';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import validator from '@rjsf/validator-ajv8';
 import { generateUiSchemaWithTitles } from '../utils/rjsfUtils';
 import createSchemaUtils from '@rjsf/utils/lib/createSchemaUtils';

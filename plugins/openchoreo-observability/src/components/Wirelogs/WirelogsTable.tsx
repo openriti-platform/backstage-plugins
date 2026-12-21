@@ -1,6 +1,6 @@
 import { FC, useState } from 'react';
 import { Box, Chip, Paper, Typography } from '@material-ui/core';
-import { VirtualizedLogList } from '@openchoreo/backstage-plugin-react';
+import { VirtualizedLogList } from '@openriti/backstage-plugin-react';
 import { useWirelogsTableStyles } from './styles';
 import { getColumnStyle, WirelogsColumn } from './columns';
 import { WirelogsFlowDrawer } from './WirelogsFlowDrawer';

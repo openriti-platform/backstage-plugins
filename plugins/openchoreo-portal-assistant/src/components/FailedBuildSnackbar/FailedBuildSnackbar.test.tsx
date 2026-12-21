@@ -32,7 +32,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => ({ entity: holder.entity }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-openchoreo-ci', () => ({
+jest.mock('@openriti/backstage-plugin-openriti-ci', () => ({
   useLatestFailedRun: () => ({
     builds: holder.builds,
     latestRun: holder.latestRun,
@@ -41,7 +41,7 @@ jest.mock('@openchoreo/backstage-plugin-openchoreo-ci', () => ({
   }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useAssistantEnabled: () => holder.enabled,
   useComponentEntityDetails: () => ({
     getEntityDetails: holder.getEntityDetails,
@@ -92,7 +92,7 @@ describe('FailedBuildSnackbar', () => {
     // componentDetails.componentWorkflow.parameters.repository.url and
     // forward it via the pin so the agent has it on turn 1 — without
     // making the agent run a separate tool call. Mirrors the shape
-    // getRepositoryInfo() consumes in @openchoreo/backstage-plugin-common.
+    // getRepositoryInfo() consumes in @openriti/backstage-plugin-common.
     holder.componentDetails = {
       componentWorkflow: {
         name: 'react',

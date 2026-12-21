@@ -16,7 +16,7 @@ import CloudOffIcon from '@material-ui/icons/CloudOff';
 import CheckCircleIcon from '@material-ui/icons/CheckCircleOutlined';
 import ErrorIcon from '@material-ui/icons/ErrorOutlined';
 import WarningIcon from '@material-ui/icons/ReportProblemOutlined';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import type { Entity } from '@backstage/catalog-model';
 import {
   openChoreoClientApiRef,

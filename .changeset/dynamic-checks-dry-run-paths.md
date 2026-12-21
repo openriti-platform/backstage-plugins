@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
 ---
 
 Explain conditions with a `path` in dry run. Each such condition carries the

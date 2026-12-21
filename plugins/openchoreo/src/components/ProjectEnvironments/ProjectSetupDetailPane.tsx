@@ -7,7 +7,7 @@ import {
 } from '@material-ui/core';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import CloseIcon from '@material-ui/icons/Close';
-import { useProjectUpdatePermission } from '@openchoreo/backstage-plugin-react';
+import { useProjectUpdatePermission } from '@openriti/backstage-plugin-react';
 import { useProjectEnvironmentDetailPanelStyles } from './styles';
 
 export interface ProjectSetupDetailPaneProps {

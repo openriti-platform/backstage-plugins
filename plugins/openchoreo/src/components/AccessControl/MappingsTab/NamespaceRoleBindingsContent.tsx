@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback, RefObject } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { createPortal } from 'react-dom';
 import {
   Typography,
@@ -38,8 +38,8 @@ import { ResponseErrorPanel } from '@backstage/core-components';
 import {
   useRoleMappingPermissions,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import {
   useNamespaceRoleBindings,
   useNamespaceRoles,
@@ -52,7 +52,7 @@ import { useNotification } from '../../../hooks';
 import { useQueryParams } from '../../../hooks/useQueryParams';
 import { isForbiddenError } from '../../../utils/errorUtils';
 import { NotificationBanner } from '../../Environments/components';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { SCOPE_NAMESPACE } from '../constants';
 import { BindingWizardPage } from './BindingWizardPage';
 import { BindingDetailDialog, BindingDetail } from './BindingDetailDialog';

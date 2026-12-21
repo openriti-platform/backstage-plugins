@@ -18,7 +18,7 @@ import { DoraTrendChart } from './DoraTrendChart';
 import { DoraBreakdownTable } from './DoraBreakdownTable';
 import { DoraEnvironmentCards } from './DoraEnvironmentCards';
 import { useComponentReleaseLines } from '../../hooks/useComponentReleaseLines';
-import { MAIN_RELEASE_LINE } from '@openchoreo/backstage-plugin-common';
+import { MAIN_RELEASE_LINE } from '@openriti/backstage-plugin-common';
 import {
   ScopeFilterProvider,
   NamespaceFilter,

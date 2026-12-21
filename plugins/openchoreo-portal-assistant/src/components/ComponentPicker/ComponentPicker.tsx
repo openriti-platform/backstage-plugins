@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Button from '@material-ui/core/Button';
-import { DryRunEntityField } from '@openchoreo/backstage-plugin-tech-insights-scorecards';
+import { DryRunEntityField } from '@openriti/backstage-plugin-tech-insights-scorecards';
 import { useButtonStyles } from '../AgentUi/cardStyles';
 
 /** kind:namespace/name, as a picked entity fills in. */

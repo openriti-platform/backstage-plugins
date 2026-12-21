@@ -5,8 +5,8 @@ import EditIcon from '@material-ui/icons/Edit';
 import { Link } from '@backstage/core-components';
 import type { Entity } from '@backstage/catalog-model';
 import YAML from 'yaml';
-import { Skeleton, YamlViewer } from '@openchoreo/backstage-design-system';
-import type { ReleaseLineOverrides } from '@openchoreo/backstage-plugin-common';
+import { Skeleton, YamlViewer } from '@openriti/backstage-design-system';
+import type { ReleaseLineOverrides } from '@openriti/backstage-plugin-common';
 import { componentEntityPath } from './releaseLineUtils';
 import { useReleaseLineDefinitionStyles } from './styles';
 

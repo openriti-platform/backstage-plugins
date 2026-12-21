@@ -78,7 +78,7 @@ export interface GenericWorkflowsClientApi {
  *
  * Usage:
  * ```typescript
- * import { genericWorkflowsClientApiRef } from '@openchoreo/backstage-plugin-openchoreo-workflows';
+ * import { genericWorkflowsClientApiRef } from '@openriti/backstage-plugin-openriti-workflows';
  *
  * const client = useApi(genericWorkflowsClientApiRef);
  * ```

@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
+'@openriti/backstage-plugin-openriti-observability': minor
 ---
 
 On a project's Logs tab, each entry's component name links to that component's

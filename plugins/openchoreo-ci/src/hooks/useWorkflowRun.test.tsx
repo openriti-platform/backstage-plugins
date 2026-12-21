@@ -16,13 +16,13 @@
  */
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useWorkflowRun, type WorkflowRunDetails } from './useWorkflowRun';
 
 // Keep the real useOpenChoreoQuery; only stub entity resolution.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useComponentEntityDetails: () => ({
     getEntityDetails: jest.fn().mockResolvedValue({
       componentName: 'test-component',

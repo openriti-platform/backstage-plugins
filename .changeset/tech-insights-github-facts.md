@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-github': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-github': minor
 ---
 
 Add a Tech Insights fact retriever for GitHub repositories. For each Component

@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-design-system",
+  "name": "@openriti/backstage-design-system",
   "version": "1.4.0-m.3",
   "description": "Shared design system for the OpenRiti Backstage plugins and portal: theme, design tokens, and UI primitives.",
   "license": "Apache-2.0",

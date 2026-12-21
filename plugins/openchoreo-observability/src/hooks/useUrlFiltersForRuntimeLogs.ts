@@ -7,7 +7,7 @@ import {
   FIXED_FIELDS,
   selectableFields,
 } from '../components/RuntimeLogs/types';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 import { useAutoSelectFirstEnvironment } from './useAutoSelectFirstEnvironment';
 import { parseUrlTimeRange, writeUrlTimeRange } from '../utils/urlTimeRange';
 import { parseComponentsParam } from '../utils/urlComponents';

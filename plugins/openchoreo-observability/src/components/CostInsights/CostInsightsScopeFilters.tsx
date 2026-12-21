@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import { Box, makeStyles } from '@material-ui/core';
-import { MultiSelectFilter } from '@openchoreo/backstage-design-system';
+import { MultiSelectFilter } from '@openriti/backstage-design-system';
 import {
   componentValue,
   parseComponentValue,

@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
-'@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
+'@openriti/backstage-plugin-tech-insights-dynamic-checks-common': minor
 ---
 
 Register the check operations as Actions Registry actions, which

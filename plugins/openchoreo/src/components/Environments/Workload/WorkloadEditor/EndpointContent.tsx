@@ -11,12 +11,12 @@ import {
   endpointVisibilities,
   type EndpointExposureChoice,
   WorkloadEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   EndpointList,
   endpointProtocolChanges,
   useEndpointEditBuffer,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useWorkloadContext } from '../WorkloadContext';
 import type { ComponentEndpointsState } from '../hooks/useComponentEndpoints';
 import { endpointCards } from '../componentEndpointDrafts';

@@ -45,7 +45,7 @@ import type { TemplateListPageProps } from '@backstage/plugin-scaffolder/alpha';
 import { Link } from 'react-router-dom';
 import { usePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import { Theme } from '@material-ui/core/styles';
 import CreateComponentIcon from '@material-ui/icons/AddCircleOutline';
@@ -74,7 +74,7 @@ import {
   useResourceCreateContextPermissions,
   type ComponentCreateContextItem,
   type ResourceCreateContextItem,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { ScaffolderStarredFilter } from './ScaffolderStarredFilter';
 import { ScaffolderCategoryPicker } from './ScaffolderCategoryPicker';
 import { ScaffolderTagPicker } from './ScaffolderTagPicker';

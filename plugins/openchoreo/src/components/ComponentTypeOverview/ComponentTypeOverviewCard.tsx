@@ -5,11 +5,11 @@ import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import { parseEntityRef } from '@backstage/catalog-model';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Link } from '@backstage/core-components';
-import { Card } from '@openchoreo/backstage-design-system';
+import { Card } from '@openriti/backstage-design-system';
 import {
   CHOREO_ANNOTATIONS,
   RELATION_USES_WORKFLOW,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 
 export const ComponentTypeOverviewCard = () => {

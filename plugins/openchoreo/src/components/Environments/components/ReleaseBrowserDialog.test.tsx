@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { ReleaseBrowserDialog } from './ReleaseBrowserDialog';
 
 const mockFetchComponentRelease = jest.fn();
@@ -16,7 +16,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => ({ entity: mockEntity }),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   YamlViewer: ({ value }: { value: string }) => (
     <pre data-testid="yaml-viewer">{value}</pre>
   ),
@@ -25,7 +25,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
 // The plugin-react entry pulls Backstage's TabbedLayout transitively which
 // blows up under jest's isolated module env. Only YamlDiffViewer is used
 // here; mock the package surface to that one component.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   YamlDiffViewer: ({
     original,
     modified,

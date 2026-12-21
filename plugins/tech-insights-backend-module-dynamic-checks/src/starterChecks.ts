@@ -6,7 +6,7 @@ import {
 type Knex = Awaited<ReturnType<DatabaseService['getClient']>>;
 
 const PACKAGE =
-  '@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks';
+  '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks';
 
 /** Seed migrations of the checks an OpenRiti portal starts with. */
 export const OPENCHOREO_STARTER_CHECKS_DIR = resolvePackagePath(

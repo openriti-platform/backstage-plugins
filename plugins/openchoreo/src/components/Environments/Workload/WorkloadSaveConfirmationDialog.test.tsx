@@ -2,10 +2,10 @@ import { render, screen } from '@testing-library/react';
 import { WorkloadSaveConfirmationDialog } from './WorkloadSaveConfirmationDialog';
 import type { WorkloadChanges } from './hooks/useWorkloadChanges';
 
-// ChangesList lives in @openchoreo/backstage-plugin-react which transitively
+// ChangesList lives in @openriti/backstage-plugin-react which transitively
 // loads Backstage's TabbedLayout under jest's isolated module env. Mock the
 // package surface to just what the dialog touches.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   ChangesList: ({ sections }: { sections: { title: string }[] }) => (
     <div data-testid="changes-list">
       {sections.map(s => (

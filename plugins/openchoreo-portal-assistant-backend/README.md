@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-portal-assistant-backend
+# @openriti/backstage-plugin-openriti-portal-assistant-backend
 
 Node-side companion to the `openchoreo-portal-assistant` frontend plugin. Mounts at
 `/api/openchoreo-portal-assistant-backend` on the Backstage backend and forwards

@@ -1,4 +1,4 @@
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 
 // Vendor extension carrying an RJSF uiSchema fragment for a schema node.
 // Ref - https://github.com/openchoreo/openchoreo/blob/main/docs/templating/openapiv3-schema.md#vendor-extensions-x-

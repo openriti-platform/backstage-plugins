@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
-import type { WorkloadResource } from '@openchoreo/backstage-plugin-common';
+import { mockComponentEntity } from '@openriti/test-utils';
+import type { WorkloadResource } from '@openriti/backstage-plugin-common';
 import { WorkloadEditor } from './WorkloadEditor';
 
 // ---- Mocks ----
@@ -16,7 +16,7 @@ jest.mock('../WorkloadContext', () => ({
 }));
 
 // openchoreo-react: hooks + YamlEditor stub.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useSecretReferences: () => ({ secretReferences: [] }),
   filterSecretReferencesForEnvDataPlane: (refs: unknown[]) => refs,
   useUrlSyncedTab: ({ initialTab, defaultTab }: any) => {
@@ -34,7 +34,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
 }));
 
 // design-system: trivial stubs.
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   FormYamlToggle: (props: any) => (
     <button
       data-testid="form-yaml-toggle"

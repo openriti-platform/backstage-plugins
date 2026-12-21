@@ -7,7 +7,7 @@ import type { PolicyQueryUser } from '@backstage/plugin-permission-node';
 import {
   dynamicCheckManagePermission,
   dynamicCheckReadPermission,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 import type { AuthzProfileService } from '../services';
 import { OpenChoreoPermissionPolicy } from './OpenChoreoPermissionPolicy';
 

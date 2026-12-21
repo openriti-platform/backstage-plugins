@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoNotificationChannelReadPermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoNotificationChannelReadPermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useNotificationChannelReadPermission hook.

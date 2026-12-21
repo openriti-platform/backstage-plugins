@@ -5,7 +5,7 @@ import { catalogServiceMock } from '@backstage/plugin-catalog-node/testUtils';
 import {
   annotationStoreRef,
   immediateCatalogServiceRef,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 
 // Mock AnnotationStore service factory for tests
 const mockAnnotationStore = createServiceFactory({

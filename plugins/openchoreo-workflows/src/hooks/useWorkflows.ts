@@ -1,5 +1,5 @@
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import { genericWorkflowsClientApiRef } from '../api';
 import type { Workflow } from '../types';
 import { useSelectedNamespace } from '../context';

@@ -1,5 +1,5 @@
-import type { StatusType } from '@openchoreo/backstage-design-system';
-import type { ResolvedEndpointBackend } from '@openchoreo/backstage-plugin-common';
+import type { StatusType } from '@openriti/backstage-design-system';
+import type { ResolvedEndpointBackend } from '@openriti/backstage-plugin-common';
 import type { EndpointEnvironment } from '../../api/OpenChoreoClientApi';
 
 /**

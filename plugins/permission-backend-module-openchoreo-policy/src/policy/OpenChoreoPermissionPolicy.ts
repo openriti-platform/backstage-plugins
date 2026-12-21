@@ -11,13 +11,13 @@ import {
 } from '@backstage/plugin-permission-node';
 import { LoggerService } from '@backstage/backend-plugin-api';
 import { RESOURCE_TYPE_CATALOG_ENTITY } from '@backstage/plugin-catalog-common/alpha';
-import { getUserTokenFromContext } from '@openchoreo/openchoreo-auth';
+import { getUserTokenFromContext } from '@openriti/openriti-auth';
 import {
   OPENCHOREO_PERMISSION_TO_ACTION,
   OPENCHOREO_RESOURCE_TYPE_NAMESPACED_RESOURCE,
   CATALOG_KIND_TO_ACTION,
   OPENCHOREO_MANAGED_ENTITY_KINDS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { AuthzProfileService } from '../services';
 import {
   openchoreoConditions,
@@ -27,11 +27,11 @@ import {
 } from '../rules';
 import { collapsePaths, hasUncoveredAllowedPath } from '../utils/pathUtils';
 import { isConstrained, resolveCapability } from '../utils/capabilityLookup';
-import type { CapabilityResource } from '@openchoreo/backstage-plugin-common';
+import type { CapabilityResource } from '@openriti/backstage-plugin-common';
 import {
   dynamicCheckManagePermission,
   dynamicCheckReadPermission,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 
 // converts capability entries to their paths, filters out entries without paths
 function extractPaths(entries: CapabilityResource[] | undefined): string[] {
@@ -101,7 +101,7 @@ export interface OpenChoreoPermissionPolicyOptions {
  * @example
  * ```typescript
  * // In backend index.ts
- * backend.add(import('@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy'));
+ * backend.add(import('@openriti/backstage-plugin-permission-backend-module-openriti-policy'));
  * ```
  */
 export class OpenChoreoPermissionPolicy implements PermissionPolicy {

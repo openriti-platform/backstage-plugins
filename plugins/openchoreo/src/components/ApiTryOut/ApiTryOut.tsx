@@ -22,12 +22,12 @@ import {
   Card,
   darkTokens,
   lightTokens,
-} from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   EnvironmentFilter,
   type Environment as FilterEnvironment,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { parse } from 'yaml';
 import {
   useEnvironmentData,

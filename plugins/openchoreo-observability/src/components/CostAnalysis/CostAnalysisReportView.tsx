@@ -16,7 +16,7 @@ import { FinOpsReportDetailed } from '../../types';
 import { FormattedText } from '../RCA/RCAReport/FormattedText';
 import { FinOpsApplyButton } from './FinOpsApplyButton';
 import type { FinOpsAgentApi } from '../../api/FinOpsAgentApi';
-import { toStoredReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { toStoredReleaseLine } from '@openriti/backstage-plugin-common';
 
 const useStyles = makeStyles(theme => ({
   header: {

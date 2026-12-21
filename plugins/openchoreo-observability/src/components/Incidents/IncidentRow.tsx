@@ -14,7 +14,7 @@ import OpenInNewIcon from '@material-ui/icons/OpenInNew';
 import CheckIcon from '@material-ui/icons/Check';
 import DoneAllIcon from '@material-ui/icons/DoneAll';
 import { Link } from '@backstage/core-components';
-import { toStoredReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { toStoredReleaseLine } from '@openriti/backstage-plugin-common';
 import type { IncidentSummary } from '../../types';
 import { useLogEntryStyles } from '../RuntimeLogs/styles';
 

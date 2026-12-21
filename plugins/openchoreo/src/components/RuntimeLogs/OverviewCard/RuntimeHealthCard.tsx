@@ -13,12 +13,12 @@ import WarningIcon from '@material-ui/icons/Warning';
 import CheckCircleIcon from '@material-ui/icons/CheckCircle';
 import AccessTimeIcon from '@material-ui/icons/AccessTime';
 import VisibilityOffIcon from '@material-ui/icons/VisibilityOff';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   useLogsPermission,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useLogsSummary } from './useLogsSummary';
 import { useOverviewCardStyles } from './styles';
 

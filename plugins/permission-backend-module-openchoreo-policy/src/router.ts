@@ -8,8 +8,8 @@ import {
   OpenChoreoTokenService,
   createUserTokenMiddleware,
   getUserTokenFromRequest,
-} from '@openchoreo/openchoreo-auth';
-import { OPENCHOREO_PERMISSION_TO_ACTION } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-auth';
+import { OPENCHOREO_PERMISSION_TO_ACTION } from '@openriti/backstage-plugin-common';
 import express from 'express';
 import Router from 'express-promise-router';
 import { AuthzProfileService } from './services';

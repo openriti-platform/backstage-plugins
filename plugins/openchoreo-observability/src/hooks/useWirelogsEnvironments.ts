@@ -1,11 +1,11 @@
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import {
   Environment,
   useOpenChoreoQuery,
   useProjectEnvironments,
   type ProjectEnvironmentsStatus,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 // Cap each probe so a single hanging DataPlane can't block the page.
 const NETPOL_TIMEOUT_MS = 8000;

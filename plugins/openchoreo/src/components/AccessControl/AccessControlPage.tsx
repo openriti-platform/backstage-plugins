@@ -10,13 +10,13 @@ import {
   VerticalTabNav,
   TabItemData,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   useRolePermissions,
   useClusterRolePermissions,
   useRoleMappingPermissions,
   useClusterRoleMappingPermissions,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useQueryParams } from '../../hooks/useQueryParams';
 import SecurityIcon from '@material-ui/icons/Security';
 import LinkIcon from '@material-ui/icons/Link';

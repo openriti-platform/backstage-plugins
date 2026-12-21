@@ -3,7 +3,7 @@ import { discoveryApiRef } from '@backstage/core-plugin-api';
 import { openChoreoFetchApiRef } from '../api/openChoreoFetchApi';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef } from '@backstage/catalog-model';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import type { DiscoveryApi, FetchApi } from '@backstage/core-plugin-api';
 import { useOpenChoreoQuery } from './useOpenChoreoQuery';
 

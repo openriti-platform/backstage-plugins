@@ -11,7 +11,7 @@ import {
   parseEndpointTypeKey,
   type AllowedEndpointTypeEntry,
   type ExposableEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   endpointCards,
   primaryOriginals,

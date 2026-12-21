@@ -31,13 +31,13 @@ import {
 } from '../utils/projectDeployment';
 import { ReleaseBrowserDialog } from './ReleaseBrowserDialog';
 import { ReleaseManifestDialog } from './ReleaseManifestDialog';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { useAutoDeployUpdate } from '../hooks/useAutoDeployUpdate';
 import { useReleases } from '../hooks/useReleases';
 import { useReleaseReadiness } from '../hooks/useReleaseReadiness';
 import { useEnvironmentsContext } from '../EnvironmentsContext';
-import { useConfigureAndDeployPermission } from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { useConfigureAndDeployPermission } from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useNotification } from '../../../hooks';
 import { isForbiddenError, getErrorMessage } from '../../../utils/errorUtils';
 import {

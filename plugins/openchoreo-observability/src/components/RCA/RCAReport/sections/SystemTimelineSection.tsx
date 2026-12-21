@@ -10,7 +10,7 @@ import {
 } from '@material-ui/lab';
 import { useRCAReportStyles } from '../styles';
 import { FormattedText } from '../FormattedText';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 
 type TimelineEvent = AIRCAAgentComponents['schemas']['TimelineEvent'];
 

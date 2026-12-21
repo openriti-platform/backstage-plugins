@@ -3,7 +3,7 @@ import type { Entity } from '@backstage/catalog-model';
 import {
   CHOREO_ANNOTATIONS,
   isOpenChoreoReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { buildEntityPath } from '../../routing/pathBuilders';
 import { ReleaseLineContext } from './releaseLineState';
 

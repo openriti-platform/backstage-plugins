@@ -1,7 +1,7 @@
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { Entity } from '@backstage/catalog-model';
-import { createQueryWrapper } from '@openchoreo/test-utils';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import { createQueryWrapper } from '@openriti/test-utils';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { useReleases } from './useReleases';
 

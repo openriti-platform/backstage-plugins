@@ -42,7 +42,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useAsyncEntity: () => ({ refresh: mockRefresh }),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: ({ status }: any) => (
     <span data-testid="status-badge">{status}</span>
   ),
@@ -50,7 +50,7 @@ jest.mock('@openchoreo/backstage-design-system', () => ({
 
 const mockPromotePerm = jest.fn();
 const mockDeletePerm = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   formatRelativeTime: () => 'just now',
   useEndpointReleaseBindingUpdatePermission: () => ({
     canUpdate: true,

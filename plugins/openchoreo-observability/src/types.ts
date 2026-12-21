@@ -1,8 +1,8 @@
 import type {
   ObservabilityComponents,
   AIRCAAgentComponents,
-} from '@openchoreo/backstage-plugin-common';
-import type { Environment } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-common';
+import type { Environment } from '@openriti/backstage-plugin-react';
 
 // Use generated types from OpenAPI spec
 export type MetricsTimeSeriesItem =

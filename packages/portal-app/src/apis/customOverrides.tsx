@@ -18,7 +18,7 @@ import userSettingsPluginAlphaBase from '@backstage/plugin-user-settings/alpha';
 import { SearchContextProvider } from '@backstage/plugin-search-react';
 import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
-import { CustomGraphNode } from '@openchoreo/backstage-plugin-react';
+import { CustomGraphNode } from '@openriti/backstage-plugin-react';
 import type { Entity } from '@backstage/catalog-model';
 import { isTechDocsAvailable } from '@backstage/plugin-techdocs';
 import { createFrontendModule } from '@backstage/frontend-plugin-api';
@@ -29,7 +29,7 @@ import {
   TranslationBlueprint,
 } from '@backstage/plugin-app-react';
 import { PageLayout, Progress } from '@backstage/frontend-plugin-api';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { OpenChoreoPageLayout } from '../components/PageLayout/OpenChoreoPageLayout';
 import { catalogImportTranslationRef } from '@backstage/plugin-catalog-import/alpha';
 import {
@@ -52,7 +52,7 @@ import {
   type IdentityApi,
 } from '@backstage/core-plugin-api';
 import { CatalogClient } from '@backstage/catalog-client';
-import { CachingCatalogApi } from '@openchoreo/backstage-plugin-react';
+import { CachingCatalogApi } from '@openriti/backstage-plugin-react';
 import {
   RELATION_DEPLOYS_TO,
   RELATION_DEPLOYED_BY,
@@ -70,7 +70,7 @@ import {
   RELATION_BUILDS,
   RELATION_ROUTES_TO,
   RELATION_ROUTED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { KIND_ICONS } from '../kindIcons';
 
 /**
@@ -179,7 +179,7 @@ export function createCachingCatalogApi(deps: {
  * loader explicitly.
  *
  * The `page:catalog/entity` chrome override that mounts `OpenChoreoEntityLayout`
- * lives in `@openchoreo/backstage-plugin/alpha` as `openChoreoEntityPageOverride`
+ * lives in `@openriti/backstage-plugin/alpha` as `openChoreoEntityPageOverride`
  * and is wired into `portalFeatures` in `../alpha`. Everything about the
  * OC entity-page chrome — compact header, styled tab bar, delete / annotation
  * context-menu extras, existence-check empty state — ships from the plugin so
@@ -455,7 +455,7 @@ export const scaffolderPluginAlpha = scaffolderPluginAlphaBase.withOverrides({
       },
     }),
     // (The OpenRiti IDP-token form decorator is now shipped by
-    // `@openchoreo/backstage-plugin`'s alpha via `FormDecoratorBlueprint`.
+    // `@openriti/backstage-plugin`'s alpha via `FormDecoratorBlueprint`.
     // Portal-app gets it through the normal plugin channel — no override
     // needed here. See `plugins/openchoreo/src/scaffolder/openChoreoTokenDecorator.ts`.)
   ],

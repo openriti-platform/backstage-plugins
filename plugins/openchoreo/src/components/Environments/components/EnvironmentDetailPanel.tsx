@@ -26,15 +26,15 @@ import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import {
   StatusBadge,
   RefreshOverlay,
-} from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import {
   formatRelativeTime,
   useReleaseBindingUpdatePermission,
   useReleaseBindingViewPermission,
   useRemoveDeploymentPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEnvironmentDetailPanelStyles } from '../styles';
 import { useEnvironmentStatusVariant } from '../hooks/useEnvironmentStatusVariant';
 import { NO_DRIFT, type ReleaseDriftInfo } from '../hooks/computeReleaseDrift';

@@ -1,5 +1,5 @@
 import Box from '@material-ui/core/Box';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 
 export type GraphSkeletonProps = {
   className?: string;

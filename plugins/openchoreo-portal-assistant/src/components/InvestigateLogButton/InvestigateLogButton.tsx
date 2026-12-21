@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { useAssistantEnabled } from '@openchoreo/backstage-plugin-react';
+import { useAssistantEnabled } from '@openriti/backstage-plugin-react';
 import { IconButton, Tooltip, makeStyles } from '@material-ui/core';
 import ChatOutlinedIcon from '@material-ui/icons/ChatOutlined';
 import { useSearchParams } from 'react-router-dom';

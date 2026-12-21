@@ -9,8 +9,8 @@ import {
   lightTokens,
   darkTokens,
   Skeleton,
-} from '@openchoreo/backstage-design-system';
-import { PipelineFlowVisualization } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-design-system';
+import { PipelineFlowVisualization } from '@openriti/backstage-plugin-react';
 import { useEnvironmentPipelines } from './useEnvironmentPipelines';
 import { makeStyles } from '@material-ui/core/styles';
 

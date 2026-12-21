@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin
+# @openriti/backstage-plugin
 
 The core Backstage frontend plugin for [OpenRiti](https://openriti.dev) — an
 open-source internal developer platform built on Kubernetes.
@@ -28,10 +28,10 @@ Once installed, OpenRiti-owned catalog entities gain these tabs and cards:
   types, and the other platform entities OpenRiti puts in the catalog.
 
 Optional add-on plugins layer more tabs on top of this one — build/CI runs
-(`@openchoreo/backstage-plugin-openchoreo-ci`), runtime logs, metrics, traces and cost
-insights (`@openchoreo/backstage-plugin-openchoreo-observability`), generic workflow
-runs (`@openchoreo/backstage-plugin-openchoreo-workflows`), and a platform-wide view
-for platform engineers (`@openchoreo/backstage-plugin-platform-engineer-core`).
+(`@openriti/backstage-plugin-openriti-ci`), runtime logs, metrics, traces and cost
+insights (`@openriti/backstage-plugin-openriti-observability`), generic workflow
+runs (`@openriti/backstage-plugin-openriti-workflows`), and a platform-wide view
+for platform engineers (`@openriti/backstage-plugin-platform-engineer-core`).
 
 ## Requirements
 
@@ -49,38 +49,38 @@ serve the control-plane data and sync OpenRiti entities into the catalog.
 
 ```bash
 # frontend
-yarn workspace app add @openchoreo/backstage-plugin
+yarn workspace app add @openriti/backstage-plugin
 
 # backend
 yarn workspace backend add \
-  @openchoreo/backstage-plugin-backend \
-  @openchoreo/backstage-plugin-catalog-backend-module \
-  @openchoreo/backstage-plugin-scaffolder-backend-module \
-  @openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth \
-  @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy \
-  @openchoreo/openchoreo-auth
+  @openriti/backstage-plugin-backend \
+  @openriti/backstage-plugin-catalog-backend-module \
+  @openriti/backstage-plugin-scaffolder-backend-module \
+  @openriti/backstage-plugin-auth-backend-module-openriti-auth \
+  @openriti/backstage-plugin-permission-backend-module-openriti-policy \
+  @openriti/openriti-auth
 ```
 
 That is the minimal set: each package your own code imports, and nothing more. The
-shared libraries — `@openchoreo/backstage-plugin-react`,
-`@openchoreo/backstage-plugin-common`, `@openchoreo/backstage-design-system`,
-`@openchoreo/cell-diagram`, `@openchoreo/openchoreo-client-node` — are ordinary
+shared libraries — `@openriti/backstage-plugin-react`,
+`@openriti/backstage-plugin-common`, `@openriti/backstage-design-system`,
+`@openriti/cell-diagram`, `@openriti/openriti-client-node` — are ordinary
 dependencies of the packages above, so your package manager installs them for you. Add
 one of them explicitly only if you import from it directly.
 
 The backend list is longer than the frontend's because each entry is named in your
 `packages/backend/src/index.ts` — the modules in a `backend.add(...)` call, and
-`@openchoreo/openchoreo-auth` for the IDP token middleware. (Backend feature discovery
+`@openriti/openriti-auth` for the IDP token middleware. (Backend feature discovery
 can replace most of that wiring; see the repository README.)
 
-All `@openchoreo/*` packages release together with matching versions — keep them on the
+All `@openriti/*` packages release together with matching versions — keep them on the
 same version line.
 
 On the **new frontend system** (the default `create-app` scaffold) the plugin is added
 as a feature and every tab and card auto-mounts — no `EntityPage.tsx` edits:
 
 ```ts title="packages/app/src/App.tsx"
-import openchoreoPluginAlpha from '@openchoreo/backstage-plugin/alpha';
+import openchoreoPluginAlpha from '@openriti/backstage-plugin/alpha';
 
 export const app = createApp({
   features: [openchoreoPluginAlpha /* , ... */],

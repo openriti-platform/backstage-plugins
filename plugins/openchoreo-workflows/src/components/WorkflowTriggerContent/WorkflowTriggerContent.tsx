@@ -6,7 +6,7 @@ import { useEntity } from '@backstage/plugin-catalog-react';
 import { Alert, AlertTitle } from '@material-ui/lab';
 import { Box, Button, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { RjsfForm, PageLoader } from '@openchoreo/backstage-design-system';
+import { RjsfForm, PageLoader } from '@openriti/backstage-design-system';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import type { IChangeEvent } from '@rjsf/core';
 import { useWorkflowSchema } from '../../hooks/useWorkflowSchema';

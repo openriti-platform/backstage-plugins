@@ -9,8 +9,8 @@ import { alpha } from '@material-ui/core/styles';
 import type {
   ThemeTokens,
   EntityKindPalette,
-} from '@openchoreo/backstage-design-system';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 /**
  * Looks up the accent + tint palette for an entity kind against the active

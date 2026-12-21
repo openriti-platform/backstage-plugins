@@ -6,7 +6,7 @@ import { createComponentAction } from './actions/component';
 import {
   immediateCatalogServiceRef,
   annotationStoreRef,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 import { catalogServiceRef } from '@backstage/plugin-catalog-node';
 import { createComponentTypeDefinitionAction } from './actions/componentType';
 import { createResourceTypeDefinitionAction } from './actions/resourceType';

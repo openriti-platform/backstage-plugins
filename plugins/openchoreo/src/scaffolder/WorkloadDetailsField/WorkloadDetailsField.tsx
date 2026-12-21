@@ -38,14 +38,14 @@ import {
   useModeState,
   YamlEditor,
   TraitConfigToggle,
-} from '@openchoreo/backstage-plugin-react';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
-import type { SecretOption } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RjsfForm } from '@openriti/backstage-design-system';
+import type { SecretOption } from '@openriti/backstage-design-system';
 import type {
   EnvVar,
   FileVar,
   Container,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 
 const CONTAINER_NAME = 'main';

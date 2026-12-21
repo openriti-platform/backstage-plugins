@@ -1,7 +1,7 @@
 import {
   OpenChoreoIcon,
   useBranding,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const LogoIcon = () => {
   const branding = useBranding();

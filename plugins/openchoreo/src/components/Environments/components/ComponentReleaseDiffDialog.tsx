@@ -11,8 +11,8 @@ import {
 } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { YamlViewer } from '@openchoreo/backstage-design-system';
-import { YamlDiffViewer } from '@openchoreo/backstage-plugin-react';
+import { YamlViewer } from '@openriti/backstage-design-system';
+import { YamlDiffViewer } from '@openriti/backstage-plugin-react';
 import YAML from 'yaml';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 

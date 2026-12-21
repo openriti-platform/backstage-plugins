@@ -12,19 +12,19 @@ import {
 import CheckIcon from '@material-ui/icons/Check';
 import { Alert, AlertTitle } from '@material-ui/lab';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef } from '@backstage/catalog-model';
 import {
   ChangesList,
   useEnvScopedPermission,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   CHOREO_ANNOTATIONS,
   MAIN_RELEASE_LINE,
   openchoreoReleaseBindingUpdatePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { applyResourceChange } from '../../utils/applyResourceChange';
 import { useComponentReleaseLineState } from '../../hooks/useComponentReleaseLines';
 import { useSelectedReleaseLine } from '../../hooks/useSelectedReleaseLine';

@@ -1,4 +1,4 @@
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 import { generateUiSchemaWithTitles } from './uiSchema';
 
 describe('generateUiSchemaWithTitles', () => {

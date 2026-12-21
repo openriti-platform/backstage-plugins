@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Chip, Tooltip } from '@material-ui/core';
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import type { FileVar } from '@openchoreo/backstage-plugin-common';
+import type { FileVar } from '@openriti/backstage-plugin-common';
 import {
   formatFileVarValue,
   type FileVarStatus,

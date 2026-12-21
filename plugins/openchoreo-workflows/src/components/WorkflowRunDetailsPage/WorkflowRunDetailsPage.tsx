@@ -16,11 +16,11 @@ import {
   VerticalTabNav,
   TabItemData,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   DetailPageLayout,
   formatRelativeTime,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useWorkflowRunDetails } from '../../hooks/useWorkflowRunDetails';
 import { WorkflowRunStatusChip } from '../WorkflowRunStatusChip';
 import { WorkflowRunStepLogs } from '../WorkflowRunStepLogs';

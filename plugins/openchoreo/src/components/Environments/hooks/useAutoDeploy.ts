@@ -5,7 +5,7 @@ import {
   useOpenChoreoCache,
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 
 /** Controller error pulled from `Component.status.conditions` (Ready=False with

@@ -1,9 +1,9 @@
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 import type {
   ResourceReleaseBindingResponse,
   ReleaseBindingCondition,
   ResolvedResourceOutput,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { getName, getNamespace, getCreatedAt } from './common';
 import { deriveBindingStatusDetailed } from './release-binding';
 

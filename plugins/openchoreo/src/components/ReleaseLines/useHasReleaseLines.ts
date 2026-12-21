@@ -5,7 +5,7 @@ import type { Entity } from '@backstage/catalog-model';
 import {
   hasReleaseLines,
   isOpenChoreoManagedOfKind,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useReleaseLines } from './useReleaseLines';
 
 const isOpenChoreoComponent = isOpenChoreoManagedOfKind('component');

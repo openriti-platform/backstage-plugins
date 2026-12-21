@@ -31,11 +31,11 @@ import { techDocsReportIssueAddonModule } from '@backstage/plugin-techdocs-modul
 import openchoreoPluginAlpha, {
   openChoreoAppModule,
   openChoreoEntityPageOverride,
-} from '@openchoreo/backstage-plugin/alpha';
-import openchoreoCiPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-observability/alpha';
-import openchoreoWorkflowsPluginAlpha from '@openchoreo/backstage-plugin-openchoreo-workflows/alpha';
-import platformEngineerCorePluginAlpha from '@openchoreo/backstage-plugin-platform-engineer-core/alpha';
+} from '@openriti/backstage-plugin/alpha';
+import openchoreoCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openchoreoObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openchoreoWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
+import platformEngineerCorePluginAlpha from '@openriti/backstage-plugin-platform-engineer-core/alpha';
 
 import {
   apiDocsPluginAlpha,

@@ -3,7 +3,7 @@ import type { EntityContentLayoutProps } from '@backstage/plugin-catalog-react/a
 import {
   RELATION_NOTIFIES,
   RELATION_NOTIFIED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { NotificationChannelConfigCard } from '../../components/NotificationChannelOverview';
 import { EntityWarningStrip } from './EntityWarningStrip';
 import { OpenChoreoAboutCard } from '../../components/OpenChoreoAboutCard';

@@ -28,7 +28,7 @@ const record = (over: Partial<AuditLogRecord> = {}): AuditLogRecord => ({
   schema_version: '1.0',
   event_id: 'e-1',
   event_time: '2026-09-03T10:00:00.000Z',
-  actor: { type: 'user', id: 'dilani@openchoreo.dev' },
+  actor: { type: 'user', id: 'dilani@openriti.dev' },
   action: 'create_project',
   category: 'management',
   result: 'success',
@@ -66,7 +66,7 @@ describe('AuditLogsTable', () => {
     );
 
     expect(screen.getByText('create_project')).toBeInTheDocument();
-    expect(screen.getByText('dilani@openchoreo.dev')).toBeInTheDocument();
+    expect(screen.getByText('dilani@openriti.dev')).toBeInTheDocument();
     expect(screen.getByText('checkout')).toBeInTheDocument();
     expect(screen.getByText('delete_component')).toBeInTheDocument();
     expect(screen.getByText('denied')).toBeInTheDocument();

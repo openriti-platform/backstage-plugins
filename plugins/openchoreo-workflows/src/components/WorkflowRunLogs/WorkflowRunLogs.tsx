@@ -1,8 +1,8 @@
 import { Alert, AlertTitle } from '@material-ui/lab';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import { VirtualizedLogList } from '@openchoreo/backstage-plugin-react';
+import { VirtualizedLogList } from '@openriti/backstage-plugin-react';
 import type { LogsResponse } from '../../types';
 
 const MAX_LOGS_HEIGHT = 600;

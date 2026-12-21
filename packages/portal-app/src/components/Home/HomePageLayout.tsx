@@ -8,8 +8,8 @@ import { SearchContextProvider } from '@backstage/plugin-search-react';
 import { Grid, Typography, Box } from '@material-ui/core';
 import { useStyles } from './styles';
 import { useUserInfo } from '../../hooks';
-import { useNamespacePermission } from '@openchoreo/backstage-plugin-react';
-import { HomePagePlatformDetailsCard } from '@openchoreo/backstage-plugin-platform-engineer-core';
+import { useNamespacePermission } from '@openriti/backstage-plugin-react';
+import { HomePagePlatformDetailsCard } from '@openriti/backstage-plugin-platform-engineer-core';
 import { readHomeLayout, toLayoutConfiguration } from './defaultLayout';
 
 // Per-breakpoint columns. The default `md: 10` can't fit two width-6 cards, so

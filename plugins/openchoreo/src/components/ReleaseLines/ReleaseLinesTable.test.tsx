@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { renderInTestApp } from '@backstage/test-utils';
 import type { Entity } from '@backstage/catalog-model';
-import type { ReleaseLineSummary } from '@openchoreo/backstage-plugin-common';
+import type { ReleaseLineSummary } from '@openriti/backstage-plugin-common';
 import { ReleaseLinesTable } from './ReleaseLinesTable';
 
 const mockNavigate = jest.fn();

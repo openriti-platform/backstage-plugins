@@ -3,13 +3,13 @@ import { useEntity } from '@backstage/plugin-catalog-react';
 import {
   CHOREO_ANNOTATIONS,
   mergeOverrides,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   fetchReleaseLineResource,
   openChoreoFetchApiRef,
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 /**
  * The workflow parameters a build uses: the component's, with the current

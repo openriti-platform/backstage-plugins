@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks
+# @openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks
 
 ## 1.4.0-m.3
 

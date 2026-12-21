@@ -6,16 +6,16 @@ import EditIcon from '@material-ui/icons/Edit';
 import OpenInNewIcon from '@material-ui/icons/OpenInNew';
 import AccountTreeIcon from '@material-ui/icons/AccountTree';
 import ErrorOutlineIcon from '@material-ui/icons/ErrorOutline';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { useDeploymentPipeline } from '../hooks';
 import { useProjectOverviewCardStyles } from './styles';
 import {
   PipelineFlowVisualization,
   ForbiddenState,
   useProjectUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { isForbiddenError, isNotFoundError } from '../../../utils/errorUtils';
 import { ChangePipelineDialog } from './ChangePipelineDialog';
 

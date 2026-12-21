@@ -14,10 +14,10 @@ const mockUseAuditLogsPermission = jest.fn();
 // The page pulls TimeRangeFilter and the permission hook from this package,
 // while its own modules read TIME_RANGE_OPTIONS and calculateTimeRange from it
 // — so the real implementations of those two are kept.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  TIME_RANGE_OPTIONS: jest.requireActual('@openchoreo/backstage-plugin-react')
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  TIME_RANGE_OPTIONS: jest.requireActual('@openriti/backstage-plugin-react')
     .TIME_RANGE_OPTIONS,
-  calculateTimeRange: jest.requireActual('@openchoreo/backstage-plugin-react')
+  calculateTimeRange: jest.requireActual('@openriti/backstage-plugin-react')
     .calculateTimeRange,
   useAuditLogsPermission: () => mockUseAuditLogsPermission(),
   ForbiddenState: ({ title, message }: any) => (
@@ -31,7 +31,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   PageLoader: () => <div data-testid="page-loader" />,
   RefreshOverlay: ({ active }: any) => (
     <div data-testid="refresh-overlay">{String(active)}</div>
@@ -91,7 +91,7 @@ const record: AuditLogRecord = {
   schema_version: '1.0',
   event_id: 'e-1',
   event_time: '2026-09-03T10:00:00.000Z',
-  actor: { type: 'user', id: 'dilani@openchoreo.dev' },
+  actor: { type: 'user', id: 'dilani@openriti.dev' },
   action: 'create_project',
   category: 'management',
   result: 'success',

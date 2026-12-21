@@ -3,7 +3,7 @@ import type { Entity } from '@backstage/catalog-model';
 import {
   endpointTypeKey,
   type ComponentEndpointSummary,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useComponentEndpoints } from './useComponentEndpoints';
 
 const client = {

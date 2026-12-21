@@ -1,5 +1,5 @@
 import { useApi } from '@backstage/core-plugin-api';
-import { useOpenChoreoMutation } from '@openchoreo/backstage-plugin-react';
+import { useOpenChoreoMutation } from '@openriti/backstage-plugin-react';
 import { observabilityApiRef } from '../api';
 import type { IncidentSummary } from '../types';
 

@@ -37,7 +37,7 @@ async function resolveName(opts: OptionValues): Promise<string> {
     {
       type: 'input',
       name: 'name',
-      default: 'openchoreo-portal',
+      default: 'openriti-portal',
       message: chalk.blue('Enter a name for the portal [required]'),
       validate: (value: string) => {
         if (!value) {
@@ -70,10 +70,10 @@ async function npmConfig(key: string): Promise<string | undefined> {
 }
 
 /**
- * The registry the scaffold resolves `@openchoreo/*` from. Without
+ * The registry the scaffold resolves `@openriti/*` from. Without
  * `--registry`, it is the registry npm uses for the scope, which is the one
- * `npm init @openchoreo/portal` just installed this CLI from: the
- * `@openchoreo:registry` setting, else npm's `registry` (also what
+ * `npm init @openriti/portal` just installed this CLI from: the
+ * `@openriti:registry` setting, else npm's `registry` (also what
  * `npm init ... --registry <url>` sets, since npm consumes that flag itself).
  */
 async function resolveRegistry(flag: string | undefined): Promise<string> {
@@ -81,7 +81,7 @@ async function resolveRegistry(flag: string | undefined): Promise<string> {
     return flag;
   }
   const configured =
-    (await npmConfig('@openchoreo:registry')) ?? (await npmConfig('registry'));
+    (await npmConfig('@openriti:registry')) ?? (await npmConfig('registry'));
   if (configured) {
     return configured.replace(/\/+$/, '');
   }
@@ -128,7 +128,7 @@ export async function createPortal(opts: OptionValues): Promise<void> {
   if (!(await fs.pathExists(templateDir))) {
     const hint = opts.templatePath
       ? ''
-      : ' When running from the backstage-plugins repo, generate it first with `yarn workspace @openchoreo/create-portal generate-template`.';
+      : ' When running from the backstage-plugins repo, generate it first with `yarn workspace @openriti/create-portal generate-template`.';
     throw new Error(`Portal template not found at ${templateDir}.${hint}`);
   }
 
@@ -137,7 +137,7 @@ export async function createPortal(opts: OptionValues): Promise<void> {
     : resolvePath(process.cwd(), name);
 
   // Rendered into the .hbs template files. `version` pins the scaffold to
-  // this CLI's release: all @openchoreo/* packages version in lockstep, so
+  // this CLI's release: all @openriti/* packages version in lockstep, so
   // one number identifies the whole release.
   const context = {
     name,
@@ -148,7 +148,7 @@ export async function createPortal(opts: OptionValues): Promise<void> {
 
   Task.log();
   Task.log(`Creating your custom OpenRiti Portal (release ${version})…`);
-  Task.log(`Resolving @openchoreo/* packages from ${registry}`);
+  Task.log(`Resolving @openriti/* packages from ${registry}`);
 
   try {
     if (!opts.skipInstall) {

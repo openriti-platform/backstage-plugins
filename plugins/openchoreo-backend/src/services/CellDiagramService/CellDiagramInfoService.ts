@@ -8,10 +8,10 @@ import type {
   Organization,
   OrgConnection,
   CellBounds,
-} from '@openchoreo/cell-diagram';
+} from '@openriti/cell-diagram';
 
 // CellBounds boundary values, referenced by string literal rather than by
-// importing the enum. The `@openchoreo/cell-diagram` entrypoint pulls in
+// importing the enum. The `@openriti/cell-diagram` entrypoint pulls in
 // react-diagrams (a browser lib that references `self`), so importing any
 // runtime value from it would break the backend at load time.
 const EAST_BOUND = 'eb' as CellBounds; // org egress
@@ -23,7 +23,7 @@ import {
   ObservabilityUrlResolver,
   fetchAllPages,
   type ObservabilityComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 import {
   ComponentTypeUtils,
   MAIN_RELEASE_LINE,
@@ -31,8 +31,8 @@ import {
   parseReleaseLineNodeId,
   releaseLineNodeId,
   toStoredReleaseLine,
-} from '@openchoreo/backstage-plugin-common';
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+} from '@openriti/backstage-plugin-common';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 
 // Use generated OpenAPI schemas directly. CellDiagramInfoService previously
 // cast workload.spec through the hand-rolled `bff-types.WorkloadResponse`,

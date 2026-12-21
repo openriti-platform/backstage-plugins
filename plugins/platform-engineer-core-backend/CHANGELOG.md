@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-platform-engineer-core-backend
+# @openriti/backstage-plugin-platform-engineer-core-backend
 
 ## 1.4.0-m.3
 

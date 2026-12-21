@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { TestApiProvider } from '@backstage/test-utils';
 import { alertApiRef } from '@backstage/core-plugin-api';
-import { createMockOpenChoreoClient } from '@openchoreo/test-utils';
+import { createMockOpenChoreoClient } from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import {
   useDeleteEntityMenuItems,

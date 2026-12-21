@@ -5,8 +5,8 @@ const mockGET = jest.fn();
 const mockPUT = jest.fn();
 const mockCreateClient = jest.fn(() => ({ GET: mockGET, PUT: mockPUT }));
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: (...args: unknown[]) =>
     (mockCreateClient as any)(...args),
 }));

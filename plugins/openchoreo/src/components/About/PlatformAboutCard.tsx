@@ -1,7 +1,7 @@
 import { Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { InfoCard, Progress } from '@backstage/core-components';
-import { ErrorState } from '@openchoreo/backstage-plugin-react';
+import { ErrorState } from '@openriti/backstage-plugin-react';
 import { usePlatformVersion } from '../../hooks/usePlatformVersion';
 
 // Binaries built outside the release pipeline report this literal.

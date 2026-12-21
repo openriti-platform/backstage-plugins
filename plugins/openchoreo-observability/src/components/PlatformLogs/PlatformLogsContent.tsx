@@ -4,11 +4,11 @@ import { Alert } from '@material-ui/lab';
 import {
   PageLoader,
   RefreshOverlay,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   ForbiddenState,
   usePlatformLogsPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   useObservabilityPlanes,
   usePlatformLogFacets,

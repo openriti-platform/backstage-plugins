@@ -12,7 +12,7 @@
  */
 import { renderHook, waitFor } from '@testing-library/react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import {
   useWorkflowRetention,
   formatRetentionDuration,

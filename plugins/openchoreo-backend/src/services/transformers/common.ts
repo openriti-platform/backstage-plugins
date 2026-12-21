@@ -14,7 +14,7 @@ import {
   getDescription,
   getConditionStatus,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 // Re-export for convenience so transformers only need to import from ./common
 export {

@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy
+# @openriti/backstage-plugin-permission-backend-module-openriti-policy
 
 ## 1.4.0-m.3
 

@@ -10,7 +10,7 @@ import {
 } from './useSelectedReleaseLine';
 
 let mockPageLine: string | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useReleaseLine: () => ({ releaseLine: mockPageLine }),
 }));
 

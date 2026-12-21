@@ -1,5 +1,5 @@
 import { useState, RefObject } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { createPortal } from 'react-dom';
 import { Button, Box, IconButton, Tooltip } from '@material-ui/core';
 import AddIcon from '@material-ui/icons/Add';
@@ -8,8 +8,8 @@ import { ResponseErrorPanel } from '@backstage/core-components';
 import {
   useClusterRolePermissions,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { isForbiddenError } from '../../../utils/errorUtils';
 import { useClusterRoles, ClusterRole } from '../hooks';
 import { useNotification } from '../../../hooks';

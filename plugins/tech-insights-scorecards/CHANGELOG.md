@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-scorecards
+# @openriti/backstage-plugin-tech-insights-scorecards
 
 ## 1.4.0-m.3
 

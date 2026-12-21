@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box, Button, Typography } from '@material-ui/core';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { TracesFilters } from './TracesFilters';
 import { TracesActions } from './TracesActions';
 import { TracesTable } from './TracesTable';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   useUrlFilters,
   useTraces,
@@ -22,7 +22,7 @@ import {
   ForbiddenState,
   calculateTimeRange,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 
 const ObservabilityTracesContent = () => {

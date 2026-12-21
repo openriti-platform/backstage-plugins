@@ -9,7 +9,7 @@ import { OpenChoreoTemplateOutputs } from './OpenChoreoTemplateOutputs';
 import { CustomReviewStep } from '../../scaffolder/CustomReviewState';
 
 // Loads FormFieldBlueprint contributions (registered by
-// @openchoreo/backstage-plugin) via formFieldsApiRef and passes them as the
+// @openriti/backstage-plugin) via formFieldsApiRef and passes them as the
 // `formFields` prop instead of the pre-NFS JSX-children pattern.
 export function OpenChoreoScaffolderPage() {
   const formFieldsApi = useApi(formFieldsApiRef);

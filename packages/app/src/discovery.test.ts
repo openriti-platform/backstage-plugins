@@ -2,15 +2,15 @@ import {
   discoverAvailableFeatures,
   resolveAsyncFeatures,
 } from '@backstage/frontend-defaults';
-import assistantFeature from '@openchoreo/backstage-plugin-openchoreo-portal-assistant/alpha';
-import portalFeatureLoader from '@openchoreo/backstage-portal-app/alpha';
-import scorecardsFeatureLoader from '@openchoreo/backstage-plugin-tech-insights-scorecards/alpha';
+import assistantFeature from '@openriti/backstage-plugin-openriti-portal-assistant/alpha';
+import portalFeatureLoader from '@openriti/backstage-portal-app/alpha';
+import scorecardsFeatureLoader from '@openriti/backstage-plugin-tech-insights-scorecards/alpha';
 import maturityPlugin from '@backstage-community/plugin-tech-insights-maturity/alpha';
 import pkg from '../package.json';
 
-const ASSISTANT = '@openchoreo/backstage-plugin-openchoreo-portal-assistant';
-const SHELL = '@openchoreo/backstage-portal-app';
-const SCORECARDS = '@openchoreo/backstage-plugin-tech-insights-scorecards';
+const ASSISTANT = '@openriti/backstage-plugin-openriti-portal-assistant';
+const SHELL = '@openriti/backstage-portal-app';
+const SCORECARDS = '@openriti/backstage-plugin-tech-insights-scorecards';
 const MATURITY = '@backstage-community/plugin-tech-insights-maturity';
 
 /**

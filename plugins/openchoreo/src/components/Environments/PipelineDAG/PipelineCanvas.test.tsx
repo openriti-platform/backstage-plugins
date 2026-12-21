@@ -1,7 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { PipelineCanvas } from './PipelineCanvas';
 import type { Environment } from '../hooks';
 import type { DeployFlowCanvasProps } from './DeployFlowCanvas';
@@ -37,8 +37,8 @@ jest.mock('../components', () => ({
   },
 }));
 
-// ---- Mock @openchoreo/backstage-plugin-react primitives ----
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+// ---- Mock @openriti/backstage-plugin-react primitives ----
+jest.mock('@openriti/backstage-plugin-react', () => ({
   ForbiddenState: (props: { message: string; onRetry?: () => void }) => (
     <div data-testid="forbidden-state">
       <span>{props.message}</span>
@@ -61,7 +61,7 @@ jest.mock('@backstage/core-components', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Card: ({ children, ...rest }: any) => (
     <div data-testid="design-card" {...rest}>
       {children}

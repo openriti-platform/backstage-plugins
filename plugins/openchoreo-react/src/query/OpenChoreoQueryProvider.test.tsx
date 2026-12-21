@@ -49,7 +49,7 @@ describe('useUserScopedKey', () => {
     const key = result.current(['components', 'c1']);
     // Prefixed and namespaced, but NOT under any real user's scope.
     expect(key[0]).toBe('@user');
-    expect(key[1]).toBe('@openchoreo/pending-user');
+    expect(key[1]).toBe('@openriti/pending-user');
     expect(key.slice(2)).toEqual(['components', 'c1']);
   });
 

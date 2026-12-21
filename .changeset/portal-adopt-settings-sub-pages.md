@@ -1,12 +1,12 @@
 ---
-'@openchoreo/backstage-portal-app': patch
+'@openriti/backstage-portal-app': patch
 ---
 
 Adopt the shipped Access Control and Secrets settings sub-pages instead of overriding the whole `/settings` page.
 
 Portal-app used to override `page:user-settings` with a hand-authored
 `OpenChoreoUserSettingsPage` so Auth Providers and Feature Flags would not
-appear. Now that `@openchoreo/backstage-plugin` contributes Access Control
+appear. Now that `@openriti/backstage-plugin` contributes Access Control
 and Secrets as `SubPageBlueprint` extensions, portal-app does the same thing
 with far less code:
 

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box, Typography, Button } from '@material-ui/core';
 
 import { Alert } from '@material-ui/lab';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { EventsFilter } from './EventsFilter';
 import { EventsTable } from './EventsTable';
 import { EventsActions } from './EventsActions';
@@ -17,10 +17,10 @@ import {
   useEventsPermission,
   ForbiddenState,
   useProjectEnvironments,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EnvironmentsStatusNotice, ReleaseLineFilter } from '../common';
 import { componentDefaultReleaseLine } from '../../hooks/useSelectedReleaseLine';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useRuntimeEventsStyles } from './styles';
 import { entityKindNoun } from '../../utils/entityResource';
 

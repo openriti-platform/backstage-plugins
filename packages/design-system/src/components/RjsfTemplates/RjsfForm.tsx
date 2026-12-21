@@ -24,7 +24,7 @@ type BaseFormProps = ComponentProps<typeof BaseForm>;
  *
  * Usage — simply replace `import Form from '@rjsf/material-ui'` with:
  * ```tsx
- * import { RjsfForm } from '@openchoreo/backstage-design-system';
+ * import { RjsfForm } from '@openriti/backstage-design-system';
  * <RjsfForm schema={schema} formData={data} onChange={e => setData(e.formData)} />
  * ```
  */

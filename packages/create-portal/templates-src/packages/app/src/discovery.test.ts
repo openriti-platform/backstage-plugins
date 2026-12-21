@@ -1,8 +1,8 @@
 import { discoverAvailableFeatures } from '@backstage/frontend-defaults';
-import portalFeatureLoader from '@openchoreo/backstage-portal-app/alpha';
+import portalFeatureLoader from '@openriti/backstage-portal-app/alpha';
 import pkg from '../package.json';
 
-const SHELL = '@openchoreo/backstage-portal-app';
+const SHELL = '@openriti/backstage-portal-app';
 
 /**
  * This app is composed by frontend feature discovery: `App.tsx` has no

@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-scaffolder-backend-module
+# @openriti/backstage-plugin-scaffolder-backend-module
 
 ## 1.4.0-m.3
 

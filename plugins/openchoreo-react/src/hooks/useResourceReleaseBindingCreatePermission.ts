@@ -1,6 +1,6 @@
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef } from '@backstage/catalog-model';
-import { openchoreoResourceReleaseBindingCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoResourceReleaseBindingCreatePermission } from '@openriti/backstage-plugin-common';
 import { useEnvScopedPermission } from './useEnvScopedPermission';
 
 /**

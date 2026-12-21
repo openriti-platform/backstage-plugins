@@ -19,7 +19,7 @@ jest.mock('../../api/OpenChoreoClientApi', () => ({
 let mockConditions: any[] | undefined;
 // How many channels of the environment the catalog reports as marked default.
 let mockMarkedCount: number | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useOpenChoreoQuery: (key: unknown[]) => ({
     data:
       key[0] === 'notification-channel-env-defaults'
@@ -34,8 +34,8 @@ jest.mock('@backstage/core-components', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   Card: ({ children }: { children: React.ReactNode }) => (
     <div data-testid="card">{children}</div>
   ),

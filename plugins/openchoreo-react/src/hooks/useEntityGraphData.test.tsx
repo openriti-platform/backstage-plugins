@@ -11,7 +11,7 @@ import {
   RELATION_DEPLOYED_BY,
   RELATION_USES_PIPELINE,
   RELATION_PIPELINE_USED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useEntityGraphData } from './useEntityGraphData';
 import { APPLICATION_VIEW } from '../utils/platformOverviewConstants';
 

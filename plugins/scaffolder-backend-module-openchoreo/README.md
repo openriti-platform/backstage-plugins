@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-scaffolder-backend-module
+# @openriti/backstage-plugin-scaffolder-backend-module
 
 Backstage scaffolder actions for [OpenRiti](https://openriti.dev). Software
 templates use them to create OpenRiti control plane resources as part of a
@@ -29,11 +29,11 @@ Platform definitions (namespace-scoped and cluster-scoped):
 ## Installation
 
 ```bash
-yarn workspace backend add @openchoreo/backstage-plugin-scaffolder-backend-module
+yarn workspace backend add @openriti/backstage-plugin-scaffolder-backend-module
 ```
 
 ```ts title="packages/backend/src/index.ts"
-backend.add(import('@openchoreo/backstage-plugin-scaffolder-backend-module'));
+backend.add(import('@openriti/backstage-plugin-scaffolder-backend-module'));
 ```
 
 **Full setup instructions**:

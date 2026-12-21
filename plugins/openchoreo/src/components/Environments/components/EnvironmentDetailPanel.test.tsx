@@ -6,7 +6,7 @@ import {
 } from './EnvironmentDetailPanel';
 import type { Environment, ItemActionTracker } from '../types';
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useDeployPermission: () => ({
     canDeploy: true,
     loading: false,
@@ -45,7 +45,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
   formatRelativeTime: (s: string) => `relative-${s}`,
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   StatusBadge: (props: { status: string }) => (
     <span data-testid="status-badge">{props.status}</span>
   ),

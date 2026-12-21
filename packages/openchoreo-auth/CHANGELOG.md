@@ -1,4 +1,4 @@
-# @openchoreo/openchoreo-auth
+# @openriti/openriti-auth
 
 ## 1.4.0-m.1
 

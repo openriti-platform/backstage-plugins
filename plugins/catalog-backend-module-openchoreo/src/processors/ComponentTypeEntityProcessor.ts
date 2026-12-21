@@ -12,7 +12,7 @@ import {
 import {
   RELATION_USES_WORKFLOW,
   RELATION_WORKFLOW_USED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ComponentTypeEntityV1alpha1 } from '../kinds/ComponentTypeEntityV1alpha1';
 
 /**

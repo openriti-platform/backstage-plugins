@@ -10,7 +10,7 @@ import {
   createThunderClientsFromConfig,
   type UserAPI,
   type GroupAPI,
-} from '@openchoreo/backstage-plugin-thunder-idp-client-node';
+} from '@openriti/backstage-plugin-thunder-idp-client-node';
 
 type ThunderUser = UserAPI.components['schemas']['User'];
 type ThunderGroup = GroupAPI.components['schemas']['Group'];

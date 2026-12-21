@@ -3,7 +3,7 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 export type PlatformVersion =
   OpenChoreoComponents['schemas']['VersionResponse'];

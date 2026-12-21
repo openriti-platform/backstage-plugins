@@ -1,19 +1,19 @@
-# @openchoreo/backstage-plugin-openchoreo-observability-backend
+# @openriti/backstage-plugin-openriti-observability-backend
 
 Backend half of the OpenRiti observability plugin. Mounts at
 `/api/openchoreo-observability` and serves runtime logs, metrics, traces, alerts,
 audit logs, and cost data from the OpenRiti observability plane to
-[`@openchoreo/backstage-plugin-openchoreo-observability`](https://www.npmjs.com/package/@openchoreo/backstage-plugin-openchoreo-observability).
+[`@openriti/backstage-plugin-openriti-observability`](https://www.npmjs.com/package/@openriti/backstage-plugin-openriti-observability).
 
 ## Installation
 
 ```bash
-yarn workspace backend add @openchoreo/backstage-plugin-openchoreo-observability-backend
+yarn workspace backend add @openriti/backstage-plugin-openriti-observability-backend
 ```
 
 ```ts title="packages/backend/src/index.ts"
 backend.add(
-  import('@openchoreo/backstage-plugin-openchoreo-observability-backend'),
+  import('@openriti/backstage-plugin-openriti-observability-backend'),
 );
 ```
 

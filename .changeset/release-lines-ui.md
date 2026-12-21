@@ -1,17 +1,17 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
-'@openchoreo/openchoreo-client-node': minor
-'@openchoreo/backstage-design-system': minor
-'@openchoreo/backstage-plugin-openchoreo-ci': minor
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
-'@openchoreo/cell-diagram': minor
-'@openchoreo/backstage-portal-app': minor
-'@openchoreo/backstage-plugin-openchoreo-workflows-backend': patch
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
+'@openriti/openriti-client-node': minor
+'@openriti/backstage-design-system': minor
+'@openriti/backstage-plugin-openriti-ci': minor
+'@openriti/backstage-plugin-openriti-observability': minor
+'@openriti/cell-diagram': minor
+'@openriti/backstage-portal-app': minor
+'@openriti/backstage-plugin-openriti-workflows-backend': patch
 ---
 
 Support components with release lines.

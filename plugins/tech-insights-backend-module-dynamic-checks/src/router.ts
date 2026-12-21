@@ -17,7 +17,7 @@ import type { TechInsightJsonRuleCheck } from '@backstage-community/plugin-tech-
 import {
   dynamicCheckManagePermission,
   dynamicCheckReadPermission,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 import { DynamicCheckRegistry } from './DynamicCheckRegistry';
 import type { CheckEvaluation } from './dryRun';
 import {

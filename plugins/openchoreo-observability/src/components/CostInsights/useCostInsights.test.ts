@@ -2,7 +2,7 @@ import { createElement, type ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { renderHook, waitFor } from '@testing-library/react';
 import { useApi } from '@backstage/core-plugin-api';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useCostInsights } from './useCostInsights';
 import type { UseCostInsightsParams } from './useCostInsights';
 
@@ -25,8 +25,8 @@ const mockFetchBindingInfo = fetchBindingInfoByEnv as jest.MockedFunction<
 
 // Keep the real caching wrapper; only pin the window so previous-window maths
 // and the per-env call args are deterministic.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   calculateTimeRange: jest.fn().mockReturnValue({
     startTime: '2026-07-02T00:00:00.000Z',
     endTime: '2026-07-02T01:00:00.000Z',

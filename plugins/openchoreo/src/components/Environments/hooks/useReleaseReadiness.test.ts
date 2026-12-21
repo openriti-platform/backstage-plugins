@@ -4,9 +4,9 @@ import { discoveryApiRef } from '@backstage/core-plugin-api';
 import {
   openChoreoFetchApiRef,
   ReleaseLineContext,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { Entity } from '@backstage/catalog-model';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { useReleaseReadiness } from './useReleaseReadiness';
 

@@ -18,11 +18,11 @@ import {
   FeatureGate,
   FeatureGatedContent,
   openChoreoFetchApiRef,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   CHOREO_ANNOTATIONS,
   isOpenChoreoManagedOfKind,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 import {
   auditLogsRouteRef,
@@ -68,7 +68,7 @@ const queryProvider = PluginWrapperBlueprint.make({
     defineParams({
       loader: async () => {
         const { OpenChoreoQueryProvider } = await import(
-          '@openchoreo/backstage-plugin-react'
+          '@openriti/backstage-plugin-react'
         );
         return { component: OpenChoreoQueryProvider };
       },

@@ -1,4 +1,4 @@
-# @openchoreo/backstage-design-system
+# @openriti/backstage-design-system
 
 ## 1.4.0-m.1
 

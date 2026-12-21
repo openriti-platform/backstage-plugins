@@ -1,14 +1,14 @@
 import { mockServices } from '@backstage/backend-test-utils';
 import { ConfigReader } from '@backstage/config';
-import { createOkResponse } from '@openchoreo/test-utils';
+import { createOkResponse } from '@openriti/test-utils';
 import { CellDiagramInfoService } from './CellDiagramInfoService';
 
 const mockGET = jest.fn();
 const mockObsPOST = jest.fn();
 const mockResolveForEnvironment = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     GET: mockGET,
   })),

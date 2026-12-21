@@ -2,8 +2,8 @@ import { LoggerService } from '@backstage/backend-plugin-api';
 import {
   createOpenChoreoApiClient,
   assertApiResponse,
-} from '@openchoreo/openchoreo-client-node';
-import type { SecretReferenceResponse } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-client-node';
+import type { SecretReferenceResponse } from '@openriti/backstage-plugin-common';
 import { transformSecretReference } from '../transformers';
 
 type SecretReferenceItem = SecretReferenceResponse;

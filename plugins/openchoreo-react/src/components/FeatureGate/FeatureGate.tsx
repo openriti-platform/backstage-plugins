@@ -1,5 +1,5 @@
 import { ReactNode, ComponentType, FC } from 'react';
-import type { FeatureName } from '@openchoreo/backstage-plugin-common';
+import type { FeatureName } from '@openriti/backstage-plugin-common';
 import { useOpenChoreoFeatures } from '../../hooks/useOpenChoreoFeatures';
 
 /**

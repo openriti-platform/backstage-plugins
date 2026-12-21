@@ -18,7 +18,7 @@ import type { BulkMaturityCheckResponse } from '@backstage-community/plugin-tech
 import {
   dynamicCheckManagePermission,
   dynamicCheckReadPermission,
-} from '@openchoreo/backstage-plugin-tech-insights-dynamic-checks-common';
+} from '@openriti/backstage-plugin-tech-insights-dynamic-checks-common';
 import { dynamicChecksApiRef } from '../api/DynamicChecksApi';
 import type { DynamicCheck, FactCollector, FactSchema } from '../api/types';
 

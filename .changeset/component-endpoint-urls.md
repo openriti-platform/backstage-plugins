@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
 ---
 
 Show the URLs of a component's Endpoints on its deploy page.

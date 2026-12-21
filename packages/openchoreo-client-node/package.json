@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/openchoreo-client-node",
+  "name": "@openriti/openriti-client-node",
   "version": "1.4.0-m.3",
   "description": "OpenRiti API client with auto-generated TypeScript types",
   "license": "Apache-2.0",
@@ -26,7 +26,7 @@
     "test": "backstage-cli package test",
     "clean": "backstage-cli package clean",
     "clean:generated": "rimraf src/generated src/version.ts",
-    "generate:clients": "bash ../../node_modules/@openchoreo/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json",
+    "generate:clients": "bash ../../node_modules/@openriti/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json",
     "prepack": "backstage-cli package prepack",
     "postpack": "backstage-cli package postpack"
   },
@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@backstage/cli": "^0.36.8",
-    "@openchoreo/openapi-client-generator-node": "workspace:^",
+    "@openriti/openapi-client-generator-node": "workspace:^",
     "openapi-typescript": "7.10.1",
     "rimraf": "5.0.10"
   },

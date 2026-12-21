@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-common
+# @openriti/backstage-plugin-common
 
 Common package for shared types, constants, and utilities across OpenRiti Backstage plugins.
 
@@ -8,7 +8,7 @@ Common package for shared types, constants, and utilities across OpenRiti Backst
 import {
   CHOREO_ANNOTATIONS,
   CHOREO_LABELS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 ```
 
 ## Contents

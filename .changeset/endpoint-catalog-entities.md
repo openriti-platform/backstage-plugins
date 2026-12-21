@@ -1,10 +1,10 @@
 ---
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/openchoreo-client-node': minor
-'@openchoreo/backstage-portal-app': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/openriti-client-node': minor
+'@openriti/backstage-portal-app': minor
 ---
 
 Ingest OpenChoreo Endpoints into the catalog. Endpoints, EndpointTypes and

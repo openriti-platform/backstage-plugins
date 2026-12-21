@@ -16,7 +16,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   useEntity: () => mockEntityResult,
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   YamlViewer: ({ value }: { value: string }) => (
     <pre data-testid="yaml-viewer">{value}</pre>
   ),

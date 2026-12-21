@@ -1,7 +1,7 @@
 import { CatalogProcessor } from '@backstage/plugin-catalog-node';
 import { LocationSpec } from '@backstage/plugin-catalog-common';
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { AnnotationStore } from '../service/AnnotationStore';
 
 /**

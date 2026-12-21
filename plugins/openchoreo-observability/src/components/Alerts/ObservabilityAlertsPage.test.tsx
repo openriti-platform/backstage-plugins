@@ -12,7 +12,7 @@ jest.mock('../common/ReleaseLineFilter', () => ({
 
 const mockUseAlertsPermission = jest.fn();
 const mockUseProjectEnvironments = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useAlertsPermission: () => mockUseAlertsPermission(),
   useProjectEnvironments: (...args: any[]) =>
     mockUseProjectEnvironments(...args),

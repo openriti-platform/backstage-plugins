@@ -4,16 +4,16 @@ import { useLocation } from 'react-router-dom';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Box, Button, makeStyles } from '@material-ui/core';
 import ChatOutlinedIcon from '@material-ui/icons/ChatOutlined';
-import { useLatestFailedRun } from '@openchoreo/backstage-plugin-openchoreo-ci';
+import { useLatestFailedRun } from '@openriti/backstage-plugin-openriti-ci';
 import {
   CHOREO_ANNOTATIONS,
   getRepositoryInfo,
   type ModelsBuild,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useAssistantEnabled,
   useComponentEntityDetails,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useAssistantDrawer } from '../AssistantContext/AssistantDrawerContext';
 import { AssistantPromptLauncher } from '../AssistantPromptLauncher/AssistantPromptLauncher';
 

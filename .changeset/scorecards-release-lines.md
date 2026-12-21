@@ -1,6 +1,6 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-scorecards': minor
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin-tech-insights-scorecards': minor
+'@openriti/backstage-plugin': patch
 ---
 
 Score release lines apart from their component. With

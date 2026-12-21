@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Stop showing a Resource that is being deleted as deployed, and drop it from

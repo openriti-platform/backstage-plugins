@@ -17,7 +17,7 @@ import {
   RELATION_BUILDS,
   RELATION_ROUTES_TO,
   RELATION_ROUTED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 export type GraphViewDefinition = {
   id: string;

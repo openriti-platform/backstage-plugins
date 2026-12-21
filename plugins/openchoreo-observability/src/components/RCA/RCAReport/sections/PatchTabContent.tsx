@@ -12,8 +12,8 @@ import CheckIcon from '@material-ui/icons/Check';
 import CloseIcon from '@material-ui/icons/Close';
 import ErrorOutlineIcon from '@material-ui/icons/ErrorOutline';
 import { useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { useRcaUpdatePermission } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { useRcaUpdatePermission } from '@openriti/backstage-plugin-react';
 import { useRCAReportStyles } from '../styles';
 import { FormattedText } from '../FormattedText';
 import type {

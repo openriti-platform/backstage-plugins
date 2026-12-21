@@ -12,7 +12,7 @@ import type {
   ComponentEndpointInput,
   ComponentEndpointSummary,
   EndpointTypeKind,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type { Environment } from '../components/RuntimeLogs/types';
 import type { EndpointURLDetails } from '../components/Environments/hooks/useEnvironmentData';
 
@@ -140,7 +140,7 @@ export interface ResourceReleaseBindingCondition {
  * Resource release binding item — one per environment for a given Resource.
  * Fields the BFF transformer always emits (possibly as empty strings) are
  * required here; truly per-status fields are optional. Matches the
- * `ResourceReleaseBindingResponse` shape in `@openchoreo/backstage-plugin-common`.
+ * `ResourceReleaseBindingResponse` shape in `@openriti/backstage-plugin-common`.
  */
 export interface ResourceReleaseBinding {
   name: string;
@@ -281,7 +281,7 @@ export interface ProjectReleaseBindingCondition {
  * Project release binding item — one per environment for a given Project.
  * Fields the BFF transformer always emits (possibly as empty strings) are
  * required here; truly per-status fields are optional. Matches the
- * `ProjectReleaseBindingResponse` shape in `@openchoreo/backstage-plugin-common`.
+ * `ProjectReleaseBindingResponse` shape in `@openriti/backstage-plugin-common`.
  */
 export interface ProjectReleaseBinding {
   name: string;
@@ -1570,7 +1570,7 @@ export interface OpenChoreoClientApi {
  *
  * Usage:
  * ```typescript
- * import { openChoreoClientApiRef } from '@openchoreo/backstage-plugin';
+ * import { openChoreoClientApiRef } from '@openriti/backstage-plugin';
  *
  * const client = useApi(openChoreoClientApiRef);
  * ```

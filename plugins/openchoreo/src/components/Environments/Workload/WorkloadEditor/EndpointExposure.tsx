@@ -8,7 +8,7 @@ import {
 import { Alert } from '@material-ui/lab';
 import { useApi } from '@backstage/core-plugin-api';
 import { JSONSchema7 } from 'json-schema';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import {
   NO_ENDPOINT,
   endpointTypeOptions,
@@ -17,7 +17,7 @@ import {
   type AllowedEndpointTypeEntry,
   type EndpointExposures,
   type ExposableEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../../api/OpenChoreoClientApi';
 import { generateUiSchemaWithTitles } from '../../../../scaffolder/utils/rjsfUtils';
 

@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-observability
+# @openriti/backstage-plugin-openriti-observability
 
 ## 1.4.0-m.3
 

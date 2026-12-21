@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import { Button, Grid, Tooltip, makeStyles } from '@material-ui/core';
 import Refresh from '@material-ui/icons/Refresh';
-import { type Environment } from '@openchoreo/backstage-plugin-react';
+import { type Environment } from '@openriti/backstage-plugin-react';
 import { EnvironmentMultiSelect } from './EnvironmentMultiSelect';
 
 export const GRANULARITY_OPTIONS: Array<{ value: string; label: string }> = [

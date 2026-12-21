@@ -12,7 +12,7 @@ jest.mock('./useDeploymentStatus', () => ({
 
 // Mock permission hook
 const mockUseEnvironmentReadPermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useEnvironmentReadPermission: () => mockUseEnvironmentReadPermission(),
   ForbiddenState: (props: any) => (
     <div data-testid="forbidden-state">{props.message}</div>
@@ -20,8 +20,8 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
 }));
 
 // Mock design system Card
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   Card: ({ children, ...props }: any) => (
     <div data-testid="ds-card" {...props}>
       {children}

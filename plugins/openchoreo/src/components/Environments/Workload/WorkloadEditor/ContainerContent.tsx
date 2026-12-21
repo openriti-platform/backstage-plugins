@@ -5,7 +5,7 @@ import {
   EnvVar,
   FileVar,
   ModelsWorkload,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useModeState,
   useEnvVarEditBuffer,
@@ -17,8 +17,8 @@ import {
   getBaseEnvVarsForContainer,
   getBaseFileVarsForContainer,
   type SecretReference,
-} from '@openchoreo/backstage-plugin-react';
-import type { SecretOption } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import type { SecretOption } from '@openriti/backstage-design-system';
 
 // Internal key used when adapting the single container to hooks that expect a map.
 const CONTAINER_KEY = 'main';

@@ -39,7 +39,7 @@ export interface SpinnerProps {
  * Prefer this over raw MUI `CircularProgress` so size and colour stay
  * consistent. For first-load *placeholders* use `Skeleton` instead; for a
  * loading/error/empty/content state machine use `ContentLoader`
- * (from `@openchoreo/backstage-plugin-react`).
+ * (from `@openriti/backstage-plugin-react`).
  *
  * @example
  * ```tsx

@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { FileVar } from '@openchoreo/backstage-plugin-common';
+import type { FileVar } from '@openriti/backstage-plugin-common';
 import { FileVarEditor } from './FileVarEditor';
 
 function renderEditor(

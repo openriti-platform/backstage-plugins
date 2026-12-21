@@ -1,11 +1,11 @@
 import { createApp } from '@backstage/frontend-defaults';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 
 // No `features` array. `app.packages` in app-config.yaml turns on frontend
 // feature discovery, which installs every dependency of this package that
 // default-exports a frontend feature from its root or `./alpha` entry point:
 //
-//   @openchoreo/backstage-portal-app           the whole portal shell (a
+//   @openriti/backstage-portal-app           the whole portal shell (a
 //                                              feature loader, ~24 features)
 //   ...-openchoreo-portal-assistant            the private Portal Assistant
 //   ...-tech-insights-scorecards               Scorecards, shown as turned off

@@ -6,7 +6,7 @@ import {
   type EndpointSchemaLookup,
 } from './helpers';
 import type { WorkloadDependency } from './types';
-import type { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoComponents } from '@openriti/openriti-client-node';
 
 type NewWorkload = OpenChoreoComponents['schemas']['Workload'];
 

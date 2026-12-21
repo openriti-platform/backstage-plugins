@@ -1,6 +1,6 @@
 import { useMemo, type FC } from 'react';
 import { Typography } from '@material-ui/core';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
+import { StatusBadge } from '@openriti/backstage-design-system';
 import { useTreeStyles } from './treeStyles';
 import { getResourceTreeNodes } from './treeLayoutUtils';
 import { getHealthStatusForTab, formatTimestamp } from '../utils';

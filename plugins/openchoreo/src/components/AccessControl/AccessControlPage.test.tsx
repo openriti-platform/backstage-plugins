@@ -4,7 +4,7 @@ import { AccessControlContent } from './AccessControlPage';
 
 // ---- Mocks ----
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   VerticalTabNav: ({ tabs, children }: any) => (
     <div data-testid="vertical-tab-nav">
       {tabs.map((t: any) => (
@@ -32,7 +32,7 @@ const mockUseClusterRolePermissions = jest.fn();
 const mockUseRoleMappingPermissions = jest.fn();
 const mockUseClusterRoleMappingPermissions = jest.fn();
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useRolePermissions: () => mockUseRolePermissions(),
   useClusterRolePermissions: () => mockUseClusterRolePermissions(),
   useRoleMappingPermissions: () => mockUseRoleMappingPermissions(),

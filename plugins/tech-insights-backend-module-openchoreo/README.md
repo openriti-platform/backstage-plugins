@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo
+# @openriti/backstage-plugin-tech-insights-backend-module-openriti
 
 Tech Insights fact retrievers that read OpenRiti state through the OpenRiti API, using the
 portal's service credentials (`openriti.auth`).
@@ -233,7 +233,7 @@ request tracing (`CHOREO_CLIENT_TRACE_ENABLED`), which logs every response body.
 ```ts
 backend.add(
   import(
-    '@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo'
+    '@openriti/backstage-plugin-tech-insights-backend-module-openriti'
   ),
 );
 ```

@@ -12,7 +12,7 @@ import {
 import {
   calculateTimeRange,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { calculateStep } from '../components/Metrics/utils';
 import { useSelectedReleaseLine } from './useSelectedReleaseLine';
 

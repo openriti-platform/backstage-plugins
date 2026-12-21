@@ -1,7 +1,7 @@
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { stringifyEntityRef } from '@backstage/catalog-model';
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoComponentUpdatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoComponentUpdatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useComponentUpdatePermission hook.

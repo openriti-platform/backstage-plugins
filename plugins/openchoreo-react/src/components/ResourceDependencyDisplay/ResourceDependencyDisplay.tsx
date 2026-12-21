@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { Box, Chip, Tooltip, Typography } from '@material-ui/core';
 import { makeStyles, Theme } from '@material-ui/core/styles';
 import StorageIcon from '@material-ui/icons/Storage';
-import type { ResourceDependency } from '@openchoreo/backstage-plugin-common';
+import type { ResourceDependency } from '@openriti/backstage-plugin-common';
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {

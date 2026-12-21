@@ -38,7 +38,7 @@ import {
   darkTokens,
   Skeleton,
   Spinner,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 export interface CompactEntityHeaderProps {
   entity: Entity;

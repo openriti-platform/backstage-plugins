@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import {
   Typography,
   Box,
@@ -17,10 +17,10 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import ExpandLess from '@material-ui/icons/ExpandLess';
 import ExpandMore from '@material-ui/icons/ExpandMore';
 import { ResponseErrorPanel } from '@backstage/core-components';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { useActions } from '../hooks';
 import { useStyles } from './styles';
-import { ForbiddenState } from '@openchoreo/backstage-plugin-react';
+import { ForbiddenState } from '@openriti/backstage-plugin-react';
 import { isForbiddenError } from '../../../utils/errorUtils';
 
 interface ActionItem {

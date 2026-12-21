@@ -11,7 +11,7 @@ import {
   RELATION_PIPELINE_USED_BY,
   RELATION_INSTANCE_OF,
   RELATION_HAS_INSTANCE,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Processor for OpenRiti-managed System entities (i.e. Backstage Systems

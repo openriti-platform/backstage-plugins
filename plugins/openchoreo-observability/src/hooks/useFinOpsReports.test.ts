@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useApi } from '@backstage/core-plugin-api';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useFinOpsReports } from './useFinOpsReports';
 
 jest.mock('@backstage/core-plugin-api', () => {
@@ -13,8 +13,8 @@ jest.mock('@backstage/core-plugin-api', () => {
 
 // Keep the real caching wrapper (useOpenChoreoQuery) — only stub the time-range
 // helper so the getFinOpsReports assertion has stable start/end values.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   calculateTimeRange: jest.fn().mockReturnValue({
     startTime: '2026-01-01T00:00:00.000Z',
     endTime: '2026-01-02T00:00:00.000Z',

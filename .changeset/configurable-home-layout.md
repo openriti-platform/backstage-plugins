@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-portal-app': minor
-'@openchoreo/backstage-plugin': patch
-'@openchoreo/backstage-plugin-common': minor
+'@openriti/backstage-portal-app': minor
+'@openriti/backstage-plugin': patch
+'@openriti/backstage-plugin-common': minor
 ---
 
 Make the home page's default layout configurable via

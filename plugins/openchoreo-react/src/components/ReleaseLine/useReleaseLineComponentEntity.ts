@@ -1,7 +1,7 @@
 import type { Entity } from '@backstage/catalog-model';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { isOpenChoreoReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { isOpenChoreoReleaseLine } from '@openriti/backstage-plugin-common';
 import { useOpenChoreoQuery } from '../../hooks/useOpenChoreoQuery';
 
 export interface ReleaseLineComponentEntity {

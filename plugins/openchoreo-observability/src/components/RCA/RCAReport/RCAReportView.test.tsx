@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RCAReportView } from './RCAReportView';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 import type { RCAAgentApi } from '../../../api/RCAAgentApi';
 
 type RCAReportDetailed = AIRCAAgentComponents['schemas']['RCAReportDetailed'];

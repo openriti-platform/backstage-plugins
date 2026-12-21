@@ -1,4 +1,4 @@
-# @openchoreo/openchoreo-client-node
+# @openriti/openriti-client-node
 
 ## 1.4.0-m.3
 

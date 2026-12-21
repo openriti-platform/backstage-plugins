@@ -1,8 +1,8 @@
 import type { Entity } from '@backstage/catalog-model';
 import { mockServices } from '@backstage/backend-test-utils';
 import type { FactRetrieverContext } from '@backstage-community/plugin-tech-insights-node';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
-import { createObservabilityClientWithUrl } from '@openchoreo/openchoreo-client-node';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
+import { createObservabilityClientWithUrl } from '@openriti/openriti-client-node';
 import { createServiceClient } from './collectOpenChoreoFacts';
 import { createOpenChoreoAlertingFactRetriever } from './openchoreoAlertingFactRetriever';
 
@@ -16,8 +16,8 @@ jest.mock('./collectOpenChoreoFacts', () => ({
   ...jest.requireActual('./collectOpenChoreoFacts'),
   createServiceClient: jest.fn(),
 }));
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createObservabilityClientWithUrl: jest.fn(),
 }));
 

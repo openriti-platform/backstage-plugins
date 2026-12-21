@@ -1,4 +1,4 @@
-import { useReleaseBindingUpdatePermission } from '@openchoreo/backstage-plugin-react';
+import { useReleaseBindingUpdatePermission } from '@openriti/backstage-plugin-react';
 import type { ItemActionTracker } from '../types';
 
 export interface PromotionTargetInfo {

@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { createQueryWrapper } from '@openriti/test-utils';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import {
   useProjectContentsPage,

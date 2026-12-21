@@ -1,7 +1,7 @@
 import { Typography, Box } from '@material-ui/core';
 import { WorkflowDetailsRenderer } from '../WorkflowDetailsRenderer';
 import { useWorkflowStyles } from '../WorkflowDetailsRenderer/styles';
-import type { ModelsCompleteComponent } from '@openchoreo/backstage-plugin-common';
+import type { ModelsCompleteComponent } from '@openriti/backstage-plugin-common';
 
 interface OverviewTabProps {
   workflow: ModelsCompleteComponent['componentWorkflow'] | null | undefined;

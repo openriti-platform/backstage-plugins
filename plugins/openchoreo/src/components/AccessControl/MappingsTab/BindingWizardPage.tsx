@@ -9,7 +9,7 @@ import {
 } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { Alert, AlertTitle } from '@material-ui/lab';
-import { DetailPageLayout } from '@openchoreo/backstage-plugin-react';
+import { DetailPageLayout } from '@openriti/backstage-plugin-react';
 import {
   useUserTypes,
   getEntitlementClaim,
@@ -22,7 +22,7 @@ import {
   ClusterRoleBindingRequest,
   NamespaceRoleBindingRequest,
 } from '../../../api/OpenChoreoClientApi';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { isForbiddenError, getErrorMessage } from '../../../utils/errorUtils';
 import { SCOPE_CLUSTER, BindingScope } from '../constants';
 import {

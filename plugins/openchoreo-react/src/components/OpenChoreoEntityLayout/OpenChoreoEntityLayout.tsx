@@ -5,7 +5,7 @@ import {
   type ReactNode,
 } from 'react';
 import { type Entity, type EntityRelation } from '@backstage/catalog-model';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import {
   Content,
   Link,

@@ -4,7 +4,7 @@ import {
   brandName,
   OpenChoreoIcon,
   useBranding,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   logoText: {

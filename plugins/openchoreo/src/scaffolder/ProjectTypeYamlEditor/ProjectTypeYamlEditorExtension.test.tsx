@@ -21,7 +21,7 @@ let editorProps: {
   errorText?: string;
 } = {};
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   YamlEditor: (props: any) => {
     editorProps = props;
     return <div data-testid="yaml-editor" />;

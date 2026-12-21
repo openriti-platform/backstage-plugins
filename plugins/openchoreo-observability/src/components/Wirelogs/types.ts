@@ -66,7 +66,7 @@ export interface WirelogEvent {
   __id?: string;
 }
 
-import type { Environment } from '@openchoreo/backstage-plugin-react';
+import type { Environment } from '@openriti/backstage-plugin-react';
 
 export interface WirelogsFilters {
   environment: Environment | null;

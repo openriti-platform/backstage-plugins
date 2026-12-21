@@ -15,7 +15,7 @@ if (typeof (globalThis as any).TextDecoder === 'undefined') {
 
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { useWirelogsStream } from './useWirelogsStream';
 
 jest.mock('@backstage/core-plugin-api', () => {

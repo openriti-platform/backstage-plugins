@@ -15,19 +15,19 @@ import {
   Typography,
 } from '@material-ui/core';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import { JSONSchema7 } from 'json-schema';
 import validator from '@rjsf/validator-ajv8';
-import { TraitConfigToggle } from '@openchoreo/backstage-plugin-react';
+import { TraitConfigToggle } from '@openriti/backstage-plugin-react';
 import { useTraitsStyles } from './styles';
 import { generateUiSchemaWithTitles } from './uiSchema';
 import { ComponentTrait } from '../../api/OpenChoreoClientApi';
 import { ResponseError } from '@backstage/errors';
 import { isForbiddenError, getErrorMessage } from '../../utils/errorUtils';
 import { extractEntityMetadata } from '../../utils/entityUtils';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 interface AddTraitDialogProps {
   open: boolean;

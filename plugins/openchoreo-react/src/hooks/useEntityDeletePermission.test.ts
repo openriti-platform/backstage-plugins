@@ -5,7 +5,7 @@ import {
   openchoreoComponentUpdatePermission,
   openchoreoProjectUpdatePermission,
   openchoreoClusterComponentTypeDeletePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useEntityDeletePermission } from './useEntityDeletePermission';
 
 const mockUsePermission = jest.fn();

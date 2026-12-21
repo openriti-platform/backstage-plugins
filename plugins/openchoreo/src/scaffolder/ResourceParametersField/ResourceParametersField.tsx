@@ -1,7 +1,7 @@
 import { Box, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { FieldExtensionComponentProps } from '@backstage/plugin-scaffolder-react';
-import { RjsfForm } from '@openchoreo/backstage-design-system';
+import { RjsfForm } from '@openriti/backstage-design-system';
 import type { JSONSchema7 } from 'json-schema';
 
 const useStyles = makeStyles(theme => ({

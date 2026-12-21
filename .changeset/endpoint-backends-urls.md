@@ -1,10 +1,10 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/openchoreo-client-node': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/openriti-client-node': minor
 ---
 
 Manage an Endpoint's backends and see its URLs on its Deploy tab.

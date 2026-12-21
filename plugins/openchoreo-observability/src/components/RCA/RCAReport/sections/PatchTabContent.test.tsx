@@ -5,8 +5,8 @@ jest.mock('../FormattedText', () => ({
   FormattedText: ({ text }: any) => <span>{text}</span>,
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useRcaUpdatePermission: () => ({
     canUpdateRca: true,
     loading: false,

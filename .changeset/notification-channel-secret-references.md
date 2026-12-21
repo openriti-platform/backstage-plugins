@@ -1,9 +1,9 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/openchoreo-client-node': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/openriti-client-node': minor
 ---
 
 Notification channels read their secret values from SecretReferences. The create form picks

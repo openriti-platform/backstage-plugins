@@ -12,7 +12,7 @@ import ExpandLessIcon from '@material-ui/icons/ExpandLess';
 import {
   VirtualizedLogList,
   useRowExpansion,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { WaterfallView } from './WaterfallView';
 import { useTracesTableStyles } from './styles';
 import { Trace, Span, SpanDetails } from '../../types';

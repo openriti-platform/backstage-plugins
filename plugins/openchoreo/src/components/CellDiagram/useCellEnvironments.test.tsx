@@ -1,15 +1,15 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useCellEnvironments } from './useCellEnvironments';
 
 // Mock useProjectEnvironments directly; we only exercise the Cilium probe
 // layered on top. Spread the real module so the hook's own
 // `useOpenChoreoQuery` import survives the mock.
 const mockUseProjectEnvironments = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useProjectEnvironments: (...args: any[]) =>
     mockUseProjectEnvironments(...args),
 }));

@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoTraitCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoTraitCreatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useTraitCreatePermission hook.

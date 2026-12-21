@@ -3,8 +3,8 @@ import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import {
   SummaryWidgetWrapper,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-react';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import WifiIcon from '@material-ui/icons/Wifi';
 
 interface AgentHealthCounts {

@@ -26,8 +26,8 @@ jest.mock('./ForecastDivergenceChart', () => ({
   ForecastDivergenceChart: () => <div data-testid="forecast" />,
 }));
 const mockUseCostInsightsEnabled = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   TimeRangeFilter: () => <div data-testid="time-range" />,
   useCostInsightsEnabled: () => mockUseCostInsightsEnabled(),
 }));

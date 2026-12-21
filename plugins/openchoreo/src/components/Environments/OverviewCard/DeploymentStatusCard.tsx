@@ -13,11 +13,11 @@ import CloudOffIcon from '@material-ui/icons/CloudOff';
 import CheckCircleIcon from '@material-ui/icons/CheckCircleOutlined';
 import ErrorIcon from '@material-ui/icons/ErrorOutlined';
 import WarningIcon from '@material-ui/icons/ReportProblemOutlined';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import {
   useEnvironmentReadPermission,
   ForbiddenState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useDeploymentStatus } from './useDeploymentStatus';
 import { useOverviewCardStyles } from './styles';
 import type { Environment } from '../hooks/useEnvironmentData';

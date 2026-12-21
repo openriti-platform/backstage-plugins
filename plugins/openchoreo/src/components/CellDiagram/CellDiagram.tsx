@@ -24,25 +24,25 @@ import { useNavigate } from 'react-router-dom';
 import {
   CHOREO_ANNOTATIONS,
   parseReleaseLineNodeId,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useTheme } from '@material-ui/core/styles';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import {
   DiagramLayer,
   MoreVertMenuItem,
   Project,
-} from '@openchoreo/cell-diagram';
+} from '@openriti/cell-diagram';
 import {
   useChoreoTokens,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   EmptyState,
   type Environment,
   EnvironmentFilter,
   TimeRangeFilter,
   calculateTimeRange,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useCellEnvironments } from './useCellEnvironments';
 import { ReleaseLineSelect } from './ReleaseLineSelect';
 import {
@@ -51,7 +51,7 @@ import {
 } from './releaseLineFilter';
 
 const CellView = lazy(() =>
-  import('@openchoreo/cell-diagram').then(module => ({
+  import('@openriti/cell-diagram').then(module => ({
     default: module.CellDiagram,
   })),
 );

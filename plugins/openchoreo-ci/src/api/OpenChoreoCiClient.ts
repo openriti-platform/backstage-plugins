@@ -5,7 +5,7 @@ import {
   ModelsBuild,
   WorkflowRunStatusResponse,
   ComponentLogEntry,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import type {
   OpenChoreoCiClientApi,
   WorkflowSchemaResponse,

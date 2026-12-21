@@ -3,7 +3,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   useOpenChoreoMutation,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { pickOverridableProperties } from '../../ReleaseLines/releaseLineUtils';
 

@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { ProjectSetupDetailPane } from './ProjectSetupDetailPane';
 
 const mockUpdatePerm = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useProjectUpdatePermission: () => mockUpdatePerm(),
 }));
 

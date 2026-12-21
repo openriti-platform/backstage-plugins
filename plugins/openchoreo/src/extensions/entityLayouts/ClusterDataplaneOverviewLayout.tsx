@@ -5,7 +5,7 @@ import {
   RELATION_HOSTS,
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   ClusterDataplaneStatusCard,
   ClusterDataplaneEnvironmentsCard,

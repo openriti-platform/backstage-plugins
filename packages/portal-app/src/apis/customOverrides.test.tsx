@@ -1,4 +1,4 @@
-import { CachingCatalogApi } from '@openchoreo/backstage-plugin-react';
+import { CachingCatalogApi } from '@openriti/backstage-plugin-react';
 import {
   catalogGraphPluginAlpha,
   catalogPluginAlpha,

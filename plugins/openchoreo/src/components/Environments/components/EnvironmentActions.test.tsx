@@ -8,7 +8,7 @@ import type { EnvironmentActionsProps, ItemActionTracker } from '../types';
 const mockUseDeployPermission = jest.fn();
 const mockUseUndeployPermission = jest.fn();
 const mockUseReleaseBindingUpdatePermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useDeployPermission: () => mockUseDeployPermission(),
   useUndeployPermission: () => mockUseUndeployPermission(),
   useReleaseBindingUpdatePermission: () =>

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { ThemeProvider, type Theme } from '@material-ui/core/styles';
-import { openChoreoTheme } from '@openchoreo/backstage-design-system';
+import { openChoreoTheme } from '@openriti/backstage-design-system';
 import type { Entity } from '@backstage/catalog-model';
 import { CompactEntityHeader } from './CompactEntityHeader';
 

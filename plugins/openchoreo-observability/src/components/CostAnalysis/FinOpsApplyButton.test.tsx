@@ -15,7 +15,7 @@ const mockApplyResourceChange = applyResourceChange as jest.MockedFunction<
 
 // Mock the permission hook
 const mockUseFinopsUpdatePermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useFinopsUpdatePermission: () => mockUseFinopsUpdatePermission(),
 }));
 

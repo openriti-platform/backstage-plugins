@@ -9,8 +9,8 @@ import type { UserCapabilitiesResponse } from './types';
 const mockGET = jest.fn();
 const mockPOST = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     GET: mockGET,
     POST: mockPOST,

@@ -22,7 +22,7 @@ import { QuickFixesPanelSection } from './sections/QuickFixesPanelSection';
 import { allActionsResolved } from './sections/PatchTabContent';
 import { useRCAReportStyles } from './styles';
 import { EntityLinkContext } from './EntityLinkContext';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 import type { RCAAgentApi, RecommendedAction } from '../../../api/RCAAgentApi';
 
 type RCAReportDetailed = AIRCAAgentComponents['schemas']['RCAReportDetailed'];

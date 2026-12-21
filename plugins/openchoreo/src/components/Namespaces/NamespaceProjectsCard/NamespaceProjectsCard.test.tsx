@@ -8,13 +8,13 @@ const useRelatedEntitiesQuery = jest.fn();
 const useScopedProjectCreatePermission = jest.fn();
 
 // The card is the integration under test; the data hook has its own suite.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useRelatedEntitiesQuery: (...args: unknown[]) =>
     useRelatedEntitiesQuery(...args),
   useScopedProjectCreatePermission: () => useScopedProjectCreatePermission(),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Skeleton: () => <span data-testid="skeleton" />,
 }));
 

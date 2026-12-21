@@ -8,7 +8,7 @@ import {
   openchoreoClusterProjectTypeDeletePermission,
   openchoreoNotificationChannelUpdatePermission,
   openchoreoNotificationChannelDeletePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useResourceDefinitionPermission } from './useResourceDefinitionPermission';
 
 const mockUsePermission = jest.fn();

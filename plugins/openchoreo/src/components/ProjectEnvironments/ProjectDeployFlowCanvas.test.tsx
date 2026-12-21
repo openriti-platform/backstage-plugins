@@ -2,11 +2,11 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { ProjectDeployFlowCanvas } from './ProjectDeployFlowCanvas';
 import type { ProjectEnvironment } from '../../api/OpenChoreoClientApi';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   useChoreoTokens: () => ({ graph: { canvasDotPattern: 'dots' } }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   MINI_ENV_NODE_WIDTH: 200,
   MINI_ENV_NODE_HEIGHT: 100,
   MINI_SETUP_NODE_WIDTH: 150,

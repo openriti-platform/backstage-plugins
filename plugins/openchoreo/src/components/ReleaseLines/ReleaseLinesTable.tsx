@@ -7,7 +7,7 @@ import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import type { Entity } from '@backstage/catalog-model';
 import { Table, type TableColumn } from '@backstage/core-components';
-import type { ReleaseLineSummary } from '@openchoreo/backstage-plugin-common';
+import type { ReleaseLineSummary } from '@openriti/backstage-plugin-common';
 import { shouldNavigateOnRowClick } from '../../utils/shouldNavigateOnRowClick';
 import { RowDeleteButton } from '../DeleteEntity';
 import { useProjectContentsCardStyles } from '../Projects/ProjectContentsCard/styles';

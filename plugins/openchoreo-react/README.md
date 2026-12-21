@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-react
+# @openriti/backstage-plugin-react
 
 Shared React components, hooks, and utilities for OpenRiti Backstage plugins.
 
@@ -22,7 +22,7 @@ A Backstage host does not install this directly — it is an ordinary dependency
 OpenRiti frontend plugins. Inside this monorepo, add it to a workspace that needs it:
 
 ```bash
-yarn workspace @openchoreo/backstage-plugin add @openchoreo/backstage-plugin-react@workspace:^
+yarn workspace @openriti/backstage-plugin add @openriti/backstage-plugin-react@workspace:^
 ```
 
 ## Usage
@@ -35,7 +35,7 @@ Import shared components:
 import {
   SummaryWidgetWrapper,
   BuildLogs,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 ```
 
 ### Hooks
@@ -46,7 +46,7 @@ Import custom hooks:
 import {
   useInfiniteScroll,
   useEntityDetails,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 ```
 
 ### Utilities
@@ -54,7 +54,7 @@ import {
 Import utilities:
 
 ```tsx
-import { formatRelativeTime } from '@openchoreo/backstage-plugin-react';
+import { formatRelativeTime } from '@openriti/backstage-plugin-react';
 ```
 
 ## Development
@@ -77,9 +77,9 @@ yarn start
 
 This package follows Backstage's architectural patterns:
 
-- **`@openchoreo/backstage-plugin-common`** - Platform-agnostic types and utilities (no React)
-- **`@openchoreo/backstage-plugin-react`** - React components, hooks, and frontend utilities (this package)
-- **`@openchoreo/backstage-design-system`** - Pure visual/brand elements (theme, icons, basic styled components)
+- **`@openriti/backstage-plugin-common`** - Platform-agnostic types and utilities (no React)
+- **`@openriti/backstage-plugin-react`** - React components, hooks, and frontend utilities (this package)
+- **`@openriti/backstage-design-system`** - Pure visual/brand elements (theme, icons, basic styled components)
 
 ## License
 

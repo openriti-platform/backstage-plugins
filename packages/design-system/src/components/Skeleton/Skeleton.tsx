@@ -69,7 +69,7 @@ export interface SkeletonProps {
  * placeholders so shimmer colour and timing stay consistent everywhere. For
  * combined loading/error/empty/content handling that keeps content on screen
  * during refetch, wrap views in `ContentLoader` (from
- * `@openchoreo/backstage-plugin-react`), which uses this primitive.
+ * `@openriti/backstage-plugin-react`), which uses this primitive.
  *
  * @example
  * ```tsx

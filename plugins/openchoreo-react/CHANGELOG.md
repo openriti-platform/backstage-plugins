@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-react
+# @openriti/backstage-plugin-react
 
 ## 1.4.0-m.3
 

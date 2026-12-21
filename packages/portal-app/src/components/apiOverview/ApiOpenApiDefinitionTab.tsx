@@ -2,7 +2,7 @@ import { useEntity } from '@backstage/plugin-catalog-react';
 import Box from '@material-ui/core/Box';
 import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
-import { YamlEditor } from '@openchoreo/backstage-plugin-react';
+import { YamlEditor } from '@openriti/backstage-plugin-react';
 import type { ApiEntity } from '@backstage/catalog-model';
 
 // Mirrors ResourceDefinitionTab styling. Read-only OpenAPI YAML from spec.

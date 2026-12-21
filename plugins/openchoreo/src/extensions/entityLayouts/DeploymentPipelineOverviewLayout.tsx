@@ -6,7 +6,7 @@ import {
   RELATION_DEPLOYED_BY,
   RELATION_USES_PIPELINE,
   RELATION_PIPELINE_USED_BY,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   DeploymentPipelineVisualization,
   PromotionPathsCard,

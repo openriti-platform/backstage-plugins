@@ -1,5 +1,5 @@
 import type { FetchApi } from '@backstage/core-plugin-api';
-import { isSameReleaseLine } from '@openchoreo/backstage-plugin-common';
+import { isSameReleaseLine } from '@openriti/backstage-plugin-common';
 
 type PrimitiveValue = string | number | boolean;
 

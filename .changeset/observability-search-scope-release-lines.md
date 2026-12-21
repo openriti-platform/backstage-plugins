@@ -1,5 +1,5 @@
 ---
-'@openchoreo/openchoreo-client-node': minor
+'@openriti/openriti-client-node': minor
 ---
 
 The observability client's `ComponentSearchScope` gains `allReleaseLines`, and its `releaseLine`

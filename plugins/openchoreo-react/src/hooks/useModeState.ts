@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { Container } from '@openchoreo/backstage-plugin-common';
+import type { Container } from '@openriti/backstage-plugin-common';
 
 export type ValueMode = 'plain' | 'secret';
 

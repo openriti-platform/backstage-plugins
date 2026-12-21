@@ -15,7 +15,7 @@ export type { ClientOptions, FetchResponse, FetchOptions } from 'openapi-fetch';
  * To use this generator:
  * 1. Create an openapi-config.json file in your package root
  * 2. Add OpenAPI spec files to your package
- * 3. Run: bash node_modules/@openchoreo/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json
+ * 3. Run: bash node_modules/@openriti/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json
  *
  * See README.md for detailed usage instructions.
  */

@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockComponentEntity } from '@openchoreo/test-utils';
+import { mockComponentEntity } from '@openriti/test-utils';
 import { ProjectNotDeployedCallout } from './ProjectNotDeployedCallout';
 
 const renderCallout = (

@@ -15,7 +15,7 @@ jest.mock('../common/ReleaseLineFilter', () => ({
 // Mock permissions
 const mockUseRcaPermission = jest.fn();
 const mockUseProjectEnvironments = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useReleaseLine: () => ({}),
   useRcaPermission: () => mockUseRcaPermission(),
   ForbiddenState: ({ message }: any) => (

@@ -37,7 +37,7 @@ app:
   # frontend-plugin/frontend-plugin-module and whose root or `./alpha` entry
   # point default-exports a frontend feature. These dependencies qualify:
   #
-  #   @openchoreo/backstage-portal-app  the portal shell — its `./alpha`
+  #   @openriti/backstage-portal-app  the portal shell — its `./alpha`
   #                                     default export is a feature loader
   #                                     carrying ~24 features in a fixed order
   #   @backstage-community/plugin-tech-insights-maturity

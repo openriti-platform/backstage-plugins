@@ -9,8 +9,8 @@ import {
   getNodeColor,
   getDefaultNodeColor,
   KIND_FULL_LABELS,
-} from '@openchoreo/backstage-plugin-react';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-plugin-react';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import {
   List,
   ListItem,
@@ -23,7 +23,7 @@ import {
   Box,
 } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
-import type { ThemeTokens } from '@openchoreo/backstage-design-system';
+import type { ThemeTokens } from '@openriti/backstage-design-system';
 import Skeleton from '@material-ui/lab/Skeleton';
 import HomeIcon from '@material-ui/icons/Home';
 import CategoryIcon from '@material-ui/icons/Category';

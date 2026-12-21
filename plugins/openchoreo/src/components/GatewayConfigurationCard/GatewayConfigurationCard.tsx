@@ -7,7 +7,7 @@ import {
   Card,
   lightTokens,
   darkTokens,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles(theme => ({
   card: {

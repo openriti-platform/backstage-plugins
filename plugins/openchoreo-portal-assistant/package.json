@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-openchoreo-portal-assistant",
+  "name": "@openriti/backstage-plugin-openriti-portal-assistant",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "//": "private+publishConfig is the canonical Backstage workspace pattern (see every sibling plugin). private:true blocks accidental yarn publish during day-to-day work; the Backstage CLI's prepack swaps private off and merges publishConfig.* to top-level fields at release time, where access:'public' is needed for scoped packages (npm defaults to 'restricted'). The pair is intentionally co-resident; do NOT remove either key in isolation.",
@@ -36,7 +36,7 @@
     "role": "frontend-plugin",
     "pluginId": "openchoreo-portal-assistant",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-openchoreo-portal-assistant"
+      "@openriti/backstage-plugin-openriti-portal-assistant"
     ]
   },
   "sideEffects": false,
@@ -61,11 +61,11 @@
     "@material-ui/core": "4.12.4",
     "@material-ui/icons": "4.11.3",
     "@material-ui/lab": "4.0.0-alpha.61",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/backstage-plugin-openchoreo-ci": "workspace:^",
-    "@openchoreo/backstage-plugin-openchoreo-observability": "workspace:^",
-    "@openchoreo/backstage-plugin-react": "workspace:^",
-    "@openchoreo/backstage-plugin-tech-insights-scorecards": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/backstage-plugin-openriti-ci": "workspace:^",
+    "@openriti/backstage-plugin-openriti-observability": "workspace:^",
+    "@openriti/backstage-plugin-react": "workspace:^",
+    "@openriti/backstage-plugin-tech-insights-scorecards": "workspace:^",
     "react-markdown": "^9.0.1",
     "react-use": "17.6.0",
     "remark-gfm": "^4.0.1",
@@ -73,7 +73,7 @@
     "zod": "^3.25.76"
   },
   "peerDependencies": {
-    "@openchoreo/backstage-plugin": "^1.4.0-m.3",
+    "@openriti/backstage-plugin": "^1.4.0-m.3",
     "react": "18.0.0",
     "react-router-dom": "6.0.0"
   },

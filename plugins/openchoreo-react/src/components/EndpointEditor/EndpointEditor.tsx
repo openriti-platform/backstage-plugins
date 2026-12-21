@@ -37,11 +37,11 @@ import { graphql as graphqlMode } from 'codemirror-graphql/cm6-legacy/mode';
 import {
   endpointProtocol,
   type WorkloadEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useChoreoTokens,
   EditRowActions,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {

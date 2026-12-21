@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': patch
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': patch
 ---
 
 The OpenChoreo starter checks on components also name `ReleaseLine` in their filters, so each

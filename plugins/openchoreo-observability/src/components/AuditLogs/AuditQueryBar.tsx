@@ -6,7 +6,7 @@ import {
   type FilterFieldDef,
   type FilterValuesRequest,
   type FilterValuesState,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   AUDIT_FILTER_DESCRIPTIONS,
   AUDIT_FILTER_PATHS,

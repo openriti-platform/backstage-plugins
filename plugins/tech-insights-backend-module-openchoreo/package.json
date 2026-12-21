@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo",
+  "name": "@openriti/backstage-plugin-tech-insights-backend-module-openriti",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Tech Insights fact retrievers for OpenRiti.",
@@ -34,9 +34,9 @@
     "@backstage/backend-plugin-api": "^1.12.0",
     "@backstage/catalog-client": "^1.16.4",
     "@backstage/catalog-model": "^1.10.3",
-    "@openchoreo/backstage-plugin-common": "workspace:^",
-    "@openchoreo/openchoreo-auth": "workspace:^",
-    "@openchoreo/openchoreo-client-node": "workspace:^",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
     "luxon": "^3.7.2"
   },
   "devDependencies": {

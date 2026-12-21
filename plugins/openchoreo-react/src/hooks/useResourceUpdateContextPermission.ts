@@ -7,7 +7,7 @@ import { usePermission } from '@backstage/plugin-permission-react';
 import {
   CHOREO_ANNOTATIONS,
   openchoreoResourceUpdatePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { useAuthzEnabled } from './useOpenChoreoFeatures';
 
 /**

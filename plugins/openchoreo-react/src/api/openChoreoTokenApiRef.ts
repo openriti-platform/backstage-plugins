@@ -25,7 +25,7 @@ export type OpenChoreoSessionState = 'SignedIn' | 'SignedOut';
  *
  * This is deliberately a *capability*, not a Backstage auth provider: how the
  * token is obtained is an implementation detail. The default implementation
- * (registered by `@openchoreo/backstage-plugin`) sources it from the
+ * (registered by `@openriti/backstage-plugin`) sources it from the
  * `openriti-auth` OAuth provider, but a host whose own session already
  * carries an OpenRiti-accepted token can override this API instead of
  * forking the plugins.

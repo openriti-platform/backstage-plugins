@@ -1,14 +1,14 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TestApiProvider } from '@backstage/test-utils';
-import { createMockOpenChoreoClient } from '@openchoreo/test-utils';
+import { createMockOpenChoreoClient } from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { ClusterRolesContent } from './ClusterRolesContent';
 
 // ---- Mocks ----
 
 const mockUseClusterRolePermissions = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useClusterRolePermissions: () => mockUseClusterRolePermissions(),
   ForbiddenState: ({ message, onRetry }: any) => (
     <div data-testid="forbidden-state">

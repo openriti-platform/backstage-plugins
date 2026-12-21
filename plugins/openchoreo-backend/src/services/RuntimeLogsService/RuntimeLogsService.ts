@@ -4,7 +4,7 @@ import {
   createObservabilityClientWithUrl,
   assertApiResponse,
   ObservabilityUrlResolver,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 /**
  * Error thrown when observability is not configured for a component

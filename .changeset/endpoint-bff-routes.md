@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-common': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-common': minor
 ---
 
 Add backend routes and client methods for working with Endpoints:

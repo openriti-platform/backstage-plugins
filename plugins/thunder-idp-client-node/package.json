@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-thunder-idp-client-node",
+  "name": "@openriti/backstage-plugin-thunder-idp-client-node",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "description": "Typed Node.js client for the Thunder identity provider user and group management APIs.",
@@ -19,7 +19,7 @@
     "role": "node-library",
     "pluginId": "thunder-idp-client",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-thunder-idp-client-node"
+      "@openriti/backstage-plugin-thunder-idp-client-node"
     ]
   },
   "thunderVersion": "v0.10.0",

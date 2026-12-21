@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { Entity, RELATION_HAS_PART } from '@backstage/catalog-model';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useRelatedEntitiesQuery } from './useRelatedEntitiesQuery';
 
 const namespace: Entity = {

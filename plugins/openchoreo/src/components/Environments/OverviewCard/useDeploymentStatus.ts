@@ -4,7 +4,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import {
   useOpenChoreoQuery,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { isForbiddenError } from '../../../utils/errorUtils';
 import type { Environment } from '../hooks/useEnvironmentData';

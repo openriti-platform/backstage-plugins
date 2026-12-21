@@ -1,13 +1,13 @@
 import type { FC } from 'react';
 import { TextField, Grid, Box, Typography } from '@material-ui/core';
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import type { EnvVar } from '@openchoreo/backstage-plugin-common';
+import type { EnvVar } from '@openriti/backstage-plugin-common';
 import {
   DualModeInput,
   SecretSelector,
   EditRowActions,
   type SecretOption,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {

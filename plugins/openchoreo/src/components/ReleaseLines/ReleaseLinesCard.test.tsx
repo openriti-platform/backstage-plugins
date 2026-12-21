@@ -25,8 +25,8 @@ jest.mock('@backstage/plugin-permission-react', () => ({
   usePermission: () => ({ allowed: true, loading: false }),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useComponentUpdatePermission: () => ({
     canUpdateComponent: true,
     loading: false,

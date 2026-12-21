@@ -10,11 +10,11 @@ import {
   FormControlLabel,
 } from '@material-ui/core';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import type {
   BuildTemplateResponse,
   BuildTemplateParameter as BaseBuildTemplateParameter,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 type ModelsBuildTemplate = BuildTemplateResponse;
 

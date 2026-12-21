@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Order the APIs tab after Build and Deploy on component entity pages. The APIs

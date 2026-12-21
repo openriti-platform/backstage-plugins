@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoDeploymentpipelineCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoDeploymentpipelineCreatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useDeploymentPipelinePermission hook.

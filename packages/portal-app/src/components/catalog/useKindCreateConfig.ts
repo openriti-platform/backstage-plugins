@@ -18,7 +18,7 @@ import {
   useClusterTraitCreatePermission,
   useWorkflowPermission,
   useClusterWorkflowPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export interface KindCreateConfig {
   createPath: string;

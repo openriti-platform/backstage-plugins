@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
-'@openchoreo/backstage-plugin-react': patch
-'@openchoreo/openchoreo-client-node': minor
+'@openriti/backstage-plugin-openriti-observability': minor
+'@openriti/backstage-plugin-react': patch
+'@openriti/openriti-client-node': minor
 ---
 
 Show Logs, Events and Metrics tabs on Resource pages, scoped to the Resource.

@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
+'@openriti/backstage-plugin-openriti-observability': minor
 ---
 
 Add a project-level metrics view with an HTTP metrics section, per-series

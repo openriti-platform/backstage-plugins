@@ -1,4 +1,4 @@
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import {
   ApiBlueprint,
   createFrontendPlugin,
@@ -6,7 +6,7 @@ import {
   PluginWrapperBlueprint,
 } from '@backstage/frontend-plugin-api';
 import { EntityContentBlueprint } from '@backstage/plugin-catalog-react/alpha';
-import { isOpenChoreoManagedOfKind } from '@openchoreo/backstage-plugin-common';
+import { isOpenChoreoManagedOfKind } from '@openriti/backstage-plugin-common';
 
 import { rootRouteRef } from './routes';
 import { openChoreoCiClientApiRef } from './api/OpenChoreoCiClientApi';
@@ -32,7 +32,7 @@ const queryProvider = PluginWrapperBlueprint.make({
     defineParams({
       loader: async () => {
         const { OpenChoreoQueryProvider } = await import(
-          '@openchoreo/backstage-plugin-react'
+          '@openriti/backstage-plugin-react'
         );
         return { component: OpenChoreoQueryProvider };
       },

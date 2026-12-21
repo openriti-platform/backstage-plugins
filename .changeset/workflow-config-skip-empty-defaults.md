@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-ci': patch
+'@openriti/backstage-plugin-openriti-ci': patch
 ---
 
 Stop the build configuration editor from adding empty schema-default fields

@@ -13,18 +13,18 @@ import { catalogApiRef, useEntity } from '@backstage/plugin-catalog-react';
 import { useApi } from '@backstage/core-plugin-api';
 import { stringifyEntityRef } from '@backstage/catalog-model';
 import { useNavigate } from 'react-router-dom';
-import { Organization, Project } from '@openchoreo/cell-diagram';
+import { Organization, Project } from '@openriti/cell-diagram';
 import {
   useChoreoTokens,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
-import { EmptyState } from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-design-system';
+import { EmptyState } from '@openriti/backstage-plugin-react';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import { ProjectCellPreview } from './ProjectCellPreview';
 import { useNamespaceCellDiagramStyles } from './styles';
 
 const CellView = lazy(() =>
-  import('@openchoreo/cell-diagram').then(module => ({
+  import('@openriti/cell-diagram').then(module => ({
     default: module.CellDiagram,
   })),
 );

@@ -5,7 +5,7 @@ import Tooltip from '@material-ui/core/Tooltip';
 import Typography from '@material-ui/core/Typography';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import { useDeleteEntityDialog } from '../DeleteEntity';
 import { useProjectContentsCardStyles } from '../Projects/ProjectContentsCard/styles';
 import { CreateReleaseLineButton } from './CreateReleaseLineButton';

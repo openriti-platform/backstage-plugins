@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { ResponseErrorPanel, EmptyState } from '@backstage/core-components';
 import { Typography, Button, Box, CircularProgress } from '@material-ui/core';
 import PlayArrowIcon from '@material-ui/icons/PlayArrow';
@@ -12,8 +12,8 @@ import {
   TabItemData,
   SplitButton,
   PageLoader,
-} from '@openchoreo/backstage-design-system';
-import type { SplitButtonOption } from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
+import type { SplitButtonOption } from '@openriti/backstage-design-system';
 import { WorkflowConfigPage } from '../WorkflowConfigPage';
 import { WorkflowRunDetailsPage } from '../WorkflowRunDetailsPage';
 import { RunsTab } from '../RunsTab';
@@ -25,12 +25,12 @@ import {
   useWorkflowRetention,
   useReleaseLineWorkflowParameters,
 } from '../../hooks';
-import type { ModelsBuild } from '@openchoreo/backstage-plugin-common';
+import type { ModelsBuild } from '@openriti/backstage-plugin-common';
 import {
   CHOREO_LABELS,
   CHOREO_ANNOTATIONS,
   filterEmptyObjectProperties,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   useComponentEntityDetails,
   useBuildPermission,
@@ -39,7 +39,7 @@ import {
   BuildFailureNotifierSlot,
   useReleaseLine,
   triggerReleaseLineBuild,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { openChoreoCiClientApiRef } from '../../api/OpenChoreoCiClientApi';
 import { walkSchemaForGitFields } from '../../utils/schemaExtensions';

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 import {
   Content,
@@ -22,9 +22,9 @@ import {
 import { makeStyles } from '@material-ui/core/styles';
 import RefreshIcon from '@material-ui/icons/Refresh';
 import { useApi } from '@backstage/core-plugin-api';
-import { RefreshOverlay } from '@openchoreo/backstage-design-system';
-import { openChoreoClientApiRef } from '@openchoreo/backstage-plugin';
-import { useOpenChoreoQuery } from '@openchoreo/backstage-plugin-react';
+import { RefreshOverlay } from '@openriti/backstage-design-system';
+import { openChoreoClientApiRef } from '@openriti/backstage-plugin';
+import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
 import { useWorkflows } from '../../hooks/useWorkflows';
 import { NamespaceProvider, useNamespaceContext } from '../../context';
 import { TriggerWorkflowPage } from '../TriggerWorkflowPage';

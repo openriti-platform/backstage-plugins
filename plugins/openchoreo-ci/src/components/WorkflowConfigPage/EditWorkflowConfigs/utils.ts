@@ -1,5 +1,5 @@
 import { JSONSchema7 } from 'json-schema';
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 
 /**
  * Recursively adds title fields to schema properties if not already defined.

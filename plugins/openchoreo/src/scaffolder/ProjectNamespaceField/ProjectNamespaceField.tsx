@@ -11,13 +11,13 @@ import {
 } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import {
   useComponentCreateContextPermission,
   useResourceCreateContextPermission,
   type ComponentTypeContext,
   type ResourceTypeContext,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useScaffolderPreselection } from '../ScaffolderPreselectionContext';
 
 // Bridges the async ABAC check to the sync validator: the field writes the

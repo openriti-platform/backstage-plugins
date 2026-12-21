@@ -11,8 +11,8 @@ import {
   Chip,
 } from '@material-ui/core';
 import { makeStyles, Theme } from '@material-ui/core/styles';
-import { EditRowActions } from '@openchoreo/backstage-design-system';
-import type { Dependency } from '@openchoreo/backstage-plugin-common';
+import { EditRowActions } from '@openriti/backstage-design-system';
+import type { Dependency } from '@openriti/backstage-plugin-common';
 import { ReleaseLineSelect, type ReleaseLineOption } from './ReleaseLineSelect';
 
 const useStyles = makeStyles((theme: Theme) => ({

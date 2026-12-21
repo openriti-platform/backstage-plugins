@@ -1,6 +1,6 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useApi } from '@backstage/core-plugin-api';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useComponentAlerts } from './useComponentAlerts';
 
 jest.mock('@backstage/core-plugin-api', () => {
@@ -12,8 +12,8 @@ jest.mock('@backstage/core-plugin-api', () => {
 });
 
 let mockReleaseLine: string | undefined;
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useReleaseLine: () => ({ releaseLine: mockReleaseLine }),
 }));
 

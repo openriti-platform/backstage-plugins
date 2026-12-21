@@ -48,7 +48,7 @@ jest.mock('../NamespaceEntityPicker', () => ({
 
 let yamlEditorProps: any;
 let mockSecretReferences: any[] = [];
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   YamlEditor: (props: any) => {
     yamlEditorProps = props;
     return <div data-testid="yaml-editor" />;
@@ -69,7 +69,7 @@ jest.mock('@openchoreo/backstage-plugin-react', () => ({
     ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   FormYamlToggle: ({
     value,
     onChange,

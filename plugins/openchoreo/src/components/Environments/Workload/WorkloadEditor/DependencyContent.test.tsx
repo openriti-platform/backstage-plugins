@@ -6,7 +6,7 @@ import type { Entity } from '@backstage/catalog-model';
 import {
   CHOREO_ANNOTATIONS,
   type Dependency,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { openChoreoClientApiRef } from '../../../../api/OpenChoreoClientApi';
 import { DependencyContent } from './DependencyContent';
 

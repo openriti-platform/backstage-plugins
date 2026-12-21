@@ -1,5 +1,5 @@
 import { FC, ChangeEvent, ReactNode } from 'react';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import {
   FormControl,
   InputLabel,
@@ -16,7 +16,7 @@ import {
   Environment,
   EnvironmentFilter,
   TimeRangeFilter,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   RuntimeLogsFilters,
   LOG_LEVELS,

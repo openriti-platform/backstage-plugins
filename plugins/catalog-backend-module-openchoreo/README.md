@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-catalog-backend-module
+# @openriti/backstage-plugin-catalog-backend-module
 
 This is the OpenRiti backend module for the Backstage catalog plugin.
 
@@ -7,7 +7,7 @@ This is the OpenRiti backend module for the Backstage catalog plugin.
 Add the module to your Backstage backend:
 
 ```bash
-yarn workspace backend add @openchoreo/backstage-plugin-catalog-backend-module
+yarn workspace backend add @openriti/backstage-plugin-catalog-backend-module
 ```
 
 ## Configuration
@@ -33,7 +33,7 @@ const backend = createBackend();
 // ... other plugins
 
 // Add the OpenRiti catalog module
-backend.add(import('@openchoreo/backstage-plugin-catalog-backend-module'));
+backend.add(import('@openriti/backstage-plugin-catalog-backend-module'));
 
 backend.start();
 ```

@@ -10,8 +10,8 @@ jest.mock('@backstage/core-components', () => ({
   Link: ({ children, to }: any) => <a href={to}>{children}</a>,
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   Card: ({ children }: any) => <div data-testid="card">{children}</div>,
 }));
 

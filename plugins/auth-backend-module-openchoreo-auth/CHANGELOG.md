@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-auth-backend-module-openchoreo-auth
+# @openriti/backstage-plugin-auth-backend-module-openriti-auth
 
 ## 1.4.0-m.1
 

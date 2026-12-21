@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': patch
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': patch
 ---
 
 Shrink the catalog visibility condition so portal search stops failing for

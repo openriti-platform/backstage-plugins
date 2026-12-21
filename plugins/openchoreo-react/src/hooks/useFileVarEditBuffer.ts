@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import type { FileVar, Container } from '@openchoreo/backstage-plugin-common';
+import type { FileVar, Container } from '@openriti/backstage-plugin-common';
 
 /** Tracks which file var row is currently being edited */
 export interface EditingRowState {

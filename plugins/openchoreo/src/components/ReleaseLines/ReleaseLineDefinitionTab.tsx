@@ -8,7 +8,7 @@ import {
   LoadingState,
   NotificationBanner,
   useComponentUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { isForbiddenError } from '../../utils/errorUtils';
 import { InheritedPropertiesPanel } from './InheritedPropertiesPanel';
 import { ReleaseLineYamlPanel } from './ReleaseLineYamlPanel';

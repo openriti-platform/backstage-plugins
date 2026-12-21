@@ -8,7 +8,7 @@ import {
   CHOREO_ANNOTATIONS,
   RELATION_BUILDS_ON,
   RELATION_BUILDS,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { ClusterWorkflowEntityV1alpha1 } from '../kinds/ClusterWorkflowEntityV1alpha1';
 
 const CLUSTER_NAMESPACE = 'openriti-cluster';

@@ -1,8 +1,8 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-permission-backend-module-openriti-policy': minor
 ---
 
 Add an Endpoint entity page. Its Overview shows:

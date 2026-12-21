@@ -14,7 +14,7 @@ import {
 import { apis } from './apis';
 import { LEGACY_KIND_ICONS } from './kindIcons';
 import { PortalNavContent } from './components/Root/PortalNavContent';
-import { ScaffolderPreselectionProvider } from '@openchoreo/backstage-plugin';
+import { ScaffolderPreselectionProvider } from '@openriti/backstage-plugin';
 
 const apiExtensions = apis.map(factory =>
   ApiBlueprint.make({
@@ -46,7 +46,7 @@ const apiTryOutEntityContent = EntityContentBlueprint.make({
     group: 'api-try-out',
     filter: { kind: 'api' },
     loader: () =>
-      import('@openchoreo/backstage-plugin').then(m => <m.ApiTryOut />),
+      import('@openriti/backstage-plugin').then(m => <m.ApiTryOut />),
   },
 });
 

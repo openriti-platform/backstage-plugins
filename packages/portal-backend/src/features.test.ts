@@ -1,7 +1,7 @@
 import {
   immediateCatalogServiceFactory,
   annotationStoreFactory,
-} from '@openchoreo/backstage-plugin-catalog-backend-module';
+} from '@openriti/backstage-plugin-catalog-backend-module';
 import {
   portalBackendFeatures,
   portalFeatureLoaders,

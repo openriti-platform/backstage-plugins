@@ -1,10 +1,10 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-common': minor
-'@openchoreo/backstage-plugin-react': minor
-'@openchoreo/backstage-plugin-catalog-backend-module': minor
-'@openchoreo/backstage-plugin-scaffolder-backend-module': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-common': minor
+'@openriti/backstage-plugin-react': minor
+'@openriti/backstage-plugin-catalog-backend-module': minor
+'@openriti/backstage-plugin-scaffolder-backend-module': minor
 ---
 
 Expose a component's endpoints through Endpoints, from its configure page.
@@ -68,7 +68,7 @@ touches Endpoints the component's line owns and returns the ComponentType's
 `allowedEndpoints` and legacy annotation, `/release-line-endpoint-drafts`,
 and `/endpoint-type-schema` and `/cluster-endpoint-type-schema` for the
 parameters form. Naming and building these Endpoints, and choosing their
-EndpointType, live in `@openchoreo/backstage-plugin-common`.
+EndpointType, live in `@openriti/backstage-plugin-common`.
 
 Project contents no longer list Endpoints a component owns. Catalog Endpoint
 entities carry an `openchoreo.io/endpoint-scope` label, `component` or

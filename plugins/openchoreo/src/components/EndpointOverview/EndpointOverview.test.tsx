@@ -11,7 +11,7 @@ jest.mock('@backstage/plugin-catalog-react', () => ({
   ),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Card: ({ children }: any) => <div data-testid="card">{children}</div>,
 }));
 

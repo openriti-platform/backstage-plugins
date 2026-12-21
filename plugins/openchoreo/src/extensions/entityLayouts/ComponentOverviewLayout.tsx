@@ -4,7 +4,7 @@ import { useEntity } from '@backstage/plugin-catalog-react';
 import {
   BuildFailureNotifierSlot,
   FeatureGate,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   WorkflowsOverviewCard,
   DeploymentStatusCard,

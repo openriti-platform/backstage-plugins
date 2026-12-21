@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-openriti': minor
 ---
 
 Report deployment and build facts for each ReleaseLine, read from the line's own Workload, release

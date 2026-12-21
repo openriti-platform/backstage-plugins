@@ -1,5 +1,5 @@
-import type { ObservabilityComponents } from '@openchoreo/openchoreo-client-node';
-import type { ComponentWorkflowRunEventEntry } from '@openchoreo/backstage-plugin-common';
+import type { ObservabilityComponents } from '@openriti/openriti-client-node';
+import type { ComponentWorkflowRunEventEntry } from '@openriti/backstage-plugin-common';
 
 // Log entry type from the unified /api/v1/logs/query endpoint
 export type ComponentLogEntry =

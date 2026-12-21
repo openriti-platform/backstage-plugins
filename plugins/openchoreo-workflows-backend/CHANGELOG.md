@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-openchoreo-workflows-backend
+# @openriti/backstage-plugin-openriti-workflows-backend
 
 ## 1.4.0-m.3
 

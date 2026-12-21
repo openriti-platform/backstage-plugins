@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { EntityProvider } from '@backstage/plugin-catalog-react';
-import { mockSystemEntity } from '@openchoreo/test-utils';
+import { mockSystemEntity } from '@openriti/test-utils';
 import { ProjectContentsCard } from './ProjectContentsCard';
 
 // ---- Mocks ----
@@ -20,7 +20,7 @@ jest.mock('../hooks', () => ({
 }));
 
 const mockUseReleaseBindingPermission = jest.fn();
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useReleaseBindingPermission: () => mockUseReleaseBindingPermission(),
   formatRelativeTime: (iso: string) => `rel(${iso})`,
 }));

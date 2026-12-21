@@ -7,7 +7,7 @@ import {
 } from '@backstage/plugin-scaffolder-react/alpha';
 import { type ReviewStepProps } from '@backstage/plugin-scaffolder-react';
 import { parseEntityRef } from '@backstage/catalog-model';
-import { sanitizeLabel } from '@openchoreo/backstage-plugin-common';
+import { sanitizeLabel } from '@openriti/backstage-plugin-common';
 import { useStyles } from './styles';
 
 // ---------------------------------------------------------------------------

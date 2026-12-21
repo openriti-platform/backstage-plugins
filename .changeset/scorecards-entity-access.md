@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
+'@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks': minor
 ---
 
 An entity's check results and facts now follow access to the entity. Running

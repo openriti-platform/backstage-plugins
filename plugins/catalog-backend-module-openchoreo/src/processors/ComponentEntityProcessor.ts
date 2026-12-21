@@ -9,7 +9,7 @@ import {
   CHOREO_ANNOTATIONS,
   RELATION_INSTANCE_OF,
   RELATION_HAS_INSTANCE,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Processor for Component entities that emits instanceOf/hasInstance

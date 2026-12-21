@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin': patch
+'@openriti/backstage-plugin': patch
 ---
 
 Open the Endpoint Deploy tab with a card selected, as the Component Deploy tab

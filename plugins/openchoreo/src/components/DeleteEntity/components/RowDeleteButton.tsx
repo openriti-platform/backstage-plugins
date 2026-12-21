@@ -2,7 +2,7 @@ import { type MouseEvent } from 'react';
 import { IconButton, Tooltip } from '@material-ui/core';
 import DeleteOutlineIcon from '@material-ui/icons/DeleteOutline';
 import { Entity } from '@backstage/catalog-model';
-import { useEntityDeletePermission } from '@openchoreo/backstage-plugin-react';
+import { useEntityDeletePermission } from '@openriti/backstage-plugin-react';
 import { isMarkedForDeletion } from '../utils';
 import {
   getEntityDisplayType,

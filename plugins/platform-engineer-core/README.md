@@ -4,7 +4,7 @@ This is the frontend plugin for the Platform Engineer Core, which provides a com
 
 ## Requirements
 
-Requires [`@openchoreo/backstage-plugin`](../openchoreo) (the OpenRiti
+Requires [`@openriti/backstage-plugin`](../openchoreo) (the OpenRiti
 core plugin) to be installed in the same Backstage app. The core plugin
 provides the fetch / permission / auth APIs this plugin uses.
 
@@ -20,13 +20,13 @@ provides the fetch / permission / auth APIs this plugin uses.
 1. Install the plugin package:
 
 ```bash
-yarn add @openchoreo/backstage-plugin-platform-engineer-core
+yarn add @openriti/backstage-plugin-platform-engineer-core
 ```
 
 2. Add the plugin to your Backstage app in `packages/app/src/App.tsx`:
 
 ```typescript
-import { PlatformEngineerViewPage } from '@openchoreo/backstage-plugin-platform-engineer-core';
+import { PlatformEngineerViewPage } from '@openriti/backstage-plugin-platform-engineer-core';
 
 // In your app routes
 <Route path="/platform-engineer-view" element={<PlatformEngineerViewPage />} />;
@@ -36,7 +36,7 @@ import { PlatformEngineerViewPage } from '@openchoreo/backstage-plugin-platform-
 
 ```typescript
 // In packages/app/src/components/Root/Root.tsx
-import { PlatformEngineerViewIcon } from '@openchoreo/backstage-plugin-platform-engineer-core';
+import { PlatformEngineerViewIcon } from '@openriti/backstage-plugin-platform-engineer-core';
 
 <SidebarItem
   icon={PlatformEngineerViewIcon}

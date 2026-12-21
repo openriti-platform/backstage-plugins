@@ -3,7 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import { Box, Button, IconButton, Typography } from '@material-ui/core';
 import AddIcon from '@material-ui/icons/Add';
 import CloseIcon from '@material-ui/icons/Close';
-import { FormYamlToggle } from '@openchoreo/backstage-design-system';
+import { FormYamlToggle } from '@openriti/backstage-design-system';
 import YAML from 'yaml';
 import type {
   Container,
@@ -14,7 +14,7 @@ import type {
   ResourceDependency,
   WorkloadResource,
   WorkloadSpec,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { Alert } from '@material-ui/lab';
 import { ContainerContent } from './ContainerContent';
 import { EndpointContent } from './EndpointContent';
@@ -27,11 +27,11 @@ import {
   filterSecretReferencesForEnvDataPlane,
   useUrlSyncedTab,
   YamlEditor,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   VerticalTabNav,
   TabItemData,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import MemoryIcon from '@material-ui/icons/Memory';
 import SettingsIcon from '@material-ui/icons/Settings';
 import type { ComponentTrait } from '../../../../api/OpenChoreoClientApi';
@@ -61,7 +61,7 @@ interface EndpointDraft {
   error?: string;
 }
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 interface WorkloadEditorProps {
   componentTypeName?: string;

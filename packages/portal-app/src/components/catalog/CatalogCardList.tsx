@@ -1,6 +1,6 @@
 import { type ReactNode, useMemo } from 'react';
 import { Box, Chip, IconButton, Tooltip, Typography } from '@material-ui/core';
-import { PageLoader, Spinner } from '@openchoreo/backstage-design-system';
+import { PageLoader, Spinner } from '@openriti/backstage-design-system';
 import { TablePagination } from '@material-ui/core';
 import OpenInNewIcon from '@material-ui/icons/OpenInNew';
 import { useApp, useRouteRef } from '@backstage/core-plugin-api';
@@ -18,11 +18,11 @@ import {
   RowDeleteButton,
   useDeleteEntityDialog,
   usePendingDeletionOverlay,
-} from '@openchoreo/backstage-plugin';
+} from '@openriti/backstage-plugin';
 import {
   queryClient,
   useUserScopedKey,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useIsFetching } from '@tanstack/react-query';
 import type { QueryEntitiesResponse } from '@backstage/catalog-client';
 import { Entity } from '@backstage/catalog-model';

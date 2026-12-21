@@ -14,7 +14,7 @@ import {
   getFilterPresets,
   ALL_FILTERABLE_KINDS,
 } from '../../utils/platformOverviewConstants';
-import { useChoreoTokens } from '@openchoreo/backstage-design-system';
+import { useChoreoTokens } from '@openriti/backstage-design-system';
 import { getNodeColor } from '../../utils/graphUtils';
 
 const useStyles = makeStyles(theme => ({

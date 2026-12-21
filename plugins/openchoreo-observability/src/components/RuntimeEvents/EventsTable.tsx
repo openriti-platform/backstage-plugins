@@ -1,11 +1,11 @@
 import { FC, useCallback } from 'react';
 import { Paper, Box, Typography, CircularProgress } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import {
   VirtualizedLogList,
   useAutoLoadWhenEmpty,
   useRowExpansion,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { EventEntryField, EventEntry as EventEntryType } from './types';
 import { EventEntry } from './EventEntry';
 import { useEventsTableStyles } from './styles';

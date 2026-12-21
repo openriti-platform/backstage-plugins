@@ -1,5 +1,5 @@
 import { TableRow, TableCell } from '@material-ui/core';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 
 export interface SkeletonRowsProps {
   /**

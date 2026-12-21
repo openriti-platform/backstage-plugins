@@ -9,11 +9,11 @@ import {
   type EndpointExposureChoice,
   type EndpointExposures,
   type ExposableEndpoint,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   deepCompareObjects,
   type Change,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 /**
  * The form of the configure page's Endpoints tab, decided by the component's

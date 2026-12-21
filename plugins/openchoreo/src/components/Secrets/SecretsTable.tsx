@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import {
   IconButton,
   Tooltip,

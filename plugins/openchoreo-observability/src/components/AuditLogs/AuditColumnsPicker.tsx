@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { MultiSelectFilter } from '@openchoreo/backstage-design-system';
+import { MultiSelectFilter } from '@openriti/backstage-design-system';
 import { AUDIT_COLUMNS } from './types';
 
 export interface AuditColumnsPickerProps {

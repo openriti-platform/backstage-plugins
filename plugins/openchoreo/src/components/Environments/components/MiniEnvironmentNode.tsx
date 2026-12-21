@@ -19,13 +19,13 @@ import RefreshIcon from '@material-ui/icons/Refresh';
 import ReportProblemOutlinedIcon from '@material-ui/icons/ReportProblemOutlined';
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import clsx from 'clsx';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
+import { StatusBadge } from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   usePromoteToEnvPermission,
   useReleaseBindingUpdatePermission,
   useReleaseBindingViewPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useMiniEnvironmentNodeStyles } from '../styles';
 import { useEnvironmentStatusVariant } from '../hooks/useEnvironmentStatusVariant';
 import {

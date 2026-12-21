@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-catalog-backend-module': patch
+'@openriti/backstage-plugin-catalog-backend-module': patch
 ---
 
 Map the `proto` endpoint schema type to the `grpc` API type.

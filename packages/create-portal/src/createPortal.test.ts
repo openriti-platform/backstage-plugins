@@ -128,9 +128,9 @@ describe('createPortal', () => {
         .registry;
     };
 
-    it('uses the registry npm is configured to use for @openchoreo', async () => {
+    it('uses the registry npm is configured to use for @openriti', async () => {
       npmConfig({
-        '@openchoreo:registry': 'http://mirror.internal:4873/',
+        '@openriti:registry': 'http://mirror.internal:4873/',
         registry: 'https://registry.npmjs.org/',
       });
 

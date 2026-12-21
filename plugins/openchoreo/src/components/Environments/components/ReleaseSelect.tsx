@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Skeleton } from '@openchoreo/backstage-design-system';
+import { Skeleton } from '@openriti/backstage-design-system';
 import {
   Box,
   Chip,
@@ -16,7 +16,7 @@ import { alpha, makeStyles } from '@material-ui/core/styles';
 import { Autocomplete } from '@material-ui/lab';
 import AddIcon from '@material-ui/icons/Add';
 import OpenInNewIcon from '@material-ui/icons/OpenInNew';
-import type { ComponentRelease } from '@openchoreo/backstage-plugin-common';
+import type { ComponentRelease } from '@openriti/backstage-plugin-common';
 import {
   extractImage,
   formatRelativeTime,

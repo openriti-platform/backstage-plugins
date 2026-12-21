@@ -20,12 +20,12 @@ import {
   useNamespaceSecretReferences,
   filterSecretReferencesForObservabilityPlane,
   type SecretReference,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   FormYamlToggle,
   SecretSelector,
   type SecretOption,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import YAML from 'yaml';
 import { useStyles } from './styles';
 import {

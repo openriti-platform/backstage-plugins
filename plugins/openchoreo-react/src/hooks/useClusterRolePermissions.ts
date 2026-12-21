@@ -4,7 +4,7 @@ import {
   openchoreoClusterRoleCreatePermission,
   openchoreoClusterRoleUpdatePermission,
   openchoreoClusterRoleDeletePermission,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useClusterRolePermissions hook.

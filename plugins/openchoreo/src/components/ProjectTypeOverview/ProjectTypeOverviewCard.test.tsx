@@ -5,7 +5,7 @@ import { TestApiProvider } from '@backstage/test-utils';
 import { openChoreoClientApiRef } from '../../api/OpenChoreoClientApi';
 import { ProjectTypeOverviewCard } from './ProjectTypeOverviewCard';
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Card: ({ children }: any) => <div data-testid="card">{children}</div>,
   Skeleton: () => <span data-testid="skeleton" />,
 }));

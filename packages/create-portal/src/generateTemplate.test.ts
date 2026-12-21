@@ -41,7 +41,7 @@ describe('generateTemplate', () => {
       'package.json.hbs',
       '.gitignore.hbs',
       '.yarnrc.yml.hbs',
-      '.openchoreo-portal.json.hbs',
+      '.openriti-portal.json.hbs',
       'README.md.hbs',
       'app-config.yaml',
       'app-config.production.yaml',
@@ -69,7 +69,7 @@ describe('generateTemplate', () => {
     expect(files).toContain(yarnPath);
   });
 
-  it('pins every @openchoreo/* dependency to the exact CLI version and keeps no stray workspace ranges', async () => {
+  it('pins every @openriti/* dependency to the exact CLI version and keeps no stray workspace ranges', async () => {
     const badPins: unknown[] = [];
     const strayWorkspaceRanges: unknown[] = [];
     for (const manifestPath of [
@@ -81,7 +81,7 @@ describe('generateTemplate', () => {
         for (const [name, range] of Object.entries<string>(
           manifest[field] ?? {},
         )) {
-          if (name.startsWith('@openchoreo/') && range !== cliVersion) {
+          if (name.startsWith('@openriti/') && range !== cliVersion) {
             badPins.push({ manifestPath, name, range });
           }
           if (
@@ -112,7 +112,7 @@ describe('generateTemplate', () => {
       expect({ file, clean: true }).toEqual({
         file,
         clean: !contents.includes(
-          '@openchoreo/backstage-plugin-openchoreo-portal-assistant',
+          '@openriti/backstage-plugin-openriti-portal-assistant',
         ),
       });
     }
@@ -148,7 +148,7 @@ describe('generateTemplate', () => {
     const app = await fs.readJson(
       joinPath(outputDir, 'packages/app/package.json'),
     );
-    expect(app.dependencies['@openchoreo/backstage-portal-app']).toBe(
+    expect(app.dependencies['@openriti/backstage-portal-app']).toBe(
       cliVersion,
     );
     for (const file of ['app-config.yaml', 'app-config.production.yaml']) {
@@ -210,20 +210,20 @@ describe('generateTemplate', () => {
       )(SAMPLE_CONTEXT),
     );
     const openchoreo = Object.entries<string>(manifest.resolutions).filter(
-      ([name]) => name.startsWith('@openchoreo/'),
+      ([name]) => name.startsWith('@openriti/'),
     );
     // The published packages depend on each other with `^` ranges; only
     // resolutions keep an older CLI from installing a newer release.
     expect(Object.fromEntries(openchoreo)).toMatchObject({
-      '@openchoreo/backstage-portal-app': cliVersion,
-      '@openchoreo/backstage-portal-backend': cliVersion,
-      '@openchoreo/backstage-plugin-openchoreo-ci': cliVersion,
+      '@openriti/backstage-portal-app': cliVersion,
+      '@openriti/backstage-portal-backend': cliVersion,
+      '@openriti/backstage-plugin-openriti-ci': cliVersion,
     });
     for (const [name, range] of openchoreo) {
       expect({ name, range }).toEqual({ name, range: cliVersion });
     }
     expect(Object.keys(manifest.resolutions)).not.toContain(
-      '@openchoreo/create-portal',
+      '@openriti/create-portal',
     );
     expect(manifest.resolutions['@types/react']).toBeDefined();
   });
@@ -267,7 +267,7 @@ describe('generateTemplate', () => {
     const anchor = JSON.parse(
       handlebars.compile(
         await fs.readFile(
-          joinPath(outputDir, '.openchoreo-portal.json.hbs'),
+          joinPath(outputDir, '.openriti-portal.json.hbs'),
           'utf8',
         ),
         { strict: true },
@@ -276,7 +276,7 @@ describe('generateTemplate', () => {
     expect(anchor).toEqual({
       template: 'openriti-platform/portal-template',
       release: 'v9.9.9',
-      createdWith: '@openchoreo/create-portal@9.9.9',
+      createdWith: '@openriti/create-portal@9.9.9',
     });
   });
 

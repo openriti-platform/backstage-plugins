@@ -1,14 +1,14 @@
 import { renderHook, waitFor } from '@testing-library/react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
 import { useWirelogsEnvironments } from './useWirelogsEnvironments';
 
 const mockUseProjectEnvironments = jest.fn();
 // Keep the real caching wrapper (useOpenChoreoQuery); only stub the base
 // environments hook so tests can drive its return.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
-  ...jest.requireActual('@openchoreo/backstage-plugin-react'),
+jest.mock('@openriti/backstage-plugin-react', () => ({
+  ...jest.requireActual('@openriti/backstage-plugin-react'),
   useProjectEnvironments: (...args: any[]) =>
     mockUseProjectEnvironments(...args),
 }));

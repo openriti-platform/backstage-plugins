@@ -7,12 +7,12 @@ import { NamespaceResourcesCard } from './NamespaceResourcesCard';
 const useRelatedEntitiesQuery = jest.fn();
 
 // The card is the integration under test; the data hook has its own suite.
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useRelatedEntitiesQuery: (...args: unknown[]) =>
     useRelatedEntitiesQuery(...args),
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   Skeleton: () => <span data-testid="skeleton" />,
 }));
 

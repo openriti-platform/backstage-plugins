@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-tech-insights-scorecards': minor
+'@openriti/backstage-plugin-tech-insights-scorecards': minor
 ---
 
 Help write checks on list facts. In a condition on a `set` fact, the rule

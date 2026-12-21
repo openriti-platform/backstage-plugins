@@ -2,8 +2,8 @@ import { createProjectTypeDefinitionAction } from './projectType';
 
 const mockPOST = jest.fn();
 
-jest.mock('@openchoreo/openchoreo-client-node', () => ({
-  ...jest.requireActual('@openchoreo/openchoreo-client-node'),
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
   createOpenChoreoApiClient: jest.fn(() => ({
     POST: mockPOST,
     GET: jest.fn(),
@@ -12,7 +12,7 @@ jest.mock('@openchoreo/openchoreo-client-node', () => ({
   })),
 }));
 
-jest.mock('@openchoreo/backstage-plugin-catalog-backend-module', () => ({
+jest.mock('@openriti/backstage-plugin-catalog-backend-module', () => ({
   translateProjectTypeToEntity: jest.fn((data, ns, cfg) => ({
     apiVersion: 'backstage.io/v1alpha1',
     kind: 'ProjectType',

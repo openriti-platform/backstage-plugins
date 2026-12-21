@@ -11,7 +11,7 @@ import {
   coreServices,
   createBackendFeatureLoader,
 } from '@backstage/backend-plugin-api';
-import { portalBackendFeatures } from '@openchoreo/backstage-portal-backend';
+import { portalBackendFeatures } from '@openriti/backstage-portal-backend';
 
 // Guest mode: when OpenRiti auth is explicitly disabled, the portal has no
 // IDP and needs guest sign-in plus an open default auth policy. These feed the
@@ -43,7 +43,7 @@ backend.add(portalBackendFeatures);
 // (Private package — deliberately not part of the published portal bundle;
 // the strip markers let the create-portal template generator drop this block.)
 backend.add(
-  import('@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend'),
+  import('@openriti/backstage-plugin-openriti-portal-assistant-backend'),
 );
 // portal-template:strip-end
 
@@ -65,13 +65,13 @@ backend.add(
       }
       yield import('@backstage-community/plugin-tech-insights-backend');
       yield import(
-        '@openchoreo/backstage-plugin-tech-insights-backend-module-github'
+        '@openriti/backstage-plugin-tech-insights-backend-module-github'
       );
       yield import(
-        '@openchoreo/backstage-plugin-tech-insights-backend-module-openchoreo'
+        '@openriti/backstage-plugin-tech-insights-backend-module-openriti'
       );
       yield import(
-        '@openchoreo/backstage-plugin-tech-insights-backend-module-dynamic-checks'
+        '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks'
       );
       // Serves the check authoring actions (tech-insights.list-checks and so
       // on) as MCP tools at /api/mcp-actions/v1/check-authoring. See

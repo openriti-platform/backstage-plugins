@@ -1,6 +1,6 @@
 import { Entity } from '@backstage/catalog-model';
 import { LoggerService, UrlReaderService } from '@backstage/backend-plugin-api';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { parseAllDocuments } from 'yaml';
 
 /** The (Cluster)ComponentType a fetched Template is emitted for. */

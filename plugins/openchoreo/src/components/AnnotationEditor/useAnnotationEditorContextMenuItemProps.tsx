@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useApi } from '@backstage/core-plugin-api';
 import { dialogApiRef } from '@backstage/frontend-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
-import { isOpenChoreoManagedEntity } from '@openchoreo/backstage-plugin-common';
+import { isOpenChoreoManagedEntity } from '@openriti/backstage-plugin-common';
 import { EditAnnotationsDialog } from './EditAnnotationsDialog';
 
 /**

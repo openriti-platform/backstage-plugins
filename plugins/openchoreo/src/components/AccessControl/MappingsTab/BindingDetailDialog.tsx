@@ -14,7 +14,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import CheckCircleIcon from '@material-ui/icons/CheckCircle';
 import BlockIcon from '@material-ui/icons/Block';
 import EditIcon from '@material-ui/icons/EditOutlined';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { AuthzCondition } from '../hooks';
 import { useSharedStyles } from './styles';
 

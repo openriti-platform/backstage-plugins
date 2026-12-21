@@ -19,10 +19,10 @@ import {
   Typography,
 } from '@material-ui/core';
 import { Alert } from '@material-ui/lab';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import OpenInNewIcon from '@material-ui/icons/OpenInNew';
 
-import { useExecPermission } from '@openchoreo/backstage-plugin-react';
+import { useExecPermission } from '@openriti/backstage-plugin-react';
 import { TerminalPanel, useExecSession } from '../../../Terminal';
 import { useTreeStyles } from './treeStyles';
 import type { ExecContext } from './treeTypes';

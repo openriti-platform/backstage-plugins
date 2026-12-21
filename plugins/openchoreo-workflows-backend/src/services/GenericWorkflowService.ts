@@ -5,8 +5,8 @@ import {
   assertApiResponse,
   fetchAllPages,
   ObservabilityUrlResolver,
-} from '@openchoreo/openchoreo-client-node';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-client-node';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import {
   Workflow,
   WorkflowRun,

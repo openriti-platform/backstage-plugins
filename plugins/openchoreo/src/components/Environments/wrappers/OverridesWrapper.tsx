@@ -2,7 +2,7 @@ import { useMemo, useCallback } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Box, Typography, Button } from '@material-ui/core';
-import { deserializePendingAction } from '@openchoreo/backstage-plugin-react';
+import { deserializePendingAction } from '@openriti/backstage-plugin-react';
 import { useEnvironmentsContext } from '../EnvironmentsContext';
 import { useEnvironmentRouting } from '../hooks/useEnvironmentRouting';
 import { EnvironmentOverridesPage } from '../EnvironmentOverridesPage';

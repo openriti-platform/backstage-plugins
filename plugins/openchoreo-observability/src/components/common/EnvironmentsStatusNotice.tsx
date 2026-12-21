@@ -2,7 +2,7 @@ import { EmptyState } from '@backstage/core-components';
 import {
   ForbiddenState,
   type ProjectEnvironmentsStatus,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export interface EnvironmentsStatusNoticeProps {
   /** The environments-resolution status from `useProjectEnvironments`. */

@@ -1,7 +1,7 @@
 import { renderHook, waitFor } from '@testing-library/react';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openchoreo/backstage-plugin-react';
-import { createQueryWrapper } from '@openchoreo/test-utils';
+import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { createQueryWrapper } from '@openriti/test-utils';
 import { useDataPlaneNetPolProvider } from './useDataPlaneNetPolProvider';
 
 jest.mock('@backstage/core-plugin-api', () => {

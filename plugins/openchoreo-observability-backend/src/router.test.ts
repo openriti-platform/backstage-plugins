@@ -11,7 +11,7 @@ import {
   observabilityServiceRef,
   ObservabilityNotConfiguredError,
 } from './services/ObservabilityService';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
 
 describe('createRouter', () => {
   let app: express.Express;

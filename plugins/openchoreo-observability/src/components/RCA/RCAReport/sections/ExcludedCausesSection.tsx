@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { List, ListItem, ListItemText, Divider } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { FormattedText } from '../FormattedText';
-import type { AIRCAAgentComponents } from '@openchoreo/backstage-plugin-common';
+import type { AIRCAAgentComponents } from '@openriti/backstage-plugin-common';
 
 type ExcludedCause = AIRCAAgentComponents['schemas']['ExcludedCause'];
 

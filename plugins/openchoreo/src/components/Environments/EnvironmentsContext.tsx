@@ -1,4 +1,4 @@
-import type { EndpointFollowResult } from '@openchoreo/backstage-plugin-common';
+import type { EndpointFollowResult } from '@openriti/backstage-plugin-common';
 import { createContext, useContext, ReactNode } from 'react';
 import type { Environment } from './hooks/useEnvironmentData';
 import type { ComponentError } from './hooks/useAutoDeploy';
@@ -17,14 +17,14 @@ export type Selection =
 
 /**
  * The investigate-slot shape now lives in the shared assistant-integration
- * contract (`@openchoreo/backstage-plugin-react`) so the host app and this
+ * contract (`@openriti/backstage-plugin-react`) so the host app and this
  * plugin agree on it without either depending on an assistant
  * implementation; re-exported here for existing consumers.
  */
 import type {
   InvestigateScope,
   RenderInvestigateAction,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export type { InvestigateScope, RenderInvestigateAction };
 

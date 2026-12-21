@@ -1,4 +1,4 @@
-import { OpenChoreoComponents } from '@openchoreo/openchoreo-client-node';
+import { OpenChoreoComponents } from '@openriti/openriti-client-node';
 import { transformProject } from './project';
 import { transformComponent } from './component';
 import { transformEnvironment } from './environment';

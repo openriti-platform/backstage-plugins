@@ -10,7 +10,7 @@ import {
   getCreatedAt,
   isReady,
   type OpenChoreoComponents,
-} from '@openchoreo/openchoreo-client-node';
+} from '@openriti/openriti-client-node';
 
 import {
   PlatformEnvironmentService,

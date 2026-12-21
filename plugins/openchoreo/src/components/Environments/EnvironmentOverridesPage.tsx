@@ -1,4 +1,4 @@
-import type { EndpointFollowResult } from '@openchoreo/backstage-plugin-common';
+import type { EndpointFollowResult } from '@openriti/backstage-plugin-common';
 import { useState, useMemo, useEffect } from 'react';
 import {
   Box,
@@ -25,7 +25,7 @@ import {
   useUrlSyncedTab,
   DetailPageLayout,
   useDeployPermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   calculateHasOverrides,
   getMissingRequiredFields,
@@ -35,7 +35,7 @@ import type { PendingAction } from './types';
 import {
   VerticalTabNav,
   TabItemData,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import MemoryIcon from '@material-ui/icons/Memory';
 import SettingsIcon from '@material-ui/icons/Settings';
 import ExtensionIcon from '@material-ui/icons/Extension';
@@ -44,8 +44,8 @@ import {
   useSecretReferences,
   filterSecretReferencesForEnvDataPlane,
   useReleaseLine,
-} from '@openchoreo/backstage-plugin-react';
-import type { EnvVar } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-react';
+import type { EnvVar } from '@openriti/backstage-plugin-common';
 import { TraitParameters } from './TraitParameters';
 
 const useStyles = makeStyles(theme => ({
@@ -482,14 +482,14 @@ export const EnvironmentOverridesPage = ({
 
   // Handle starting override of an inherited file var
   const handleStartFileOverride = (
-    fileVar: import('@openchoreo/backstage-plugin-common').FileVar,
+    fileVar: import('@openriti/backstage-plugin-common').FileVar,
   ) => {
     setWorkloadFormData((prev: any) => {
       const container = prev.container || {};
       const existingFiles: any[] = (container.files as any[]) || [];
       if (
         existingFiles.some(
-          (f: import('@openchoreo/backstage-plugin-common').FileVar) =>
+          (f: import('@openriti/backstage-plugin-common').FileVar) =>
             f.key === fileVar.key,
         )
       ) {
@@ -505,7 +505,7 @@ export const EnvironmentOverridesPage = ({
   // Handle replacing an entire file var at once (atomic update)
   const handleFileVarReplace = (
     fileIndex: number,
-    fileVar: import('@openchoreo/backstage-plugin-common').FileVar,
+    fileVar: import('@openriti/backstage-plugin-common').FileVar,
   ) => {
     setWorkloadFormData((prev: any) => {
       const container = prev.container || {};

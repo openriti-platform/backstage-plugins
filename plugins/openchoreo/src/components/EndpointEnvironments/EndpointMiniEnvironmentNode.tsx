@@ -22,12 +22,12 @@ import ReportProblemOutlinedIcon from '@material-ui/icons/ReportProblemOutlined'
 import SettingsOutlinedIcon from '@material-ui/icons/SettingsOutlined';
 import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
-import { StatusBadge } from '@openchoreo/backstage-design-system';
+import { StatusBadge } from '@openriti/backstage-design-system';
 import {
   formatRelativeTime,
   useEndpointPromoteToEnvPermission,
   useEndpointReleaseBindingUpdatePermission,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import type { EndpointEnvironment } from '../../api/OpenChoreoClientApi';
 import { useResourceMiniEnvironmentNodeStyles } from '../ResourceEnvironments/styles';
 import { useEndpointEnvironmentsContext } from './EndpointEnvironmentsContext';

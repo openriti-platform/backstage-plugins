@@ -1,6 +1,6 @@
 import type { FetchApi } from '@backstage/core-plugin-api';
-import { toStoredReleaseLine } from '@openchoreo/backstage-plugin-common';
-import type { Change } from '@openchoreo/backstage-plugin-react';
+import { toStoredReleaseLine } from '@openriti/backstage-plugin-common';
+import type { Change } from '@openriti/backstage-plugin-react';
 import type {
   FieldChangeDef,
   ResourceChangeDef,

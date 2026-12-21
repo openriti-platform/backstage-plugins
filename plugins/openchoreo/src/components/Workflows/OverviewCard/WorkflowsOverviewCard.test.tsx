@@ -5,8 +5,8 @@ import { WorkflowsOverviewCard } from './WorkflowsOverviewCard';
 
 // ---- Mocks ----
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
-  ...jest.requireActual('@openchoreo/backstage-design-system'),
+jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   Card: ({ children, ...rest }: any) => (
     <div data-testid="ds-card" {...rest}>
       {children}
@@ -26,7 +26,7 @@ jest.mock('../BuildStatusChip', () => ({
 
 const mockUseBuildPermission = jest.fn();
 
-jest.mock('@openchoreo/backstage-plugin-react', () => ({
+jest.mock('@openriti/backstage-plugin-react', () => ({
   useBuildPermission: () => mockUseBuildPermission(),
   ForbiddenState: ({ message }: any) => (
     <div data-testid="forbidden-state">{message}</div>

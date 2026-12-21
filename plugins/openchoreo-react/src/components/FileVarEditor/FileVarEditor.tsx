@@ -17,13 +17,13 @@ import ExpandMoreIcon from '@material-ui/icons/ExpandMore';
 import LockIcon from '@material-ui/icons/Lock';
 import LockOpenIcon from '@material-ui/icons/LockOpen';
 import { Alert } from '@material-ui/lab';
-import type { FileVar } from '@openchoreo/backstage-plugin-common';
+import type { FileVar } from '@openriti/backstage-plugin-common';
 import {
   SecretSelector,
   EditRowActions,
   type SecretOption,
   darkTokens,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 
 const useStyles = makeStyles((theme: Theme) => ({
   container: {

@@ -2,7 +2,7 @@ import {
   CtdToTemplateConverter,
   ComponentType,
 } from './CtdToTemplateConverter';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 describe('CtdToTemplateConverter', () => {
   let converter: CtdToTemplateConverter;

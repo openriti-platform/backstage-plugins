@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': patch
+'@openriti/backstage-plugin-openriti-observability': patch
 ---
 
 Show Acknowledge and Resolve in the Actions column of the project incidents

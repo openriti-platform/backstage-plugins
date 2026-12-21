@@ -29,7 +29,7 @@ export const TIER_CONFIG_KEY: Record<number, string> = {
 
 /*
  * Base hues per tier, one set per palette type. Not sourced from any host
- * design system: this package has no `@openchoreo/*` dependencies so any
+ * design system: this package has no `@openriti/*` dependencies so any
  * Backstage portal can use it. The colours actually drawn are derived from
  * these against the theme's own surfaces (see `readableOn`).
  */

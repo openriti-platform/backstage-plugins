@@ -1,8 +1,8 @@
 import { Box, Chip, Typography } from '@material-ui/core';
 import { makeStyles } from '@material-ui/core/styles';
 import { EntityRefLink, useEntity } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
-import { Card } from '@openchoreo/backstage-design-system';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { Card } from '@openriti/backstage-design-system';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 import {
   EndpointBackendList,

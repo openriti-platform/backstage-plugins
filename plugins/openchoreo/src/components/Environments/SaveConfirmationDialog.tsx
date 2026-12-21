@@ -10,7 +10,7 @@ import {
 import {
   ChangesList,
   type ChangesSection,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { GroupedChanges } from './hooks/useOverrideChanges';
 
 interface SaveConfirmationDialogProps {

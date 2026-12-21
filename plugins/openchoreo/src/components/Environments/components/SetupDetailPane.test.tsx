@@ -7,7 +7,7 @@ import { EntityProvider } from '@backstage/plugin-catalog-react';
 import {
   createMockOpenChoreoClient,
   mockComponentEntity,
-} from '@openchoreo/test-utils';
+} from '@openriti/test-utils';
 import { openChoreoClientApiRef } from '../../../api/OpenChoreoClientApi';
 import { SetupDetailPane } from './SetupDetailPane';
 
@@ -83,8 +83,8 @@ jest.mock('../hooks/useReleases', () => ({
 }));
 
 let permissionOverride: any = null;
-jest.mock('@openchoreo/backstage-plugin-react', () => {
-  const actual = jest.requireActual('@openchoreo/backstage-plugin-react');
+jest.mock('@openriti/backstage-plugin-react', () => {
+  const actual = jest.requireActual('@openriti/backstage-plugin-react');
   return {
     ...actual,
     useConfigureAndDeployPermission: () =>

@@ -25,7 +25,7 @@ import {
   useReleaseLine,
   fetchReleaseLineResource,
   updateReleaseLineResource,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { useEntity, catalogApiRef } from '@backstage/plugin-catalog-react';
 import { openChoreoCiClientApiRef } from '../../api/OpenChoreoCiClientApi';
 import {
@@ -37,17 +37,17 @@ import {
   diffOverrides,
   mergeOverrides,
   type ReleaseLineResource,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import {
   VerticalTabNav,
   TabItemData,
   RjsfForm,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import {
   UnsavedChangesDialog,
   useChangeDetection,
   DetailPageLayout,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import { ChangesPreview } from './EditWorkflowConfigs/ChangesPreview';
 import {
   addTitlesToSchema,

@@ -8,7 +8,7 @@ import {
   deserializePendingAction,
   type PendingAction,
   useEntityPagePath,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export type EnvironmentView =
   | 'list'

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Button, Menu, MenuItem, Tooltip } from '@material-ui/core';
 import ArrowDropDownIcon from '@material-ui/icons/ArrowDropDown';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
-import { usePromoteToEnvPermission } from '@openchoreo/backstage-plugin-react';
+import { usePromoteToEnvPermission } from '@openriti/backstage-plugin-react';
 import {
   usePromotionAction,
   type PromotionTargetAction,

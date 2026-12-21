@@ -4,13 +4,13 @@ import { observabilityApiRef } from '../api/ObservabilityApi';
 import {
   calculateTimeRange,
   useOpenChoreoQuery,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   componentDefaultReleaseLine,
   useSelectedReleaseLine,
 } from './useSelectedReleaseLine';
 import { AlertSummary } from '../types';
-import { CHOREO_ANNOTATIONS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 
 export interface UseComponentAlertsOptions {
   environment: string;

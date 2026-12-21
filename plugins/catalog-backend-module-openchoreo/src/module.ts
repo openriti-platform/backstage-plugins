@@ -48,8 +48,8 @@ import {
   DatabaseAnnotationStore,
   applyAnnotationStoreMigrations,
 } from './service/AnnotationStore';
-import { openChoreoTokenServiceRef } from '@openchoreo/openchoreo-auth';
-import { matchesCatalogEntityCapability } from '@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy';
+import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
+import { matchesCatalogEntityCapability } from '@openriti/backstage-plugin-permission-backend-module-openriti-policy';
 import { eventsServiceRef } from '@backstage/plugin-events-node';
 import { OpenChoreoEventRouter } from './events/OpenChoreoEventRouter';
 

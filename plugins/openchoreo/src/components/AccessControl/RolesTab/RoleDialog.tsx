@@ -18,7 +18,7 @@ import {
   SCOPE_NAMESPACE,
   type BindingScope,
 } from '../constants';
-import { CHOREO_LABELS } from '@openchoreo/backstage-plugin-common';
+import { CHOREO_LABELS } from '@openriti/backstage-plugin-common';
 import { isForbiddenError, getErrorMessage } from '../../../utils/errorUtils';
 import { ActionSelectionDialog } from './ActionSelectionDialog';
 import {

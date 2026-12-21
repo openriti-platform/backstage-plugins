@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EmptyState } from '@backstage/core-components';
-import { PageLoader } from '@openchoreo/backstage-design-system';
+import { PageLoader } from '@openriti/backstage-design-system';
 import { Box } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { useAsyncEntity, useEntity } from '@backstage/plugin-catalog-react';
 import {
   ForbiddenState,
   MINI_ENV_NODE_HEIGHT,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 import {
   openChoreoClientApiRef,
   type EndpointEnvironment,

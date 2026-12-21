@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/openchoreo-auth",
+  "name": "@openriti/openriti-auth",
   "version": "1.4.0-m.3",
   "description": "Authentication service for OpenRiti API integration",
   "license": "Apache-2.0",

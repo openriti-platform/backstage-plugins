@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import {
   deepCompareObjects,
   type Change,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 // Re-export Change type for backward compatibility
 export type { Change };

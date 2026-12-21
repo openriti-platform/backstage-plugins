@@ -1,7 +1,7 @@
 ---
-'@openchoreo/backstage-plugin': minor
-'@openchoreo/backstage-plugin-backend': minor
-'@openchoreo/backstage-plugin-common': minor
+'@openriti/backstage-plugin': minor
+'@openriti/backstage-plugin-backend': minor
+'@openriti/backstage-plugin-common': minor
 ---
 
 Deploy and promote a component's Endpoints with the component.
@@ -35,4 +35,4 @@ The backend's `PUT /update-release-binding` takes an optional
 `sourceEnvironment` (a promotion) and adds an `endpoints` result to its
 response. `DELETE /delete-release-binding` now responds with
 `{ environments, endpoints }`. The rules are
-`planEndpointFollow` in `@openchoreo/backstage-plugin-common`.
+`planEndpointFollow` in `@openriti/backstage-plugin-common`.

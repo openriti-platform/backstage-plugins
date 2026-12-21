@@ -13,7 +13,7 @@ import FileCopyOutlinedIcon from '@material-ui/icons/FileCopyOutlined';
 import { useApi } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import type { Entity } from '@backstage/catalog-model';
-import { YamlViewer } from '@openchoreo/backstage-design-system';
+import { YamlViewer } from '@openriti/backstage-design-system';
 import YAML from 'yaml';
 import {
   openChoreoClientApiRef,

@@ -37,7 +37,7 @@ jobs:
       - name: Checkout the selection script
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
-          repository: openchoreo/openchoreo
+          repository: openriti-platform/openriti
           ref: main
           sparse-checkout: .github/scripts/trivy_scan_targets.py
           sparse-checkout-cone-mode: false
@@ -51,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          targets=$(gh release list --repo openchoreo/openchoreo --exclude-drafts --limit 200 --json tagName,publishedAt \
+          targets=$(gh release list --repo openriti-platform/openriti --exclude-drafts --limit 200 --json tagName,publishedAt \
             | python3 .github/scripts/trivy_scan_targets.py)
           jq . <<< "$targets"
           echo "targets=$targets" >> "$GITHUB_OUTPUT"

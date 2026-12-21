@@ -1,4 +1,4 @@
-import type { EndpointFollowResult } from '@openchoreo/backstage-plugin-common';
+import type { EndpointFollowResult } from '@openriti/backstage-plugin-common';
 import { endpointFollowMessage } from './endpointFollowMessage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useEntity } from '@backstage/plugin-catalog-react';
@@ -26,7 +26,7 @@ import {
   useReleaseBindingPermission,
   useEnvironmentReadPermission,
   usePortalAssistant,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 export interface EnvironmentsProps {
   /**

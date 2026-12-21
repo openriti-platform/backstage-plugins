@@ -33,7 +33,7 @@ import {
   useQueryParams,
   type ProjectEntry,
   type EntityNode,
-} from '@openchoreo/backstage-plugin-react';
+} from '@openriti/backstage-plugin-react';
 
 const useStyles = makeStyles(theme => ({
   content: {

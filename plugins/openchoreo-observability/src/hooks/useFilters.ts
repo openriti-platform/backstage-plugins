@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Filters } from '../types';
-import { Environment } from '@openchoreo/backstage-plugin-react';
+import { Environment } from '@openriti/backstage-plugin-react';
 
 const DEFAULT_TIME_RANGE = '10m';
 /**

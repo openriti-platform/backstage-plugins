@@ -3,8 +3,8 @@ import {
   createOpenChoreoApiClient,
   assertApiResponse,
   fetchAllPages,
-} from '@openchoreo/openchoreo-client-node';
-import type { DataPlaneResponse } from '@openchoreo/backstage-plugin-common';
+} from '@openriti/openriti-client-node';
+import type { DataPlaneResponse } from '@openriti/backstage-plugin-common';
 import { transformDataPlane } from '../transformers';
 
 /**

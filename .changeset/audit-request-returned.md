@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-plugin-openchoreo-observability': minor
+'@openriti/backstage-plugin-openriti-observability': minor
 ---
 
 Show the `request` and `returned` groups of a schema 1.1 audit record in the

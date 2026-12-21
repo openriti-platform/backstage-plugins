@@ -14,7 +14,7 @@ import {
   Card,
   RefreshOverlay,
   Skeleton,
-} from '@openchoreo/backstage-design-system';
+} from '@openriti/backstage-design-system';
 import { useDataplaneEnvironments } from './hooks';
 import { useDataplaneOverviewStyles } from './styles';
 import { shouldNavigateOnRowClick } from '../../utils/shouldNavigateOnRowClick';

@@ -10,7 +10,7 @@ import {
   EntityWarningStrip,
   ForeignCardsSection,
   OpenChoreoAboutCard,
-} from '@openchoreo/backstage-plugin';
+} from '@openriti/backstage-plugin';
 
 // Normalize title size across BUI cards (h3.bui-Text) and MUI cards
 // (MuiCardHeader-title-* — hashed in this app, matched via [class*=...]).

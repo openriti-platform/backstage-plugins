@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoEnvironmentReadPermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoEnvironmentReadPermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useEnvironmentReadPermission hook.

@@ -11,7 +11,7 @@
 import { useEffect } from 'react';
 import * as d3Zoom from 'd3-zoom';
 import * as d3Selection from 'd3-selection';
-import { DEPENDENCY_GRAPH_CUSTOM_ZOOM_ATTR } from '@openchoreo/backstage-plugin-react';
+import { DEPENDENCY_GRAPH_CUSTOM_ZOOM_ATTR } from '@openriti/backstage-plugin-react';
 
 type GraphTransform = { x: number; y: number; k: number };
 

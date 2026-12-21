@@ -37,7 +37,7 @@ const overviewWidget = HomePageWidgetBlueprint.make({
       'Project, component, deployment, environment, API and resource counts at a glance.',
     layout: defaultWidgetLayout,
     components: async () => {
-      const { OverviewWidget } = await import('@openchoreo/backstage-plugin');
+      const { OverviewWidget } = await import('@openriti/backstage-plugin');
       return { Content: () => <OverviewWidget disableCard /> };
     },
   },
@@ -52,7 +52,7 @@ const quickActionsWidget = HomePageWidgetBlueprint.make({
     layout: defaultWidgetLayout,
     components: async () => {
       const { QuickActionsSection } = await import(
-        '@openchoreo/backstage-plugin'
+        '@openriti/backstage-plugin'
       );
       return { Content: () => <QuickActionsSection hideTitle /> };
     },

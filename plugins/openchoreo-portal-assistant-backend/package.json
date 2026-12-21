@@ -1,5 +1,5 @@
 {
-  "name": "@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend",
+  "name": "@openriti/backstage-plugin-openriti-portal-assistant-backend",
   "version": "1.4.0-m.3",
   "license": "Apache-2.0",
   "private": true,
@@ -19,7 +19,7 @@
     "role": "backend-plugin",
     "pluginId": "openchoreo-portal-assistant-backend",
     "pluginPackages": [
-      "@openchoreo/backstage-plugin-openchoreo-portal-assistant-backend"
+      "@openriti/backstage-plugin-openriti-portal-assistant-backend"
     ]
   },
   "scripts": {

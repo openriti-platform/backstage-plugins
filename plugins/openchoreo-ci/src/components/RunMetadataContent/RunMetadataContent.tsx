@@ -15,7 +15,7 @@ import { useWorkflowRun } from '../../hooks';
 import {
   isTerminalStatus,
   type ModelsBuild,
-} from '@openchoreo/backstage-plugin-common';
+} from '@openriti/backstage-plugin-common';
 import { extractGitFieldValues } from '../../utils/schemaExtensions';
 import type { GitFieldMapping } from '../../utils/schemaExtensions';
 import { useStyles } from './styles';

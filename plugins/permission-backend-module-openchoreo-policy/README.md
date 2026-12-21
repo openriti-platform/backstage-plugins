@@ -1,4 +1,4 @@
-# @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy
+# @openriti/backstage-plugin-permission-backend-module-openriti-policy
 
 Backstage permission backend module that delegates authorization decisions to
 [OpenRiti](https://openriti.dev).
@@ -21,13 +21,13 @@ falling back to Backstage's own defaults; do it only deliberately.
 ## Installation
 
 ```bash
-yarn workspace backend add @openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy
+yarn workspace backend add @openriti/backstage-plugin-permission-backend-module-openriti-policy
 ```
 
 ```ts title="packages/backend/src/index.ts"
 backend.add(
   import(
-    '@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy'
+    '@openriti/backstage-plugin-permission-backend-module-openriti-policy'
   ),
 );
 ```

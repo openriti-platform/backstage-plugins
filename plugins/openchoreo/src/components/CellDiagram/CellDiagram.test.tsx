@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 // Import from the sub-path (not the barrel) so this suite — which mocks
 // @backstage/core-plugin-api — doesn't transitively load @backstage/test-utils'
 // TestApiProvider (which runs attachComponentData at import and would break).
-import { createQueryClientWrapper } from '@openchoreo/test-utils/src/queryClientBareWrapper';
+import { createQueryClientWrapper } from '@openriti/test-utils/src/queryClientBareWrapper';
 import { CellDiagram } from './CellDiagram';
 
 // useCellEnvironments is now backed by useOpenChoreoQuery, which needs a
@@ -37,7 +37,7 @@ jest.mock('@backstage/core-components', () => ({
   Progress: () => <div data-testid="progress">Loading...</div>,
 }));
 
-jest.mock('@openchoreo/cell-diagram', () => ({
+jest.mock('@openriti/cell-diagram', () => ({
   CellDiagram: ({ project, defaultDiagramLayer }: any) => (
     <div data-testid="cell-diagram-view" data-layer={defaultDiagramLayer}>
       {project?.id}
@@ -50,12 +50,12 @@ jest.mock('@openchoreo/cell-diagram', () => ({
   },
 }));
 
-jest.mock('@openchoreo/backstage-design-system', () => ({
+jest.mock('@openriti/backstage-design-system', () => ({
   useChoreoTokens: () => ({ mode: 'light' }),
   PageLoader: () => <div data-testid="page-loader" />,
 }));
 
-jest.mock('@openchoreo/backstage-plugin-react', () => {
+jest.mock('@openriti/backstage-plugin-react', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const React = require('react');
   // Keep the real caching wrapper (useCellEnvironments now calls
@@ -65,13 +65,13 @@ jest.mock('@openchoreo/backstage-plugin-react', () => {
   const { useOpenChoreoQuery } =
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     jest.requireActual(
-      '@openchoreo/backstage-plugin-react/src/hooks/useOpenChoreoQuery',
+      '@openriti/backstage-plugin-react/src/hooks/useOpenChoreoQuery',
     );
   // Same reasoning for the OpenRiti-scoped fetch API ref the hooks now use.
   const { openChoreoFetchApiRef } =
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     jest.requireActual(
-      '@openchoreo/backstage-plugin-react/src/api/openChoreoFetchApi',
+      '@openriti/backstage-plugin-react/src/api/openChoreoFetchApi',
     );
   // Each recompute advances "now" (mirroring the real calculateTimeRange,
   // which uses `new Date()`), so the Refresh button produces a new fetch key

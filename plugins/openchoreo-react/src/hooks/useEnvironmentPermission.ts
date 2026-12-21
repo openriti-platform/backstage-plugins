@@ -1,5 +1,5 @@
 import { usePermission } from '@backstage/plugin-permission-react';
-import { openchoreoEnvironmentCreatePermission } from '@openchoreo/backstage-plugin-common';
+import { openchoreoEnvironmentCreatePermission } from '@openriti/backstage-plugin-common';
 
 /**
  * Result of the useEnvironmentPermission hook.

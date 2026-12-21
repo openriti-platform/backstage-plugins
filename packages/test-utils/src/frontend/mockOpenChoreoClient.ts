@@ -8,8 +8,8 @@
  * @example
  * ```tsx
  * import { TestApiProvider } from '@backstage/test-utils';
- * import { openChoreoClientApiRef } from '@openchoreo/backstage-plugin';
- * import { createMockOpenChoreoClient } from '@openchoreo/test-utils';
+ * import { openChoreoClientApiRef } from '@openriti/backstage-plugin';
+ * import { createMockOpenChoreoClient } from '@openriti/test-utils';
  *
  * const mockClient = createMockOpenChoreoClient();
  * mockClient.getEnvironments.mockResolvedValue([...]);

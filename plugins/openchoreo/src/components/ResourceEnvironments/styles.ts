@@ -71,7 +71,7 @@ export const useResourceDeployFlowCanvasStyles = makeStyles(theme => ({
 /**
  * Compact `Set up` tile shown as the leftmost node on the deploy canvas.
  * Width/height come from MINI_SETUP_NODE_* constants in
- * @openchoreo/backstage-plugin-react so the dagre layout reserves the
+ * @openriti/backstage-plugin-react so the dagre layout reserves the
  * correct space.
  */
 export const useResourceSetupCardCompactStyles = makeStyles(theme => ({
@@ -135,7 +135,7 @@ export const useResourceSetupCardCompactStyles = makeStyles(theme => ({
  * DEPLOYED: relative-time row on bound envs.
  *
  * Width/height come from MINI_ENV_NODE_* in
- * @openchoreo/backstage-plugin-react so the dagre layout reserves the
+ * @openriti/backstage-plugin-react so the dagre layout reserves the
  * correct space.
  */
 export const useResourceMiniEnvironmentNodeStyles = makeStyles(theme => ({

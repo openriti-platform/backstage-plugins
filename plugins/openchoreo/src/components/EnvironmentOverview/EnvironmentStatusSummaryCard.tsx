@@ -8,7 +8,7 @@ import StorageIcon from '@material-ui/icons/Storage';
 import clsx from 'clsx';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Link } from '@backstage/core-components';
-import { Card, Skeleton } from '@openchoreo/backstage-design-system';
+import { Card, Skeleton } from '@openriti/backstage-design-system';
 import { useEnvironmentDeployedComponents } from './hooks';
 import { useEnvironmentOverviewStyles } from './styles';
 

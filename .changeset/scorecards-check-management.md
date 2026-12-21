@@ -1,5 +1,5 @@
 ---
-'@openchoreo/backstage-portal-app': minor
+'@openriti/backstage-portal-app': minor
 ---
 
 Add a Scorecards sidebar item, shown when the portal includes the Tech

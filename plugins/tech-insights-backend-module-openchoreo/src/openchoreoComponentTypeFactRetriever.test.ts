@@ -1,7 +1,7 @@
 import type { Entity } from '@backstage/catalog-model';
 import { mockServices } from '@backstage/backend-test-utils';
 import type { FactRetrieverContext } from '@backstage-community/plugin-tech-insights-node';
-import type { OpenChoreoTokenService } from '@openchoreo/openchoreo-auth';
+import type { OpenChoreoTokenService } from '@openriti/openriti-auth';
 import { createServiceClient } from './collectOpenChoreoFacts';
 import { createOpenChoreoComponentTypeFactRetriever } from './openchoreoComponentTypeFactRetriever';
 
