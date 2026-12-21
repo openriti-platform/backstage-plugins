@@ -148,9 +148,7 @@ describe('generateTemplate', () => {
     const app = await fs.readJson(
       joinPath(outputDir, 'packages/app/package.json'),
     );
-    expect(app.dependencies['@openriti/backstage-portal-app']).toBe(
-      cliVersion,
-    );
+    expect(app.dependencies['@openriti/backstage-portal-app']).toBe(cliVersion);
     for (const file of ['app-config.yaml', 'app-config.production.yaml']) {
       const config = await fs.readFile(joinPath(outputDir, file), 'utf8');
       expect({ file, discovery: /^ {2}packages: all$/m.test(config) }).toEqual({
@@ -209,17 +207,17 @@ describe('generateTemplate', () => {
         { strict: true },
       )(SAMPLE_CONTEXT),
     );
-    const openchoreo = Object.entries<string>(manifest.resolutions).filter(
+    const openriti = Object.entries<string>(manifest.resolutions).filter(
       ([name]) => name.startsWith('@openriti/'),
     );
     // The published packages depend on each other with `^` ranges; only
     // resolutions keep an older CLI from installing a newer release.
-    expect(Object.fromEntries(openchoreo)).toMatchObject({
+    expect(Object.fromEntries(openriti)).toMatchObject({
       '@openriti/backstage-portal-app': cliVersion,
       '@openriti/backstage-portal-backend': cliVersion,
       '@openriti/backstage-plugin-openriti-ci': cliVersion,
     });
-    for (const [name, range] of openchoreo) {
+    for (const [name, range] of openriti) {
       expect({ name, range }).toEqual({ name, range: cliVersion });
     }
     expect(Object.keys(manifest.resolutions)).not.toContain(

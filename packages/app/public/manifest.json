@@ -3,7 +3,7 @@
   "name": "OpenRiti Portal",
   "icons": [
     {
-      "src": "openchoreo-icon.svg",
+      "src": "openriti-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml"
     },

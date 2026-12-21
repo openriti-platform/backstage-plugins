@@ -289,7 +289,7 @@ export async function buildAppTask(appDir: string) {
         `  ${chalk.cyan(`cd ${appDir} && yarn install`)}`,
         '',
         'If the registry refused the request and it is a private registry, set',
-        'an npmAuthToken for the openchoreo scope in your user-level',
+        'an npmAuthToken for the openriti scope in your user-level',
         '~/.yarnrc.yml — never commit a registry token to the repo.',
       ].join('\n'),
     );

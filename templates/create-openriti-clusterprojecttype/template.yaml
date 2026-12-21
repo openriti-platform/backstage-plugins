@@ -5,11 +5,11 @@ metadata:
   title: ClusterProjectType
   description: Define a cluster-wide template for the shared infrastructure (cell namespace, network policies, quotas) provisioned for every project of this type.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ClusterProjectType
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ClusterProjectType Metadata
       required:
@@ -46,7 +46,7 @@ spec:
   steps:
     - id: create-openriti-clusterprojecttype
       name: Create OpenRiti ClusterProjectType
-      action: openchoreo:clusterprojecttype-definition:create
+      action: openriti:clusterprojecttype-definition:create
       input:
         yamlContent: ${{ parameters.yaml_definition }}
   output:

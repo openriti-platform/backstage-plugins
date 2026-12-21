@@ -92,7 +92,7 @@ describe('pickCatalogSeed', () => {
       request: {
         filter: {
           kind: 'component',
-          'metadata.annotations.openchoreo.io/project': 'foo',
+          'metadata.annotations.openriti.io/project': 'foo',
         } as Record<string, unknown>,
         offset: 0,
       },

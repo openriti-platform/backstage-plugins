@@ -1,0 +1,211 @@
+import { mockServices } from '@backstage/backend-test-utils';
+import { createOkResponse, createErrorResponse } from '@openriti/test-utils';
+import { ProjectInfoService } from './ProjectInfoService';
+
+// ---------------------------------------------------------------------------
+// Mock the client-node module
+// ---------------------------------------------------------------------------
+
+const mockGET = jest.fn();
+const mockDELETE = jest.fn();
+
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
+  createOpenRitiApiClient: jest.fn(() => ({
+    GET: mockGET,
+    DELETE: mockDELETE,
+  })),
+}));
+
+// ---------------------------------------------------------------------------
+// Fixtures
+// ---------------------------------------------------------------------------
+
+const baseMeta = {
+  name: 'my-project',
+  namespace: 'test-ns',
+  uid: '550e8400-e29b-41d4-a716-446655440000',
+  creationTimestamp: '2025-01-06T10:00:00Z',
+  labels: {},
+  annotations: {
+    'openriti.dev/display-name': 'My Project',
+    'openriti.dev/description': 'A test project',
+  },
+};
+
+const k8sProject = {
+  metadata: baseMeta,
+  spec: {
+    deploymentPipelineRef: {
+      kind: 'DeploymentPipeline' as const,
+      name: 'default-pipeline',
+    },
+  },
+  status: {
+    conditions: [
+      {
+        type: 'Ready',
+        status: 'True',
+        lastTransitionTime: '2025-01-06T10:00:05Z',
+        reason: 'Reconciled',
+        message: 'Resource is ready',
+      },
+    ],
+  },
+};
+
+const k8sPipeline = {
+  metadata: { ...baseMeta, name: 'default-pipeline' },
+  spec: {
+    promotionPaths: [
+      {
+        sourceEnvironmentRef: 'dev',
+        targetEnvironmentRefs: [{ name: 'staging' }],
+      },
+    ],
+  },
+  status: {
+    conditions: [
+      {
+        type: 'Ready',
+        status: 'True',
+        lastTransitionTime: '2025-01-06T10:00:05Z',
+        reason: 'Reconciled',
+        message: 'Resource is ready',
+      },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+const mockLogger = mockServices.logger.mock();
+
+function createService() {
+  return new ProjectInfoService(mockLogger, 'http://test:8080');
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+describe('ProjectInfoService', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe('fetchProjectDetails', () => {
+    it('calls new API endpoint and transforms response', async () => {
+      mockGET.mockResolvedValueOnce(createOkResponse(k8sProject));
+
+      const service = createService();
+      const result = await service.fetchProjectDetails(
+        'test-ns',
+        'my-project',
+        'token-123',
+      );
+
+      // Verify transformer was applied — legacy flat shape
+      expect(result.name).toBe('my-project');
+      expect(result.namespaceName).toBe('test-ns');
+      expect(result.uid).toBe('550e8400-e29b-41d4-a716-446655440000');
+      expect(result.displayName).toBe('My Project');
+      expect(result.description).toBe('A test project');
+      expect(result.deploymentPipeline).toBe('default-pipeline');
+      expect(result.status).toBe('Ready');
+    });
+
+    it('throws on API error', async () => {
+      mockGET.mockResolvedValueOnce(createErrorResponse());
+
+      const service = createService();
+      await expect(
+        service.fetchProjectDetails('test-ns', 'my-project', 'token-123'),
+      ).rejects.toThrow();
+    });
+  });
+
+  describe('fetchProjectDeploymentPipeline', () => {
+    it('fetches project then pipeline and transforms', async () => {
+      // First call: fetch project to get deploymentPipelineRef
+      mockGET.mockResolvedValueOnce(createOkResponse(k8sProject));
+      // Second call: fetch the pipeline by name
+      mockGET.mockResolvedValueOnce(createOkResponse(k8sPipeline));
+
+      const service = createService();
+      const result = await service.fetchProjectDeploymentPipeline(
+        'test-ns',
+        'my-project',
+        'token-123',
+      );
+
+      expect(result.name).toBe('default-pipeline');
+      expect(result.namespaceName).toBe('test-ns');
+      expect(result.promotionPaths).toHaveLength(1);
+      expect(result.promotionPaths![0].sourceEnvironmentRef).toBe('dev');
+      expect(mockGET).toHaveBeenCalledTimes(2);
+    });
+
+    it('throws a NotFoundError when project has no pipeline ref', async () => {
+      const noPipeline = {
+        ...k8sProject,
+        spec: { deploymentPipelineRef: undefined },
+      };
+      mockGET.mockResolvedValueOnce(createOkResponse(noPipeline));
+
+      const service = createService();
+      await expect(
+        service.fetchProjectDeploymentPipeline(
+          'test-ns',
+          'my-project',
+          'token-123',
+        ),
+      ).rejects.toMatchObject({
+        name: 'NotFoundError',
+        message: expect.stringContaining('no deployment pipeline reference'),
+      });
+    });
+
+    it('throws when pipeline fetch fails', async () => {
+      mockGET.mockResolvedValueOnce(createOkResponse(k8sProject));
+      mockGET.mockResolvedValueOnce(createErrorResponse());
+
+      const service = createService();
+      await expect(
+        service.fetchProjectDeploymentPipeline(
+          'test-ns',
+          'my-project',
+          'token-123',
+        ),
+      ).rejects.toThrow();
+    });
+  });
+
+  describe('deleteProject', () => {
+    it('calls new API DELETE endpoint', async () => {
+      mockDELETE.mockResolvedValueOnce({
+        error: undefined,
+        response: { ok: true, status: 200 },
+      });
+
+      const service = createService();
+      await service.deleteProject('test-ns', 'my-project', 'token-123');
+
+      expect(mockDELETE).toHaveBeenCalledTimes(1);
+    });
+
+    it('throws on API error', async () => {
+      mockDELETE.mockResolvedValueOnce({
+        error: { message: 'fail' },
+        response: { ok: false, status: 404, statusText: 'Not Found' },
+      });
+
+      const service = createService();
+      await expect(
+        service.deleteProject('test-ns', 'my-project', 'token-123'),
+      ).rejects.toThrow();
+    });
+  });
+});

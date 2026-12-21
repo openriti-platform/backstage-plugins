@@ -86,7 +86,7 @@ export const SearchKindDropdown = () => {
     }
   };
 
-  // Build grouped menu items matching ChoreoEntityKindPicker pattern
+  // Build grouped menu items matching RitiEntityKindPicker pattern
   const menuItems = useMemo(() => {
     const items: ReactNode[] = [];
 

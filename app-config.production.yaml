@@ -6,9 +6,9 @@ enableExperimentalRedirectFlow: ${OPENRITI_FEATURES_AUTH_REDIRECT_FLOW_ENABLED}
 app:
   title: OpenRiti Portal
   # Should be the same as backend.baseUrl when using the `app-backend` plugin.
-  # Environment variable is injected by Helm chart (see https://github.com/openchoreo/openchoreo install/helm/openchoreo/templates/backstage/deployment.yaml)
-  # For local k3d: http://openriti.localhost (set via https://github.com/openchoreo/openchoreo install/dev/openchoreo-values.yaml)
-  # For production: external ingress URL (set via https://github.com/openchoreo/openchoreo install/helm/openchoreo/values.yaml backstage.baseUrl)
+  # Environment variable is injected by Helm chart (see https://github.com/openriti-platform/openriti install/helm/openriti/templates/backstage/deployment.yaml)
+  # For local k3d: http://openriti.localhost (set via https://github.com/openriti-platform/openriti install/dev/openriti-values.yaml)
+  # For production: external ingress URL (set via https://github.com/openriti-platform/openriti install/helm/openriti/values.yaml backstage.baseUrl)
   baseUrl: ${BACKSTAGE_BASE_URL}
   # Frontend feature discovery. Must be set here as well as in app-config.yaml
   # — this file is the whole config at runtime (the image copies it over
@@ -31,7 +31,7 @@ app:
           - analysis: { title: Analysis, contentOrder: natural }
           - external: { title: External }
   # Suppress upstream cards that duplicate OC layouts + default themes so
-  # our openchoreo-* themes win the theme picker.
+  # our openriti-* themes win the theme picker.
   extensions:
     # Tab order of the Platform section. Extensions named here are ordered
     # ahead of the rest, in this order, so Overview stays the first tab —
@@ -39,7 +39,7 @@ app:
     # the order would depend on the `portalFeatures` order in the shell's
     # feature loader.
     - sub-page:platform-engineer-core/overview
-    - sub-page:openchoreo-observability/platform-logs
+    - sub-page:openriti-observability/platform-logs
     # Serve the composable home page at `/` and trim built-in home widgets.
     - page:home:
         config:
@@ -117,9 +117,9 @@ backend:
     # packages/backend/src/index.ts. Unset leaves the key out entirely, so the
     # default auth policy stays enforced whenever auth is enabled.
     dangerouslyDisableDefaultAuthPolicy: ${BACKSTAGE_DANGEROUSLY_DISABLE_DEFAULT_AUTH_POLICY}
-  # Environment variable is injected by Helm chart (see https://github.com/openchoreo/openchoreo install/helm/openchoreo/templates/backstage/deployment.yaml)
-  # For local k3d: http://openriti.localhost (set via https://github.com/openchoreo/openchoreo install/dev/openchoreo-values.yaml)
-  # For production: external ingress URL (set via https://github.com/openchoreo/openchoreo install/helm/openchoreo/values.yaml backstage.baseUrl)
+  # Environment variable is injected by Helm chart (see https://github.com/openriti-platform/openriti install/helm/openriti/templates/backstage/deployment.yaml)
+  # For local k3d: http://openriti.localhost (set via https://github.com/openriti-platform/openriti install/dev/openriti-values.yaml)
+  # For production: external ingress URL (set via https://github.com/openriti-platform/openriti install/helm/openriti/values.yaml backstage.baseUrl)
   baseUrl: ${BACKSTAGE_BASE_URL}
   listen:
     port: 7007
@@ -214,27 +214,27 @@ techInsights:
     githubSecretScanningFactRetriever:
       cadence: '0 */6 * * *'
       lifecycle: { timeToLive: { days: 3 } }
-    openchoreoComponentTypeFactRetriever:
+    openritiComponentTypeFactRetriever:
       cadence: '0 * * * *'
       lifecycle: { timeToLive: { days: 1 } }
-    openchoreoDeploymentFactRetriever:
+    openritiDeploymentFactRetriever:
       cadence: '*/15 * * * *'
       lifecycle: { timeToLive: { hours: 6 } }
-    openchoreoBuildFactRetriever:
+    openritiBuildFactRetriever:
       cadence: '*/30 * * * *'
       lifecycle: { timeToLive: { hours: 6 } }
-    openchoreoAlertingFactRetriever:
+    openritiAlertingFactRetriever:
       cadence: '*/30 * * * *'
       lifecycle: { timeToLive: { hours: 6 } }
   dynamicChecks:
     # Adds OpenRiti's starter checks, published, once per database. Edits,
     # unpublishing and deletion made afterwards are kept.
-    openchoreoStarterChecks: true
+    openritiStarterChecks: true
 
 auth:
   providers:
     # OpenRiti Auth - Works with any OAuth2/OIDC-compliant identity provider
-    # Environment variables are injected by Helm chart (see https://github.com/openchoreo/openchoreo install/helm/openchoreo/templates/backstage/deployment.yaml)
+    # Environment variables are injected by Helm chart (see https://github.com/openriti-platform/openriti install/helm/openriti/templates/backstage/deployment.yaml)
     #
     # Configuration modes:
     # 1. OIDC Discovery (preferred): Set metadataUrl to auto-discover endpoints
@@ -327,12 +327,12 @@ catalog:
         - allow: [Template]
 
 openriti:
-  # Environment variables are injected by Helm chart (see https://github.com/openchoreo/openchoreo install/helm/openchoreo/templates/backstage/deployment.yaml)
-  # OPENRITI_API_URL: defaults to internal K8s service URL or set via backstage.openchoreoApi.url
+  # Environment variables are injected by Helm chart (see https://github.com/openriti-platform/openriti install/helm/openriti/templates/backstage/deployment.yaml)
+  # OPENRITI_API_URL: defaults to internal K8s service URL or set via backstage.openritiApi.url
   baseUrl: ${OPENRITI_API_URL}
 
   # Authentication configuration
-  # User-initiated requests: Token forwarded from frontend (IDP access token via x-openchoreo-token header)
+  # User-initiated requests: Token forwarded from frontend (IDP access token via x-openriti-token header)
   # Background tasks (Catalog Provider): Uses a separate service client via client credentials below
   auth:
     # OAuth2 Client Credentials for background tasks (Catalog Entity Provider)
@@ -345,7 +345,7 @@ openriti:
 
   # Default owner for built-in Backstage entity kinds (Domain, System, Component, API)
   # Required by Backstage schema validation. Custom OpenRiti kinds don't use owner.
-  defaultOwner: 'openchoreo-users'
+  defaultOwner: 'openriti-users'
 
   # Periodic full-sync schedule. Acts as a safety net behind the
   # event-driven path; with the event-forwarder disabled, it is the
@@ -353,10 +353,10 @@ openriti:
   # Environment variable: OPENRITI_CATALOG_SYNC_FREQUENCY (seconds)
 
   # portal-template:strip-start
-  # Upstream URL the openchoreo-portal-assistant-backend plugin forwards
+  # Upstream URL the openriti-portal-assistant-backend plugin forwards
   # to (Portal Assistant). Env-var-gated: when OPENRITI_PORTAL_ASSISTANT_URL
   # is unset, Backstage substitutes the placeholder as undefined and the
-  # backend plugin self-disables (see plugin.ts — "disabled — openchoreo
+  # backend plugin self-disables (see plugin.ts — "disabled — openriti
   # .portalAssistantUrl is not set"), matching the thunder.token pattern.
   # Set the env var only when the assistant feature is enabled
   # (openriti.features.assistant.enabled = true) and the portal-assistant
@@ -388,9 +388,9 @@ openriti:
 
   # home:
   #   defaultLayout:
-  #     - { widget: OpenChoreoOverview, width: 6 }
-  #     - { widget: OpenChoreoQuickActions, width: 6 }
-  #     - { widget: OpenChoreoRecentDeployments, width: 12 }
+  #     - { widget: OpenRitiOverview, width: 6 }
+  #     - { widget: OpenRitiQuickActions, width: 6 }
+  #     - { widget: OpenRitiRecentDeployments, width: 12 }
 
   # Feature flags for enabling/disabling OpenRiti functionality
   # Environment variables: OPENRITI_FEATURES_WORKFLOWS_ENABLED, OPENRITI_FEATURES_OBSERVABILITY_ENABLED, OPENRITI_FEATURES_AUTH_ENABLED, OPENRITI_FEATURES_AUTHZ_ENABLED, OPENRITI_FEATURES_ASSISTANT_ENABLED, OPENRITI_FEATURES_COST_INSIGHTS_ENABLED
@@ -435,7 +435,7 @@ openriti:
       enabled: ${OPENRITI_FEATURES_COST_INSIGHTS_ENABLED}
 
 thunder:
-  # Environment variables are injected by Helm chart (see https://github.com/openchoreo/openchoreo install/helm/openchoreo/templates/backstage/deployment.yaml)
+  # Environment variables are injected by Helm chart (see https://github.com/openriti-platform/openriti install/helm/openriti/templates/backstage/deployment.yaml)
   # THUNDER_BASE_URL: set via backstage.thunder.baseUrl in Helm values (e.g., https://idp.example.com)
   # THUNDER_TOKEN: set via backstage.thunder.token in Helm values (optional, for API authentication)
   baseUrl: ${THUNDER_BASE_URL} # e.g., https://idp.example.com or http://sts.openriti.localhost

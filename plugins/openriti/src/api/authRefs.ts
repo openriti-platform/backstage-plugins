@@ -1,0 +1,19 @@
+import {
+  ApiRef,
+  BackstageIdentityApi,
+  createApiRef,
+  OAuthApi,
+  ProfileInfoApi,
+  SessionApi,
+} from '@backstage/core-plugin-api';
+
+/**
+ * API reference for OpenRiti authentication provider.
+ * Works with any OIDC-compliant identity provider configured in OpenRiti.
+ * Separated to avoid circular dependencies with form decorators.
+ */
+export const openRitiAuthApiRef: ApiRef<
+  OAuthApi & ProfileInfoApi & BackstageIdentityApi & SessionApi
+> = createApiRef({
+  id: 'auth.openriti-auth',
+});

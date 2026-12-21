@@ -1,0 +1,114 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+  fetchAllPages,
+} from '@openriti/openriti-client-node';
+import type { ClusterTraitResponse } from '@openriti/backstage-plugin-common';
+import {
+  getName,
+  getDisplayName,
+  getDescription,
+  getCreatedAt,
+} from '../transformers/common';
+import type { ApiListResponse, ApiSchemaResponse } from '../types';
+
+type ClusterTraitListResponse = ApiListResponse<ClusterTraitResponse>;
+
+export class ClusterTraitInfoService {
+  private logger: LoggerService;
+  private baseUrl: string;
+
+  constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+  }
+
+  async fetchClusterTraits(token?: string): Promise<ClusterTraitListResponse> {
+    this.logger.debug('Fetching cluster traits');
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const allTraits = await fetchAllPages(cursor =>
+        client
+          .GET('/api/v1/clustertraits', {
+            params: {
+              query: { limit: 100, cursor },
+            },
+          })
+          .then(res => {
+            assertApiResponse(res, 'fetch cluster traits');
+            return res.data;
+          }),
+      );
+
+      const items = allTraits.map(trait => ({
+        name: getName(trait) ?? '',
+        displayName: getDisplayName(trait),
+        description: getDescription(trait),
+        createdAt: getCreatedAt(trait) ?? '',
+      }));
+
+      this.logger.debug(`Successfully fetched ${items.length} cluster traits`);
+
+      return {
+        success: true,
+        data: {
+          items,
+          totalCount: items.length,
+        },
+      } as ClusterTraitListResponse;
+    } catch (error) {
+      this.logger.error(`Failed to fetch cluster traits: ${error}`);
+      throw error;
+    }
+  }
+
+  async fetchClusterTraitSchema(
+    clusterTraitName: string,
+    token?: string,
+  ): Promise<ApiSchemaResponse> {
+    this.logger.debug(`Fetching schema for cluster trait: ${clusterTraitName}`);
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET(
+        '/api/v1/clustertraits/{clusterTraitName}/schema',
+        {
+          params: {
+            path: { clusterTraitName },
+          },
+        },
+      );
+
+      assertApiResponse(
+        { data, error, response },
+        'fetch cluster trait schema',
+      );
+
+      this.logger.debug(
+        `Successfully fetched schema for cluster trait: ${clusterTraitName}`,
+      );
+
+      return {
+        success: true,
+        data: data,
+      } as ApiSchemaResponse;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch schema for cluster trait ${clusterTraitName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+}

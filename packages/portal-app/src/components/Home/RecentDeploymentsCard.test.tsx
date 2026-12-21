@@ -5,23 +5,23 @@ import { createApiRef } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { Entity } from '@backstage/catalog-model';
 
-const openChoreoClientApiRef = createApiRef<{
+const openRitiClientApiRef = createApiRef<{
   fetchEnvironmentInfo: (
     entity: Entity,
     releaseLine?: string,
   ) => Promise<unknown>;
-}>({ id: 'test.openchoreo.client' });
+}>({ id: 'test.openriti.client' });
 
 jest.mock('@openriti/backstage-plugin', () => ({
-  get openChoreoClientApiRef() {
-    return openChoreoClientApiRef;
+  get openRitiClientApiRef() {
+    return openRitiClientApiRef;
   },
 }));
 jest.mock('@openriti/backstage-plugin-react', () => ({
   getNodeColor: () => '#336699',
 }));
 jest.mock('@openriti/backstage-design-system', () => ({
-  useChoreoTokens: () => ({}),
+  useRitiTokens: () => ({}),
 }));
 jest.mock('@backstage/plugin-catalog-react', () => ({
   ...jest.requireActual('@backstage/plugin-catalog-react'),
@@ -50,7 +50,7 @@ function renderCard() {
     <TestApiProvider
       apis={[
         [catalogApiRef, { queryEntities }],
-        [openChoreoClientApiRef, { fetchEnvironmentInfo }],
+        [openRitiClientApiRef, { fetchEnvironmentInfo }],
       ]}
     >
       <RecentDeploymentsContent />
@@ -73,7 +73,7 @@ describe('RecentDeploymentsContent', () => {
         limit: 20,
         orderFields: [
           expect.objectContaining({
-            field: 'metadata.annotations.openchoreo.io/created-at',
+            field: 'metadata.annotations.openriti.io/created-at',
             order: 'desc',
           }),
         ],
@@ -129,7 +129,7 @@ describe('RecentDeploymentsContent', () => {
       metadata: {
         name: 'next',
         namespace: 'default',
-        annotations: { 'openchoreo.io/release-line': 'next' },
+        annotations: { 'openriti.io/release-line': 'next' },
       },
       spec: { component: 'component:default/checkout' },
     };

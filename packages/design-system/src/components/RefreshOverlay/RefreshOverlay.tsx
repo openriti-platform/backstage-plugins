@@ -44,7 +44,7 @@ const useStyles = makeStyles((theme: Theme) => ({
 export interface RefreshOverlayProps {
   /**
    * True while a background refresh runs with data already on screen — i.e.
-   * the `isRefetching` flag from `useOpenChoreoQuery`. When false, nothing
+   * the `isRefetching` flag from `useOpenRitiQuery`. When false, nothing
    * renders.
    */
   active: boolean;
@@ -66,7 +66,7 @@ export interface RefreshOverlayProps {
  *
  * @example
  * ```tsx
- * const { data, isRefetching } = useOpenChoreoQuery(...);
+ * const { data, isRefetching } = useOpenRitiQuery(...);
  * return (
  *   <Card style={{ position: 'relative' }}>
  *     <RefreshOverlay active={isRefetching} />

@@ -1,7 +1,7 @@
 import { CSSProperties } from 'react';
 import { makeStyles, Theme } from '@material-ui/core/styles';
 import { Box } from '@material-ui/core';
-import { useChoreoTokens } from '../../theme/useChoreoTokens';
+import { useRitiTokens } from '../../theme/useRitiTokens';
 
 /**
  * Shared shimmer keyframe so every placeholder animates identically. Colours
@@ -87,7 +87,7 @@ export const Skeleton = ({
   'data-testid': dataTestId = 'skeleton',
 }: SkeletonProps) => {
   const classes = useStyles();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   // base → mid → base only (drops the bright highlight stop) to keep the sweep
   // subtle.
   const [base, mid] = tokens.graph.skeletonStops;

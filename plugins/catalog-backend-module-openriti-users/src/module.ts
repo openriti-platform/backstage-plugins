@@ -1,0 +1,57 @@
+import {
+  coreServices,
+  createBackendModule,
+} from '@backstage/backend-plugin-api';
+import { catalogProcessingExtensionPoint } from '@backstage/plugin-catalog-node';
+import { ThunderUserGroupEntityProvider } from './provider/ThunderUserGroupEntityProvider';
+
+export const catalogModuleOpenritiUsers = createBackendModule({
+  pluginId: 'catalog',
+  moduleId: 'openriti-users',
+  register(reg) {
+    reg.registerInit({
+      deps: {
+        catalog: catalogProcessingExtensionPoint,
+        config: coreServices.rootConfig,
+        logger: coreServices.logger,
+        scheduler: coreServices.scheduler,
+      },
+      async init({ catalog, config, logger, scheduler }) {
+        // Check if thunder is configured - skip if using a different IDP
+        const thunderBaseUrl = config.getOptionalString('thunder.baseUrl');
+        if (!thunderBaseUrl) {
+          logger.info(
+            'Thunder IDP not configured (thunder.baseUrl missing) - skipping user/group sync',
+          );
+          return;
+        }
+
+        // Read schedule configuration from app-config.yaml
+        const thunderConfig = config.getOptionalConfig('thunder');
+        const frequency =
+          thunderConfig?.getOptionalNumber('schedule.frequency') ?? 600; // Default: 10 minutes
+        const timeout =
+          thunderConfig?.getOptionalNumber('schedule.timeout') ?? 300; // Default: 5 minutes
+
+        // Create a scheduled task runner
+        const taskRunner = scheduler.createScheduledTaskRunner({
+          frequency: { seconds: frequency },
+          timeout: { seconds: timeout },
+        });
+
+        // Create and register the Thunder User & Group Entity Provider
+        const provider = new ThunderUserGroupEntityProvider(
+          taskRunner,
+          logger,
+          config,
+        );
+
+        catalog.addEntityProvider(provider);
+
+        logger.info(
+          'Thunder User & Group Entity Provider registered successfully',
+        );
+      },
+    });
+  },
+});

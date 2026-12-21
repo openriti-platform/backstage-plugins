@@ -13,8 +13,8 @@ import { CustomCatalogPage } from './CustomCatalogPage';
 jest.mock('./CatalogCardList', () => ({
   CatalogCardList: () => <div data-testid="card-list" />,
 }));
-jest.mock('./ChoreoEntityKindPicker', () => ({
-  ChoreoEntityKindPicker: () => <div data-testid="kind-picker" />,
+jest.mock('./RitiEntityKindPicker', () => ({
+  RitiEntityKindPicker: () => <div data-testid="kind-picker" />,
 }));
 jest.mock('./ContextAwareCreateButton', () => ({
   ContextAwareCreateButton: () => <div data-testid="create-button" />,

@@ -10,7 +10,7 @@ import {
 import { useTranslationRef } from '@backstage/frontend-plugin-api';
 import { catalogTranslationRef } from '@backstage/plugin-catalog/alpha';
 import { EntityListProvider } from '@backstage/plugin-catalog-react';
-import { ChoreoEntityKindPicker } from './ChoreoEntityKindPicker';
+import { RitiEntityKindPicker } from './RitiEntityKindPicker';
 import { StarredFilter } from './CustomPersonalFilters';
 import { CatalogCardList } from './CatalogCardList';
 import { ContextAwareCreateButton } from './ContextAwareCreateButton';
@@ -56,7 +56,7 @@ export const CustomCatalogPage = ({
               <Box className={classes.filterSection}>
                 <Grid container spacing={2} alignItems="center">
                   <Grid item sm={12} md={4} lg={3}>
-                    <ChoreoEntityKindPicker initialFilter={initialKind} />
+                    <RitiEntityKindPicker initialFilter={initialKind} />
                   </Grid>
                 </Grid>
               </Box>
@@ -71,7 +71,7 @@ export const CustomCatalogPage = ({
                 <Box className={classes.filterDrawerContent}>
                   <Box className={classes.filterGrid}>
                     <Box className={classes.filterItem}>
-                      <ChoreoEntityKindPicker initialFilter={initialKind} />
+                      <RitiEntityKindPicker initialFilter={initialKind} />
                     </Box>
                     <Box className={classes.filterItem}>
                       <StarredFilter />

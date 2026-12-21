@@ -33,7 +33,7 @@ backend.start();
 
 `portalBackendFeatures` includes the root router because the bundled
 OpenRiti permission policy needs its IDP-token middleware — without it,
-`openchoreo.*` authorization silently fails closed. Adding a second
+`openriti.*` authorization silently fails closed. Adding a second
 root-router factory next to the bundle fails startup with
 `Duplicate service implementations provided for core.rootHttpRouter`.
 

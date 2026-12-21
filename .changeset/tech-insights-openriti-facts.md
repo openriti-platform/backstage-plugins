@@ -1,0 +1,7 @@
+---
+'@openriti/backstage-plugin-tech-insights-backend-module-openriti': minor
+---
+
+Add a Tech Insights fact retriever for OpenRiti component types and cluster
+component types. It reports what each one allows, such as traits and workflows,
+and how its templates run containers, such as whether they set resource limits.

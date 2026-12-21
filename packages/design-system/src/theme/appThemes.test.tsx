@@ -3,14 +3,14 @@ import { useTheme } from '@material-ui/core/styles';
 import { configApiRef } from '@backstage/core-plugin-api';
 import { TestApiProvider, mockApis } from '@backstage/test-utils';
 import { darkTokens } from './tokens';
-import { useChoreoTokens } from './useChoreoTokens';
+import { useRitiTokens } from './useRitiTokens';
 import { appThemes } from './appThemes';
 
 // Probes the two token paths a brand color must reach: the MUI palette
-// (via UnifiedThemeProvider) and the extended tokens (via useChoreoTokens).
+// (via UnifiedThemeProvider) and the extended tokens (via useRitiTokens).
 function Probe() {
   const theme = useTheme();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   return (
     <>
       <span data-testid="palette-primary">{theme.palette.primary.main}</span>
@@ -20,7 +20,7 @@ function Probe() {
 }
 
 function renderThemeProvider(
-  themeId: 'openchoreo-light' | 'openchoreo-dark',
+  themeId: 'openriti-light' | 'openriti-dark',
   config: ReturnType<typeof mockApis.config>,
 ) {
   const entry = appThemes.find(t => t.id === themeId)!;
@@ -39,7 +39,7 @@ describe('appThemes', () => {
     // This also proves the config API is readable inside a theme Provider —
     // the load-bearing assumption of config-driven branding.
     renderThemeProvider(
-      'openchoreo-light',
+      'openriti-light',
       mockApis.config({
         data: {
           app: {
@@ -55,7 +55,7 @@ describe('appThemes', () => {
   it('applies the dark brand primary when the dark theme renders', () => {
     // Distinct per-mode colors prove mode selection, not just plumbing.
     renderThemeProvider(
-      'openchoreo-dark',
+      'openriti-dark',
       mockApis.config({
         data: {
           app: {
@@ -77,7 +77,7 @@ describe('appThemes', () => {
   // page background reads from. Without this bridge an app gets a grey page
   // under the dark theme.
   it('writes the dark surface into the BUI page-background variable', () => {
-    renderThemeProvider('openchoreo-dark', mockApis.config({ data: {} }));
+    renderThemeProvider('openriti-dark', mockApis.config({ data: {} }));
     expect(document.body.style.getPropertyValue('--bui-bg-app')).toBe(
       darkTokens.surface.default,
     );
@@ -87,12 +87,12 @@ describe('appThemes', () => {
   });
 
   it('leaves the BUI page background alone in light mode', () => {
-    renderThemeProvider('openchoreo-light', mockApis.config({ data: {} }));
+    renderThemeProvider('openriti-light', mockApis.config({ data: {} }));
     expect(document.body.style.getPropertyValue('--bui-bg-app')).toBe('');
   });
 
   it('serves the stock theme when no branding is configured', () => {
-    renderThemeProvider('openchoreo-light', mockApis.config({ data: {} }));
+    renderThemeProvider('openriti-light', mockApis.config({ data: {} }));
     expect(screen.getByTestId('palette-primary').textContent).toBe('#5568c4');
     expect(screen.getByTestId('graph-edge').textContent).toBe('#5568c4');
   });

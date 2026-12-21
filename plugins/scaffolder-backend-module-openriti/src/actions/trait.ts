@@ -1,0 +1,186 @@
+import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+} from '@openriti/openriti-client-node';
+import { Config } from '@backstage/config';
+import YAML from 'yaml';
+import {
+  type ImmediateCatalogService,
+  translateTraitToEntity,
+} from '@openriti/backstage-plugin-catalog-backend-module';
+
+export const createTraitDefinitionAction = (
+  config: Config,
+  immediateCatalog: ImmediateCatalogService,
+) => {
+  return createTemplateAction({
+    id: 'openriti:trait-definition:create',
+    description: 'Create OpenRiti Trait',
+    schema: {
+      input: {
+        namespaceName: z =>
+          z.string({
+            description: 'The name of the namespace to create the Trait in',
+          }),
+        yamlContent: z =>
+          z.string({
+            description: 'The YAML content of the Trait definition',
+          }),
+      },
+      output: {
+        traitName: z =>
+          z.string({ description: 'The name of the created Trait' }),
+        namespaceName: z =>
+          z.string({
+            description: 'The namespace where the Trait was created',
+          }),
+        entityRef: z =>
+          z.string({
+            description: 'Entity reference for the created Trait',
+          }),
+      },
+    },
+    async handler(ctx) {
+      ctx.logger.debug(
+        `Creating Trait with parameters: ${JSON.stringify(ctx.input)}`,
+      );
+
+      // Extract namespace name from domain format (e.g., "domain:default/my-namespace" -> "my-namespace")
+      const extractNamespaceName = (fullNamespaceName: string): string => {
+        const parts = fullNamespaceName.split('/');
+        return parts[parts.length - 1];
+      };
+
+      const namespaceName = extractNamespaceName(ctx.input.namespaceName);
+      ctx.logger.debug(
+        `Extracted namespace name: ${namespaceName} from ${ctx.input.namespaceName}`,
+      );
+
+      // Parse and validate YAML content
+      let resourceObj: Record<string, unknown>;
+      try {
+        resourceObj = YAML.parse(ctx.input.yamlContent);
+      } catch (parseError) {
+        throw new Error(`Invalid YAML content: ${parseError}`);
+      }
+
+      if (!resourceObj || typeof resourceObj !== 'object') {
+        throw new Error('YAML content must be a valid object');
+      }
+
+      // Validate required fields
+      if (resourceObj.kind !== 'Trait') {
+        throw new Error(`Kind must be Trait, got: ${resourceObj.kind}`);
+      }
+
+      if (!resourceObj.apiVersion) {
+        throw new Error('apiVersion is required in the YAML content');
+      }
+
+      // Get the base URL from configuration
+      const baseUrl = config.getString('openriti.baseUrl');
+
+      // Check if authorization is enabled (defaults to true)
+      const authzEnabled =
+        config.getOptionalBoolean('openriti.features.auth.enabled') ?? true;
+
+      // Get user token from secrets (injected by form decorator) when authz is enabled
+      const token = authzEnabled ? ctx.secrets?.OPENRITI_USER_TOKEN : undefined;
+
+      if (authzEnabled && !token) {
+        throw new Error(
+          'User authentication token not available. Ensure you are logged in.',
+        );
+      }
+
+      if (token) {
+        ctx.logger.debug('Using user token from secrets for OpenRiti API');
+      } else {
+        ctx.logger.debug(
+          'Authorization disabled - calling OpenRiti API without auth',
+        );
+      }
+
+      const client = createOpenRitiApiClient({
+        baseUrl,
+        token,
+        logger: ctx.logger,
+      });
+
+      try {
+        const { data, error, response } = await client.POST(
+          '/api/v1/namespaces/{namespaceName}/traits',
+          {
+            params: {
+              path: { namespaceName },
+            },
+            body: resourceObj as any,
+          },
+        );
+
+        assertApiResponse({ data, error, response }, 'create Trait');
+
+        const resultData = data as Record<string, unknown>;
+        const metadata = resultData.metadata as
+          | Record<string, unknown>
+          | undefined;
+        const resultName = (metadata?.name as string) || '';
+
+        ctx.logger.debug(
+          `Trait created successfully: ${JSON.stringify(resultData)}`,
+        );
+
+        // Immediately insert the Trait into the catalog
+        try {
+          ctx.logger.info(
+            `Inserting Trait '${resultName}' into catalog immediately...`,
+          );
+
+          // Extract metadata from the parsed YAML
+          const yamlMetadata = resourceObj.metadata as
+            | Record<string, unknown>
+            | undefined;
+          const annotations = (yamlMetadata?.annotations || {}) as Record<
+            string,
+            string
+          >;
+
+          const entity = translateTraitToEntity(
+            {
+              name: resultName || (yamlMetadata?.name as string),
+              displayName: annotations['openriti.dev/display-name'],
+              description: annotations['openriti.dev/description'],
+              createdAt: new Date().toISOString(),
+            },
+            namespaceName,
+            {
+              locationKey: 'provider:OpenRitiEntityProvider',
+            },
+          );
+
+          await immediateCatalog.insertEntity(entity);
+
+          ctx.logger.info(
+            `Trait '${resultName}' successfully added to catalog`,
+          );
+        } catch (catalogError) {
+          ctx.logger.error(
+            `Failed to immediately add Trait to catalog: ${catalogError}. ` +
+              `Trait will be visible after the next scheduled catalog sync.`,
+          );
+        }
+
+        // Set outputs for the scaffolder
+        ctx.output('traitName', resultName);
+        ctx.output('namespaceName', namespaceName);
+        ctx.output('entityRef', `traittype:${namespaceName}/${resultName}`);
+      } catch (err) {
+        ctx.logger.error(`Error creating Trait: ${err}`);
+        throw err instanceof Error
+          ? err
+          : new Error(`Failed to create Trait: ${String(err)}`);
+      }
+    },
+  });
+};

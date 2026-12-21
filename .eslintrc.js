@@ -6,7 +6,7 @@ const colorLiteralRules = [
     selector:
       'Literal[value=/#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?(?:[0-9a-fA-F]{2})?(?!\\w)/]',
     message:
-      'Use theme tokens (useChoreoTokens / theme.palette / lightTokens / darkTokens) instead of hardcoded hex colors. Add a token in packages/design-system/src/theme/tokens.ts if needed.',
+      'Use theme tokens (useRitiTokens / theme.palette / lightTokens / darkTokens) instead of hardcoded hex colors. Add a token in packages/design-system/src/theme/tokens.ts if needed.',
   },
   {
     selector: 'Literal[value=/\\brgba?\\s*\\(/]',
@@ -16,7 +16,7 @@ const colorLiteralRules = [
   {
     selector: 'Literal[value=/(linear|radial)-gradient\\s*\\(.*#[0-9a-fA-F]/]',
     message:
-      'Gradients with literal hex stops belong in tokens.gradient.* — reference them via useChoreoTokens instead.',
+      'Gradients with literal hex stops belong in tokens.gradient.* — reference them via useRitiTokens instead.',
   },
 ];
 
@@ -30,7 +30,7 @@ module.exports = {
         'packages/design-system/src/theme/tokens.ts',
         // Factory translates tokens into MUI overrides; a few !important
         // template strings reference token vars inline and may trip the RegExp.
-        'packages/design-system/src/theme/buildOpenChoreoTheme.ts',
+        'packages/design-system/src/theme/buildOpenRitiTheme.ts',
         // Brand SVG icon with baked-in brand colors.
         'packages/design-system/src/icons/**',
         // Generated code must not be hand-edited.

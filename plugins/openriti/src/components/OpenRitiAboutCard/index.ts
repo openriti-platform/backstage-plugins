@@ -1,0 +1,1 @@
+export { OpenRitiAboutCard } from './OpenRitiAboutCard';

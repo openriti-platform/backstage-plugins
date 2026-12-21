@@ -20,8 +20,8 @@ another line moves the Endpoint to its component, and one on another component
 moves it to the project.
 
 Endpoint entities keep each backend's `releaseLine`, and carry the owning line
-in the `openchoreo.io/endpoint-owner-release-line` annotation.
+in the `openriti.io/endpoint-owner-release-line` annotation.
 
-The OpenChoreo API client is synced to openchoreo `main`, which adds
+The OpenRiti API client is synced to openriti `main`, which adds
 `backendRefs[].component.releaseLine` and `spec.owner.releaseLineName` to
 Endpoints.

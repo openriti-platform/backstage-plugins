@@ -12,10 +12,10 @@ const queryProvider = PluginWrapperBlueprint.make({
   params: defineParams =>
     defineParams({
       loader: async () => {
-        const { OpenChoreoQueryProvider } = await import(
+        const { OpenRitiQueryProvider } = await import(
           '@openriti/backstage-plugin-react'
         );
-        return { component: OpenChoreoQueryProvider };
+        return { component: OpenRitiQueryProvider };
       },
     }),
 });
@@ -37,7 +37,7 @@ const visitListenerElement = AppRootElementBlueprint.make({
 // The home page itself is provided by `@backstage/plugin-home` (`page:home`);
 // our custom layout and widgets are contributed from `./components/Home`.
 export const portalAppPlugin = createFrontendPlugin({
-  pluginId: 'openchoreo-portal-app',
+  pluginId: 'openriti-portal-app',
   extensions: [
     queryProvider,
     dependencyGraphZoomOverridesElement,

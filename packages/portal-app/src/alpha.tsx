@@ -28,13 +28,13 @@ import { portalAppPlugin } from './portalPlugin';
 import { homeModule } from './components/Home';
 
 import { techDocsReportIssueAddonModule } from '@backstage/plugin-techdocs-module-addons-contrib/alpha';
-import openchoreoPluginAlpha, {
-  openChoreoAppModule,
-  openChoreoEntityPageOverride,
+import openritiPluginAlpha, {
+  openRitiAppModule,
+  openRitiEntityPageOverride,
 } from '@openriti/backstage-plugin/alpha';
-import openchoreoCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
-import openchoreoWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
+import openritiCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openritiObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openritiWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
 import platformEngineerCorePluginAlpha from '@openriti/backstage-plugin-platform-engineer-core/alpha';
 
 import {
@@ -69,9 +69,9 @@ const legacyIdPlugin = (plugin: unknown) => plugin as FrontendFeature;
  *
  * 1. API-carrying modules come first, so the plugin-scoped `withOverrides`
  *    further down win by last-write-wins.
- * 2. `openchoreoCiPluginAlpha` before `openchoreoPluginAlpha`, so Build (CI)
+ * 2. `openritiCiPluginAlpha` before `openritiPluginAlpha`, so Build (CI)
  *    shows before Deploy (base) inside the `deployment` tab group.
- * 3. `platformEngineerCorePluginAlpha` before `openchoreoObservabilityPluginAlpha`,
+ * 3. `platformEngineerCorePluginAlpha` before `openritiObservabilityPluginAlpha`,
  *    so the Platform section's Overview tab is collected before the Logs tab —
  *    it is also where `/platform-overview` redirects to. `app-config.yaml` pins
  *    this pair explicitly under `app.extensions` as well, which is what makes it
@@ -83,12 +83,12 @@ export const portalFeatures: (FrontendFeature | FrontendFeatureLoader)[] = [
   // Ships OC fetch/permission overrides on pluginId 'app' so they
   // replace Backstage's default core.fetch / plugin.permission.api.
   //
-  // Not redundant with `openchoreoPluginAlpha` below, which is a loader that
+  // Not redundant with `openritiPluginAlpha` below, which is a loader that
   // yields this same module: resolution does not de-duplicate, and the app
   // de-duplicates on *first* insertion — so this explicit early slot is what
   // keeps these overrides ahead of the `withOverrides` plugins that follow.
   // Dropping it moves them to the bottom of the list. Pinned by alpha.test.ts.
-  openChoreoAppModule,
+  openRitiAppModule,
   customAppModule,
   upstreamScaffolderPluginAlpha,
   catalogGraphPluginAlpha,
@@ -104,25 +104,25 @@ export const portalFeatures: (FrontendFeature | FrontendFeatureLoader)[] = [
   userSettingsPluginAlpha,
   techDocsReportIssueAddonModule,
   // Constraint 2 — see above.
-  openchoreoCiPluginAlpha,
-  openchoreoPluginAlpha,
+  openritiCiPluginAlpha,
+  openritiPluginAlpha,
   // Constraint 3 — see above.
   platformEngineerCorePluginAlpha,
-  openchoreoObservabilityPluginAlpha,
-  openchoreoWorkflowsPluginAlpha,
+  openritiObservabilityPluginAlpha,
+  openritiWorkflowsPluginAlpha,
   // Home plugin provides `page:home`; our module contributes the custom
   // layout and widgets, and app-config points `page:home` at `/`.
   homePluginAlpha,
   homeModule,
   portalAppPlugin,
-  // Mounts OpenChoreoEntityLayout as the page:catalog/entity chrome.
-  openChoreoEntityPageOverride,
+  // Mounts OpenRitiEntityLayout as the page:catalog/entity chrome.
+  openRitiEntityPageOverride,
 ];
 
 /**
  * The whole OpenRiti Portal shell as a single discoverable feature.
  *
- * `openchoreoPluginAlpha` is itself a feature loader, so this nests one level —
+ * `openritiPluginAlpha` is itself a feature loader, so this nests one level —
  * well inside Backstage's recursion limit of 5.
  */
 export default createFrontendFeatureLoader({

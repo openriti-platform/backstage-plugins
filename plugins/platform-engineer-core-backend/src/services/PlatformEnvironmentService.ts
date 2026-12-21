@@ -1,6 +1,6 @@
 import { LoggerService } from '@backstage/backend-plugin-api';
 import {
-  createOpenChoreoApiClient,
+  createOpenRitiApiClient,
   assertApiResponse,
   fetchAllPages,
   getName,
@@ -9,7 +9,7 @@ import {
   getDescription,
   getCreatedAt,
   isReady,
-  type OpenChoreoComponents,
+  type OpenRitiComponents,
 } from '@openriti/openriti-client-node';
 
 import {
@@ -19,9 +19,9 @@ import {
   DataPlaneWithEnvironments,
 } from '../types';
 
-type NewEnvironment = OpenChoreoComponents['schemas']['Environment'];
-type NewDataPlane = OpenChoreoComponents['schemas']['DataPlane'];
-type NewReleaseBinding = OpenChoreoComponents['schemas']['ReleaseBinding'];
+type NewEnvironment = OpenRitiComponents['schemas']['Environment'];
+type NewDataPlane = OpenRitiComponents['schemas']['DataPlane'];
+type NewReleaseBinding = OpenRitiComponents['schemas']['ReleaseBinding'];
 
 /**
  * Service for managing platform-wide environment information.
@@ -89,7 +89,7 @@ export class PlatformEnvironmentInfoService
         `Starting environment fetch for namespace: ${namespaceName}`,
       );
 
-      const client = createOpenChoreoApiClient({
+      const client = createOpenRitiApiClient({
         baseUrl: this.baseUrl,
         token: userToken,
         logger: this.logger,
@@ -180,7 +180,7 @@ export class PlatformEnvironmentInfoService
         `Starting dataplane fetch for namespace: ${namespaceName}`,
       );
 
-      const client = createOpenChoreoApiClient({
+      const client = createOpenRitiApiClient({
         baseUrl: this.baseUrl,
         token: userToken,
         logger: this.logger,
@@ -345,7 +345,7 @@ export class PlatformEnvironmentInfoService
         `Starting component counts fetch for ${components.length} components`,
       );
 
-      const client = createOpenChoreoApiClient({
+      const client = createOpenRitiApiClient({
         baseUrl: this.baseUrl,
         token: userToken,
         logger: this.logger,
@@ -434,7 +434,7 @@ export class PlatformEnvironmentInfoService
         `Starting distinct deployed components count for ${components.length} components`,
       );
 
-      const client = createOpenChoreoApiClient({
+      const client = createOpenRitiApiClient({
         baseUrl: this.baseUrl,
         token: userToken,
         logger: this.logger,
@@ -516,7 +516,7 @@ export class PlatformEnvironmentInfoService
         `Starting healthy workload count for ${components.length} components`,
       );
 
-      const client = createOpenChoreoApiClient({
+      const client = createOpenRitiApiClient({
         baseUrl: this.baseUrl,
         token: userToken,
         logger: this.logger,
@@ -591,7 +591,7 @@ export class PlatformEnvironmentInfoService
    * Fetches the list of namespace names from the OpenRiti API.
    */
   private async fetchNamespaceNames(userToken?: string): Promise<string[]> {
-    const client = createOpenChoreoApiClient({
+    const client = createOpenRitiApiClient({
       baseUrl: this.baseUrl,
       token: userToken,
       logger: this.logger,

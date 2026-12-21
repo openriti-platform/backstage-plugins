@@ -10,7 +10,7 @@ import {
   getDefaultNodeColor,
   KIND_FULL_LABELS,
 } from '@openriti/backstage-plugin-react';
-import { useChoreoTokens } from '@openriti/backstage-design-system';
+import { useRitiTokens } from '@openriti/backstage-design-system';
 import {
   List,
   ListItem,
@@ -175,7 +175,7 @@ function resolveVisit(
 const VisitItem = ({ visit }: { visit: Visit }) => {
   const classes = useStyles();
   const app = useApp();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   const { chipLabel, chipColor, Icon, name } = resolveVisit(
     visit,
     tokens,

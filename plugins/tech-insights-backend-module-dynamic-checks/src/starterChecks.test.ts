@@ -18,17 +18,17 @@ import {
   type TechInsightJsonRuleCheck,
 } from '@backstage-community/plugin-tech-insights-backend-module-jsonfc';
 import githubFacts from '@openriti/backstage-plugin-tech-insights-backend-module-github';
-import openChoreoFacts from '@openriti/backstage-plugin-tech-insights-backend-module-openriti';
+import openRitiFacts from '@openriti/backstage-plugin-tech-insights-backend-module-openriti';
 import {
-  OpenChoreoTokenService,
-  openChoreoTokenServiceRef,
+  OpenRitiTokenService,
+  openRitiTokenServiceRef,
 } from '@openriti/openriti-auth';
 import { DynamicCheckRegistry } from './DynamicCheckRegistry';
 import {
   EvaluableCheckRegistry,
   StaticCheckRegistry,
 } from './EvaluableCheckRegistry';
-import { seedOpenChoreoStarterChecks } from './starterChecks';
+import { seedOpenRitiStarterChecks } from './starterChecks';
 import { CheckValidator } from './validation';
 
 jest.setTimeout(60_000);
@@ -63,11 +63,11 @@ async function retrieverSchemas() {
     ],
     features: [
       githubFacts,
-      openChoreoFacts,
+      openRitiFacts,
       createServiceFactory({
-        service: openChoreoTokenServiceRef,
+        service: openRitiTokenServiceRef,
         deps: {},
-        factory: () => ({} as OpenChoreoTokenService),
+        factory: () => ({} as OpenRitiTokenService),
       }),
     ],
   });
@@ -78,37 +78,37 @@ async function retrieverSchemas() {
   }));
 }
 
-const SAMPLE_ID = 'openchoreo-starter-image-pinned';
-const SECRETS_ID = 'openchoreo-starter-no-plaintext-secrets';
+const SAMPLE_ID = 'openriti-starter-image-pinned';
+const SECRETS_ID = 'openriti-starter-no-plaintext-secrets';
 
 const everyEnvironment = (field: string, value: unknown) => ({
   conditions: {
     all: [
       {
-        fact: 'openchoreoEnvironmentDeployments',
+        fact: 'openritiEnvironmentDeployments',
         path: `$[*].${field}`,
         operator: 'everyFact:equal',
         value,
       },
-      { fact: 'openchoreoReleasesResolved', operator: 'equal', value: true },
+      { fact: 'openritiReleasesResolved', operator: 'equal', value: true },
     ],
   },
 });
 
-describe('seedOpenChoreoStarterChecks', () => {
+describe('seedOpenRitiStarterChecks', () => {
   it('adds the starter checks, published', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     const checks = await registry.listAll();
     expect(checks).toHaveLength(11);
     expect(checks.every(check => check.status === 'published')).toBe(true);
     expect(
-      checks.every(check => check.id.startsWith('openchoreo-starter-')),
+      checks.every(check => check.id.startsWith('openriti-starter-')),
     ).toBe(true);
     expect(await registry.get(SAMPLE_ID)).toMatchObject({
       type: 'json-rules-engine',
-      factIds: ['openchoreoDeploymentFactRetriever'],
+      factIds: ['openritiDeploymentFactRetriever'],
       filter: { kind: ['Component', 'ReleaseLine'] },
       metadata: { rank: 2, category: 'Security' },
     });
@@ -116,7 +116,7 @@ describe('seedOpenChoreoStarterChecks', () => {
 
   it('builds every starter rule from facts the retrievers report', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
     const schemas = await retrieverSchemas();
     const validator = new CheckValidator({
       getLatestSchemas: async () => schemas,
@@ -128,7 +128,7 @@ describe('seedOpenChoreoStarterChecks', () => {
 
   it('runs every check on components on their release lines too', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     const kinds = (check: { filter?: unknown }) =>
       [(check.filter as { kind?: string | string[] }).kind ?? []].flat();
@@ -145,21 +145,21 @@ describe('seedOpenChoreoStarterChecks', () => {
 
   it('seeds once, so edits, unpublishing and deletion stick', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     const pinned = await registry.get(SAMPLE_ID);
     await registry.update(SAMPLE_ID, { ...pinned, name: 'Edited' });
-    await registry.unpublish('openchoreo-starter-no-plaintext-secrets');
-    await registry.delete('openchoreo-starter-gh-approving-review');
+    await registry.unpublish('openriti-starter-no-plaintext-secrets');
+    await registry.delete('openriti-starter-gh-approving-review');
 
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     expect((await registry.get(SAMPLE_ID)).name).toBe('Edited');
     expect(
-      await registry.getStatus('openchoreo-starter-no-plaintext-secrets'),
+      await registry.getStatus('openriti-starter-no-plaintext-secrets'),
     ).toBe('draft');
     await expect(
-      registry.get('openchoreo-starter-gh-approving-review'),
+      registry.get('openriti-starter-gh-approving-review'),
     ).rejects.toThrow(/not registered/);
     expect(await registry.listAll()).toHaveLength(10);
   });
@@ -171,17 +171,17 @@ describe('seedOpenChoreoStarterChecks', () => {
       type: 'json-rules-engine',
       name: 'Their own check',
       description: 'A check created before the starter checks.',
-      factIds: ['openchoreoDeploymentFactRetriever'],
+      factIds: ['openritiDeploymentFactRetriever'],
       rule: {
         conditions: {
           all: [
-            { fact: 'openchoreoImagePinned', operator: 'equal', value: true },
+            { fact: 'openritiImagePinned', operator: 'equal', value: true },
           ],
         },
       },
     });
 
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     expect((await registry.get(SAMPLE_ID)).name).toBe('Their own check');
     expect(await registry.getStatus(SAMPLE_ID)).toBe('draft');
@@ -190,7 +190,7 @@ describe('seedOpenChoreoStarterChecks', () => {
 
   it('judges plain secrets and image pinning in every environment', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     expect((await registry.get(SECRETS_ID)).rule).toEqual(
       everyEnvironment('plainTextSecretEnvVarCount', 0),
@@ -201,14 +201,14 @@ describe('seedOpenChoreoStarterChecks', () => {
   });
 });
 
-const BUILD = 'openchoreoBuildFactRetriever';
-const DEPLOYMENT = 'openchoreoDeploymentFactRetriever';
-const ALERTING = 'openchoreoAlertingFactRetriever';
+const BUILD = 'openritiBuildFactRetriever';
+const DEPLOYMENT = 'openritiDeploymentFactRetriever';
+const ALERTING = 'openritiAlertingFactRetriever';
 
-const BUILD_ID = 'openchoreo-starter-build-succeeded';
-const READY_ID = 'openchoreo-starter-production-ready';
-const ALERT_RULES_ID = 'openchoreo-starter-alert-rules';
-const INCIDENTS_ID = 'openchoreo-starter-no-production-incidents';
+const BUILD_ID = 'openriti-starter-build-succeeded';
+const READY_ID = 'openriti-starter-production-ready';
+const ALERT_RULES_ID = 'openriti-starter-alert-rules';
+const INCIDENTS_ID = 'openriti-starter-no-production-incidents';
 const BUILD_ALERTING_AND_PRODUCTION_CHECK_IDS = [
   BUILD_ID,
   READY_ID,
@@ -216,13 +216,13 @@ const BUILD_ALERTING_AND_PRODUCTION_CHECK_IDS = [
   INCIDENTS_ID,
 ];
 
-const CODEOWNERS_ID = 'openchoreo-starter-gh-codeowners';
-const SECURITY_POLICY_ID = 'openchoreo-starter-gh-security-policy';
+const CODEOWNERS_ID = 'openriti-starter-gh-codeowners';
+const SECURITY_POLICY_ID = 'openriti-starter-gh-security-policy';
 
 describe('starter checks on builds, readiness, alerting and incidents', () => {
   it('adds the four checks, published, with their tier and category', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     const expected = [
       [BUILD_ID, 'Latest build succeeded', BUILD, 1, 'Reliability'],
@@ -265,7 +265,7 @@ describe('starter checks on builds, readiness, alerting and incidents', () => {
 
   it('seeds no CODEOWNERS or security policy check', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
 
     await expect(registry.get(CODEOWNERS_ID)).rejects.toThrow(/not registered/);
     await expect(registry.get(SECURITY_POLICY_ID)).rejects.toThrow(
@@ -279,19 +279,19 @@ const BUILD_ALERTING_AND_PRODUCTION_SCHEMAS = [
   {
     id: BUILD,
     version: '0.2.0',
-    openchoreoBuildLastSucceeded: { type: 'boolean', description: '' },
+    openritiBuildLastSucceeded: { type: 'boolean', description: '' },
   },
   {
     id: DEPLOYMENT,
     version: '0.3.0',
-    openchoreoEnvironmentDeployments: { type: 'set', description: '' },
+    openritiEnvironmentDeployments: { type: 'set', description: '' },
   },
   {
     id: ALERTING,
     version: '0.1.0',
-    openchoreoConfiguredAlertRuleCount: { type: 'integer', description: '' },
-    openchoreoEnvironmentAlerts: { type: 'set', description: '' },
-    openchoreoAlertCountsResolved: { type: 'boolean', description: '' },
+    openritiConfiguredAlertRuleCount: { type: 'integer', description: '' },
+    openritiEnvironmentAlerts: { type: 'set', description: '' },
+    openritiAlertCountsResolved: { type: 'boolean', description: '' },
   },
 ];
 
@@ -343,7 +343,7 @@ describe('evaluating the build, readiness, alert rule and incident starter check
 
   beforeAll(async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
     checks = await registry.getAllPublished(
       BUILD_ALERTING_AND_PRODUCTION_CHECK_IDS,
     );
@@ -363,8 +363,8 @@ describe('evaluating the build, readiness, alert rule and incident starter check
   }
 
   it.each([
-    ['a succeeded build', { openchoreoBuildLastSucceeded: true }, true],
-    ['a failed build', { openchoreoBuildLastSucceeded: false }, false],
+    ['a succeeded build', { openritiBuildLastSucceeded: true }, true],
+    ['a failed build', { openritiBuildLastSucceeded: false }, false],
   ])('judges %s', async (_label, facts, expected) => {
     expect(await evaluate({ [BUILD]: facts })).toEqual({
       [BUILD_ID]: expected,
@@ -432,7 +432,7 @@ describe('evaluating the build, readiness, alert rule and incident starter check
   ])('judges readiness with %s', async (_label, deployments, expected) => {
     expect(
       await evaluate({
-        [DEPLOYMENT]: { openchoreoEnvironmentDeployments: deployments },
+        [DEPLOYMENT]: { openritiEnvironmentDeployments: deployments },
       }),
     ).toEqual({ [READY_ID]: expected });
   });
@@ -445,8 +445,8 @@ describe('evaluating the build, readiness, alert rule and incident starter check
     expect(
       await evaluate({
         [ALERTING]: {
-          openchoreoConfiguredAlertRuleCount: count,
-          openchoreoEnvironmentAlerts: [],
+          openritiConfiguredAlertRuleCount: count,
+          openritiEnvironmentAlerts: [],
         },
       }),
     ).toMatchObject({ [ALERT_RULES_ID]: expected });
@@ -509,14 +509,14 @@ describe('evaluating the build, readiness, alert rule and incident starter check
     expect(
       await evaluate({
         [ALERTING]: {
-          openchoreoEnvironmentAlerts: environments,
-          openchoreoAlertCountsResolved: true,
+          openritiEnvironmentAlerts: environments,
+          openritiAlertCountsResolved: true,
         },
       }),
     ).toEqual({ [INCIDENTS_ID]: expected });
   });
 
-  // The retriever leaves openchoreoAlertCountsResolved out in each of these.
+  // The retriever leaves openritiAlertCountsResolved out in each of these.
   it.each([
     [
       'production with observability but the count left out',
@@ -556,7 +556,7 @@ describe('evaluating the build, readiness, alert rule and incident starter check
   ])('gives no incident result for %s', async (_label, environments) => {
     expect(
       await evaluate({
-        [ALERTING]: { openchoreoEnvironmentAlerts: environments },
+        [ALERTING]: { openritiEnvironmentAlerts: environments },
       }),
     ).toEqual({});
   });
@@ -568,7 +568,7 @@ describe('evaluating the build, readiness, alert rule and incident starter check
   it('skips each check whose retriever reported nothing for the line', async () => {
     expect(
       await evaluate({
-        [BUILD]: { openchoreoBuildLastSucceeded: true },
+        [BUILD]: { openritiBuildLastSucceeded: true },
       }),
     ).toEqual({ [BUILD_ID]: true });
   });
@@ -577,15 +577,15 @@ describe('evaluating the build, readiness, alert rule and incident starter check
 describe('published starter checks whose retriever is not registered', () => {
   it('are left out of evaluation without failing the other checks', async () => {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
     const store = storeOf(
       BUILD_ALERTING_AND_PRODUCTION_SCHEMAS.filter(
         schema => schema.id !== ALERTING,
       ),
       {
-        [BUILD]: { openchoreoBuildLastSucceeded: true },
+        [BUILD]: { openritiBuildLastSucceeded: true },
         [DEPLOYMENT]: {
-          openchoreoEnvironmentDeployments: [
+          openritiEnvironmentDeployments: [
             { environment: 'production', isProduction: true, isReady: true },
           ],
         },
@@ -616,7 +616,7 @@ describe('evaluating the environment starter checks with jsonfc', () => {
 
   async function evaluate(facts: Record<string, unknown>) {
     const { knex, registry } = await createDatabase();
-    await seedOpenChoreoStarterChecks(knex);
+    await seedOpenRitiStarterChecks(knex);
     const checks = await registry.getAllPublished([SECRETS_ID, SAMPLE_ID]);
     const schemas = (await retrieverSchemas()).filter(s => s.id === DEPLOYMENT);
     const store = {
@@ -729,10 +729,10 @@ describe('evaluating the environment starter checks with jsonfc', () => {
   ])('judges %s', async (_label, deployments, releasesResolved, expected) => {
     await expect(
       evaluate({
-        openchoreoComponentResolved: deployments !== null,
-        openchoreoEnvironmentDeployments: deployments,
+        openritiComponentResolved: deployments !== null,
+        openritiEnvironmentDeployments: deployments,
         ...(releasesResolved !== undefined && {
-          openchoreoReleasesResolved: releasesResolved,
+          openritiReleasesResolved: releasesResolved,
         }),
       }),
     ).resolves.toEqual(expected);
@@ -740,7 +740,7 @@ describe('evaluating the environment starter checks with jsonfc', () => {
 
   it('skips both checks for a line that reports no list', async () => {
     await expect(
-      evaluate({ openchoreoComponentResolved: true }),
+      evaluate({ openritiComponentResolved: true }),
     ).resolves.toEqual({});
   });
 });

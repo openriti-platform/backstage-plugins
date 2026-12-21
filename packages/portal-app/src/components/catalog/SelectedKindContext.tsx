@@ -7,7 +7,7 @@ import {
 } from 'react';
 
 /**
- * The catalog Kind selection, shared between the `ChoreoEntityKindPicker` and
+ * The catalog Kind selection, shared between the `RitiEntityKindPicker` and
  * `CatalogCardList`.
  *
  * Why this exists: `useEntityList()` only exposes the *applied* kind

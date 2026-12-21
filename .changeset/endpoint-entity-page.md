@@ -14,7 +14,7 @@ Add an Endpoint entity page. Its Overview shows:
 - **API:** a link to the API entity carrying its schema, when it has one.
 
 The Definition tab and the delete action now cover Endpoints, EndpointTypes
-and ClusterEndpointTypes, gated by new `openchoreo.endpoint.*`,
-`openchoreo.endpointtype.*` and `openchoreo.clusterendpointtype.*` update and
+and ClusterEndpointTypes, gated by new `openriti.endpoint.*`,
+`openriti.endpointtype.*` and `openriti.clusterendpointtype.*` update and
 delete permissions. The Developer Resources graph view includes Endpoints and
 the components they route to.

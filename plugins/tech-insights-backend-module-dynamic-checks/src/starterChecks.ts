@@ -9,9 +9,9 @@ const PACKAGE =
   '@openriti/backstage-plugin-tech-insights-backend-module-dynamic-checks';
 
 /** Seed migrations of the checks an OpenRiti portal starts with. */
-export const OPENCHOREO_STARTER_CHECKS_DIR = resolvePackagePath(
+export const OPENRITI_STARTER_CHECKS_DIR = resolvePackagePath(
   PACKAGE,
-  'starter-checks/openchoreo',
+  'starter-checks/openriti',
 );
 
 /**
@@ -24,9 +24,9 @@ export const OPENCHOREO_STARTER_CHECKS_DIR = resolvePackagePath(
  * again leaves the schema ledger with no entry whose file knex can't find.
  * Call this after the schema migrations, which create the table it fills.
  */
-export async function seedOpenChoreoStarterChecks(client: Knex): Promise<void> {
+export async function seedOpenRitiStarterChecks(client: Knex): Promise<void> {
   await client.migrate.latest({
-    directory: OPENCHOREO_STARTER_CHECKS_DIR,
-    tableName: 'dynamic_checks_openchoreo_starter_migrations',
+    directory: OPENRITI_STARTER_CHECKS_DIR,
+    tableName: 'dynamic_checks_openriti_starter_migrations',
   });
 }

@@ -7,7 +7,7 @@ import { PageLoader } from '@openriti/backstage-design-system';
 //
 //   @openriti/backstage-portal-app           the whole portal shell (a
 //                                              feature loader, ~24 features)
-//   ...-openchoreo-portal-assistant            the private Portal Assistant
+//   ...-openriti-portal-assistant            the private Portal Assistant
 //   ...-tech-insights-scorecards               Scorecards, shown as turned off
 //                                              unless
 //                                              techInsights.scorecards.enabled

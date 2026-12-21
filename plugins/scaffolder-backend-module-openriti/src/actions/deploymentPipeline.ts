@@ -1,0 +1,229 @@
+import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+} from '@openriti/openriti-client-node';
+import { Config } from '@backstage/config';
+import {
+  type ImmediateCatalogService,
+  translateDeploymentPipelineToEntity,
+} from '@openriti/backstage-plugin-catalog-backend-module';
+
+export const createDeploymentPipelineAction = (
+  config: Config,
+  immediateCatalog: ImmediateCatalogService,
+) => {
+  return createTemplateAction({
+    id: 'openriti:deployment-pipeline:create',
+    description: 'Create OpenRiti Deployment Pipeline',
+    schema: {
+      input: {
+        namespaceName: z =>
+          z.string({
+            description:
+              'The name of the namespace to create the deployment pipeline in',
+          }),
+        pipelineName: z =>
+          z.string({
+            description: 'The name of the deployment pipeline to create',
+          }),
+        displayName: z =>
+          z
+            .string({
+              description: 'The display name of the deployment pipeline',
+            })
+            .optional(),
+        description: z =>
+          z
+            .string({
+              description: 'The description of the deployment pipeline',
+            })
+            .optional(),
+        promotionPaths: z =>
+          z
+            .array(
+              z.object({
+                sourceEnvironmentRef: z.object({
+                  kind: z.string().optional(),
+                  name: z.string(),
+                }),
+                targetEnvironmentRefs: z.array(
+                  z.object({
+                    kind: z.string().optional(),
+                    name: z.string(),
+                  }),
+                ),
+              }),
+              { description: 'Promotion paths between environments' },
+            )
+            .optional(),
+      },
+      output: {
+        pipelineName: z =>
+          z.string({
+            description: 'The name of the created deployment pipeline',
+          }),
+        namespaceName: z =>
+          z.string({
+            description:
+              'The namespace where the deployment pipeline was created',
+          }),
+        entityRef: z =>
+          z.string({
+            description: 'Entity reference for the created deployment pipeline',
+          }),
+      },
+    },
+    async handler(ctx) {
+      ctx.logger.debug(
+        `Creating deployment pipeline with parameters: ${JSON.stringify(
+          ctx.input,
+        )}`,
+      );
+
+      // Extract entity name from entity reference format (e.g., "domain:default/default-ns" -> "default-ns")
+      const extractEntityName = (entityRef: string): string => {
+        const parts = entityRef.split('/');
+        return parts[parts.length - 1];
+      };
+
+      const namespaceName = extractEntityName(ctx.input.namespaceName);
+      ctx.logger.debug(
+        `Extracted namespace name: ${namespaceName} from ${ctx.input.namespaceName}`,
+      );
+
+      // Get the base URL from configuration
+      const baseUrl = config.getString('openriti.baseUrl');
+
+      // Check if authorization is enabled (defaults to true)
+      const authzEnabled =
+        config.getOptionalBoolean('openriti.features.auth.enabled') ?? true;
+
+      // Get user token from secrets (injected by form decorator) when authz is enabled
+      const token = authzEnabled ? ctx.secrets?.OPENRITI_USER_TOKEN : undefined;
+
+      if (authzEnabled && !token) {
+        throw new Error(
+          'User authentication token not available. Ensure you are logged in.',
+        );
+      }
+
+      const client = createOpenRitiApiClient({
+        baseUrl,
+        token,
+        logger: ctx.logger,
+      });
+
+      try {
+        const { data, error, response } = await client.POST(
+          '/api/v1/namespaces/{namespaceName}/deploymentpipelines',
+          {
+            params: {
+              path: { namespaceName },
+            },
+            body: {
+              metadata: {
+                name: ctx.input.pipelineName,
+                annotations: {
+                  ...(ctx.input.displayName
+                    ? {
+                        'openriti.dev/display-name': ctx.input.displayName,
+                      }
+                    : {}),
+                  ...(ctx.input.description
+                    ? {
+                        'openriti.dev/description': ctx.input.description,
+                      }
+                    : {}),
+                },
+              },
+              spec: {
+                promotionPaths: ctx.input.promotionPaths?.map(p => ({
+                  sourceEnvironmentRef: {
+                    kind: 'Environment' as const,
+                    name: p.sourceEnvironmentRef.name,
+                  },
+                  targetEnvironmentRefs: p.targetEnvironmentRefs.map(t => ({
+                    kind: 'Environment' as const,
+                    name: t.name,
+                  })),
+                })),
+              },
+            },
+          },
+        );
+
+        assertApiResponse(
+          { data, error, response },
+          'create deployment pipeline',
+        );
+
+        ctx.logger.debug(
+          `Deployment pipeline created successfully: ${JSON.stringify(data)}`,
+        );
+
+        const pipelineName = data?.metadata?.name || ctx.input.pipelineName;
+
+        // Immediately insert the deployment pipeline into the catalog
+        try {
+          ctx.logger.info(
+            `Inserting deployment pipeline '${pipelineName}' into catalog immediately...`,
+          );
+
+          const promotionPaths = (
+            data?.spec?.promotionPaths ||
+            ctx.input.promotionPaths ||
+            []
+          ).map(p => ({
+            sourceEnvironment:
+              typeof p.sourceEnvironmentRef === 'string'
+                ? p.sourceEnvironmentRef
+                : (p.sourceEnvironmentRef as { name: string })?.name ?? '',
+            targetEnvironments: (p.targetEnvironmentRefs || []).map(t => ({
+              name: t.name,
+            })),
+          }));
+
+          const entity = translateDeploymentPipelineToEntity(
+            {
+              name: pipelineName,
+              displayName: ctx.input.displayName,
+              description: ctx.input.description,
+              uid: data?.metadata?.uid,
+              promotionPaths,
+              createdAt:
+                data?.metadata?.creationTimestamp || new Date().toISOString(),
+            },
+            namespaceName,
+            {
+              locationKey: 'provider:OpenRitiEntityProvider',
+            },
+          );
+
+          await immediateCatalog.insertEntity(entity);
+
+          ctx.logger.info(
+            `Deployment pipeline '${pipelineName}' successfully added to catalog`,
+          );
+        } catch (catalogError) {
+          ctx.logger.error(
+            `Failed to immediately add deployment pipeline to catalog: ${catalogError}. ` +
+              `Deployment pipeline will be visible after the next scheduled catalog sync.`,
+          );
+        }
+
+        ctx.output('pipelineName', pipelineName);
+        ctx.output('namespaceName', namespaceName);
+        ctx.output(
+          'entityRef',
+          `deploymentpipeline:${namespaceName}/${pipelineName}`,
+        );
+      } catch (err) {
+        ctx.logger.error(`Error creating deployment pipeline: ${err}`);
+        throw err instanceof Error
+          ? err
+          : new Error(`Failed to create deployment pipeline: ${String(err)}`);
+      }
+    },
+  });
+};

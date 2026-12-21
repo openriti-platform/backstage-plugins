@@ -5,11 +5,11 @@ metadata:
   title: ClusterComponentType
   description: Define a cluster-wide reusable deployment pattern for how components are deployed across all namespaces.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ClusterComponentType
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ClusterComponentType Metadata
       required:
@@ -46,7 +46,7 @@ spec:
   steps:
     - id: create-openriti-clustercomponenttype
       name: Create OpenRiti ClusterComponentType
-      action: openchoreo:clustercomponenttype-definition:create
+      action: openriti:clustercomponenttype-definition:create
       input:
         yamlContent: ${{ parameters.yaml_definition }}
   output:

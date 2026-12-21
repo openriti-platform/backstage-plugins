@@ -16,8 +16,8 @@ forking the OpenRiti portal monorepo.
   `npm install -g corepack` first.
 - `@openriti/*` packages resolve from `{{{registry}}}` (see `.yarnrc.yml`).
   If you point that at a private registry, set an `npmAuthToken` for the
-  `openchoreo` scope in your user-level `~/.yarnrc.yml` — don't commit
-  registry tokens to this repo. Only the `openchoreo` scope uses it; to
+  `openriti` scope in your user-level `~/.yarnrc.yml` — don't commit
+  registry tokens to this repo. Only the `openriti` scope uses it; to
   install every other package through a mirror too, set
   `npmRegistryServer` as well.
 
@@ -60,9 +60,9 @@ extension, so most changes are configuration, not code:
 app:
   extensions:
     # Hide a tab or a page you don't use
-    - entity-content:openchoreo-observability/wirelogs: false
+    - entity-content:openriti-observability/wirelogs: false
     # Move a tab into a different group
-    - entity-content:openchoreo-ci/workflows:
+    - entity-content:openriti-ci/workflows:
         config:
           group: development
 ```
@@ -82,7 +82,7 @@ uses:
 import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { EntityContentBlueprint } from '@backstage/plugin-catalog-react/alpha';
 
-// Replaces entity-content:openchoreo-ci/workflows
+// Replaces entity-content:openriti-ci/workflows
 const buildTab = EntityContentBlueprint.make({
   name: 'workflows',
   params: {
@@ -94,7 +94,7 @@ const buildTab = EntityContentBlueprint.make({
 
 export default createApp({
   features: [
-    createFrontendModule({ pluginId: 'openchoreo-ci', extensions: [buildTab] }),
+    createFrontendModule({ pluginId: 'openriti-ci', extensions: [buildTab] }),
   ],
   // ...
 }).createRoot();

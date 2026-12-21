@@ -5,11 +5,11 @@ metadata:
   title: ClusterWorkflow
   description: Define a cluster-wide workflow template for building and automating tasks across all namespaces in OpenRiti.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ClusterWorkflow
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ClusterWorkflow Metadata
       required:
@@ -52,7 +52,7 @@ spec:
   steps:
     - id: create-openriti-clusterworkflow
       name: Create OpenRiti ClusterWorkflow
-      action: openchoreo:clusterworkflow-definition:create
+      action: openriti:clusterworkflow-definition:create
       input:
         yamlContent: ${{ parameters.yaml_definition }}
   output:

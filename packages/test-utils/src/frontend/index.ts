@@ -1,5 +1,5 @@
 export {
-  createMockOpenChoreoClient,
-  type MockOpenChoreoClient,
-} from './mockOpenChoreoClient';
+  createMockOpenRitiClient,
+  type MockOpenRitiClient,
+} from './mockOpenRitiClient';
 export { mockComponentEntity, mockSystemEntity } from './entityFixtures';

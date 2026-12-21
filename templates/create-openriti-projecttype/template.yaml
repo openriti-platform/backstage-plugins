@@ -5,11 +5,11 @@ metadata:
   title: ProjectType
   description: Define a namespace-scoped template for the shared infrastructure (cell namespace, network policies, quotas) provisioned for every project of this type.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ProjectType
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ProjectType Metadata
       required:
@@ -53,7 +53,7 @@ spec:
   steps:
     - id: create-openriti-projecttype
       name: Create OpenRiti ProjectType
-      action: openchoreo:projecttype-definition:create
+      action: openriti:projecttype-definition:create
       input:
         namespaceName: ${{ parameters.namespace_name }}
         yamlContent: ${{ parameters.yaml_definition }}

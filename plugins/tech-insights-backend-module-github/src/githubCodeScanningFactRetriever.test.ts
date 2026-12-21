@@ -220,10 +220,10 @@ describe('createGithubCodeScanningFactRetriever', () => {
       scanRequests().forEach(path => expect(path).toContain(ref('main')));
     });
 
-    it('reads the branch named by openchoreo.io/branch', async () => {
+    it('reads the branch named by openriti.io/branch', async () => {
       mockGetEntities.mockResolvedValue({
         items: [
-          component('a', 'org/a', { 'openchoreo.io/branch': 'release/1.x' }),
+          component('a', 'org/a', { 'openriti.io/branch': 'release/1.x' }),
         ],
       });
       githubWithUploads(
@@ -264,7 +264,7 @@ describe('createGithubCodeScanningFactRetriever', () => {
       'reports only the resolved flag when the named branch %s',
       async (_name, status) => {
         mockGetEntities.mockResolvedValue({
-          items: [component('a', 'org/a', { 'openchoreo.io/branch': 'gone' })],
+          items: [component('a', 'org/a', { 'openriti.io/branch': 'gone' })],
         });
         githubWithUploads({ CodeQL: [], Trivy: [] });
         const answer = mockGetRepo.getMockImplementation()!;

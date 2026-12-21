@@ -1,0 +1,94 @@
+import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
+import {
+  ApiBlueprint,
+  createFrontendPlugin,
+  discoveryApiRef,
+  PageBlueprint,
+  PluginWrapperBlueprint,
+} from '@backstage/frontend-plugin-api';
+import { EntityContentBlueprint } from '@backstage/plugin-catalog-react/alpha';
+import { isOpenRitiManagedOfKind } from '@openriti/backstage-plugin-common';
+
+import { rootRouteRef } from './routes';
+import { genericWorkflowsClientApiRef } from './api/GenericWorkflowsClientApi';
+import { GenericWorkflowsClient } from './api/GenericWorkflowsClient';
+
+const genericWorkflowsClientApi = ApiBlueprint.make({
+  name: 'generic-workflows-client',
+  params: defineParams =>
+    defineParams({
+      api: genericWorkflowsClientApiRef,
+      deps: { discoveryApi: discoveryApiRef, fetchApi: openRitiFetchApiRef },
+      factory: ({ discoveryApi, fetchApi }) =>
+        new GenericWorkflowsClient(discoveryApi, fetchApi),
+    }),
+});
+
+// Wraps this plugin's own extensions in the TanStack Query provider (see the
+// openriti plugin's alpha for the full rationale). Shares the one `queryClient`
+// singleton across all OpenRiti plugins.
+const queryProvider = PluginWrapperBlueprint.make({
+  name: 'query-provider',
+  params: defineParams =>
+    defineParams({
+      loader: async () => {
+        const { OpenRitiQueryProvider } = await import(
+          '@openriti/backstage-plugin-react'
+        );
+        return { component: OpenRitiQueryProvider };
+      },
+    }),
+});
+
+const genericWorkflowsPage = PageBlueprint.make({
+  name: 'generic-workflows',
+  params: {
+    path: '/workflows',
+    routeRef: rootRouteRef,
+    loader: () =>
+      import('./components/GenericWorkflowsPage').then(m => (
+        <m.GenericWorkflowsPage />
+      )),
+  },
+});
+
+/**
+ * Workflow Runs entity tab — mounts under workflow and clusterworkflow
+ * kinds, but only for entries with `spec.type === 'Generic'`. The
+ * EntityNamespaceProvider supplies the entity's namespace to the runs
+ * table via React context, matching the legacy `EntityPage.tsx` mount.
+ */
+const workflowRunsEntityContent = EntityContentBlueprint.make({
+  name: 'workflow-runs',
+  params: {
+    path: '/runs',
+    title: 'Runs',
+    group: 'deployment',
+    filter: entity =>
+      isOpenRitiManagedOfKind('workflow', 'clusterworkflow')(entity) &&
+      (entity.spec as { type?: string } | undefined)?.type === 'Generic',
+    loader: () =>
+      Promise.all([
+        import('./components/WorkflowRunsContent'),
+        import('./components/EntityNamespaceProvider'),
+      ]).then(([runs, provider]) => (
+        <provider.EntityNamespaceProvider>
+          <runs.WorkflowRunsContent />
+        </provider.EntityNamespaceProvider>
+      )),
+  },
+});
+
+/**
+ * NFS entry point for the OpenRiti generic-workflows plugin.
+ */
+export default createFrontendPlugin({
+  pluginId: 'openriti-workflows',
+  routes: { root: rootRouteRef },
+  extensions: [
+    genericWorkflowsClientApi,
+    queryProvider,
+    genericWorkflowsPage,
+    workflowRunsEntityContent,
+  ],
+});

@@ -1,0 +1,19 @@
+/**
+ * OpenRiti authentication backend module for Backstage.
+ *
+ * This module provides OAuth/OIDC authentication for OpenRiti.
+ * It works with any OIDC-compliant identity provider configured in OpenRiti.
+ *
+ * @packageDocumentation
+ */
+
+/**
+ * Also the default export, so that backend feature discovery picks this module
+ * up. Discovery reads a package's default export only, and this was previously
+ * reachable as a named export alone — which is why the install guide adds it
+ * with `backend.add(OpenRitiAuthModule)` while every sibling package uses a
+ * dynamic import.
+ */
+export { OpenRitiAuthModule, OpenRitiAuthModule as default } from './auth';
+export { openRitiAuthenticator } from './oidcAuthenticator';
+export * from './jwtUtils';

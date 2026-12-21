@@ -26,8 +26,8 @@
 Follow the names the OpenRiti control plane renamed. This version works only with an OpenRiti control plane.
 
 - Read the `openriti.dev/*` annotations and labels, the `openriti.dev/v1alpha1` API version, and the `x-openriti-backstage-portal` and `x-openriti-component-parameter-repository-*` schema extensions.
-- Read the Helm chart's `OPENRITI_*` environment variables, and configure the portal under an `openriti:` app-config section instead of `openchoreo:`.
+- Read the Helm chart's `OPENRITI_*` environment variables, and configure the portal under an `openriti:` app-config section instead of `openriti:`.
 - The sign-in provider is now `openriti-auth`, so its redirect URI is `/api/auth/openriti-auth/handler/frame`. The event-forwarder posts to `/api/events/http/openriti`.
 - Cluster-scoped entities live in the `openriti-cluster` catalog namespace, and the scaffolder templates are named `create-openriti-*`.
-- The catalog module exports `OpenRitiEntityProvider` instead of `OpenChoreoEntityProvider`.
+- The catalog module exports `OpenRitiEntityProvider` instead of `OpenRitiEntityProvider`.
 - The API client types follow the renamed API fields, such as `openriti_clients` and `openriti_security_enabled`.

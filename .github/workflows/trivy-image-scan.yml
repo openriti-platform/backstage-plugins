@@ -80,7 +80,7 @@ jobs:
               ref="refs/tags/$IMAGE_TAG"
             fi
           elif [[ "$out" == *"HTTP 422"* || "$out" == *"HTTP 404"* ]] && [[ -n "$ref" ]]; then
-            # An openchoreo hotfix can tag the image without tagging this repo.
+            # An openriti hotfix can tag the image without tagging this repo.
             echo "::warning::$IMAGE_TAG is not a tag in this repo; filing results at the head of ${ref#refs/heads/}"
             sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/${ref#refs/heads/}" --jq .sha)
           else
@@ -141,6 +141,6 @@ jobs:
         uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4
         with:
           sarif_file: trivy.sarif
-          category: openchoreo-ui
+          category: openriti-ui
           ref: ${{ steps.upload-ref.outputs.ref }}
           sha: ${{ steps.upload-ref.outputs.sha }}

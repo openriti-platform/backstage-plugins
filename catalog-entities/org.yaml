@@ -11,7 +11,7 @@
 apiVersion: backstage.io/v1alpha1
 kind: Group
 metadata:
-  name: openchoreo-users
+  name: openriti-users
   title: OpenRiti Users
   description: Default owner group for OpenRiti catalog entities. This is a placeholder group for Backstage compatibility.
 spec:

@@ -7,7 +7,7 @@ export interface Config {
        * unpublishing and deletion stick. The checks read facts from the
        * OpenRiti and GitHub fact retrievers. Defaults to false.
        */
-      openchoreoStarterChecks?: boolean;
+      openritiStarterChecks?: boolean;
     };
   };
 }

@@ -188,7 +188,7 @@ export const CatalogCardList = ({ actionButton }: CatalogCardListProps) => {
   // and rewrites the URL AFTER the new kind's fetch resolves. So on a switch, both
   // still read the OLD kind for the whole loading window — which would leave the
   // old kind's title/columns on screen (and defeat the kind-switch cold-load
-  // detection). The `ChoreoEntityKindPicker` publishes the newly picked kind to
+  // detection). The `RitiEntityKindPicker` publishes the newly picked kind to
   // `SelectedKindContext` synchronously on selection, so prefer that; fall back to
   // `filters.kind`/the URL for the initial mount and deep-links (before any in-app
   // selection), where the context is still empty.
@@ -382,11 +382,11 @@ export const CatalogCardList = ({ actionButton }: CatalogCardListProps) => {
             const componentType = (entity.spec as any)?.type;
 
             const projectName =
-              entity.metadata.annotations?.['openchoreo.io/project'];
+              entity.metadata.annotations?.['openriti.io/project'];
             const componentName =
-              entity.metadata.annotations?.['openchoreo.io/component'];
+              entity.metadata.annotations?.['openriti.io/component'];
             const agentConnected =
-              entity.metadata.annotations?.['openchoreo.io/agent-connected'] ===
+              entity.metadata.annotations?.['openriti.io/agent-connected'] ===
               'true';
 
             const showNamespace =

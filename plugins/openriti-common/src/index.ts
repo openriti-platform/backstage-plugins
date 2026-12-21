@@ -1,0 +1,430 @@
+export {
+  isOpenRitiManagedEntity,
+  isOpenRitiManagedOfKind,
+  hasReleaseLines,
+  isOpenRitiReleaseLine,
+} from './entityFilters';
+export {
+  mergeOverrides,
+  diffOverrides,
+  mergeTraits,
+  diffTraits,
+  isInheritedTrait,
+  traitKey,
+  type ReleaseLineTrait,
+} from './releaseLineOverrides';
+export { releaseLineNodeId, parseReleaseLineNodeId } from './releaseLineNode';
+export {
+  MAIN_RELEASE_LINE,
+  isMainReleaseLine,
+  isSameReleaseLine,
+  reservedReleaseLineNameError,
+  toStoredReleaseLine,
+} from './mainReleaseLine';
+
+export {
+  RITI_ANNOTATIONS,
+  RITI_LABELS,
+  ENDPOINT_SCOPE,
+  GENERIC_SECRET_TYPE_VALUE,
+  GIT_SECRET_TYPE_VALUE,
+  RELATION_DEPLOYS_TO,
+  RELATION_DEPLOYED_BY,
+  RELATION_USES_PIPELINE,
+  RELATION_PIPELINE_USED_BY,
+  RELATION_HOSTED_ON,
+  RELATION_HOSTS,
+  RELATION_OBSERVED_BY,
+  RELATION_OBSERVES,
+  RELATION_INSTANCE_OF,
+  RELATION_HAS_INSTANCE,
+  RELATION_USES_WORKFLOW,
+  RELATION_WORKFLOW_USED_BY,
+  RELATION_BUILDS_ON,
+  RELATION_BUILDS,
+  RELATION_NOTIFIES,
+  RELATION_NOTIFIED_BY,
+  RELATION_ROUTES_TO,
+  RELATION_ROUTED_BY,
+  OPENRITI_TOKEN_HEADER,
+  OPENRITI_DIRECT_HEADER,
+} from './constants';
+
+// Permissions
+export {
+  OPENRITI_RESOURCE_TYPE_NAMESPACED_RESOURCE,
+  OPENRITI_RESOURCE_TYPE_PROJECT,
+  openritiComponentCreatePermission,
+  openritiComponentReadPermission,
+  openritiComponentBuildPermission,
+  openritiComponentViewBuildsPermission,
+  openritiReleaseBindingCreatePermission,
+  openritiComponentUpdatePermission,
+  openritiWorkloadUpdatePermission,
+  openritiProjectCreatePermission,
+  openritiComponentCreateScopedPermission,
+  openritiProjectCreateScopedPermission,
+  openritiProjectReadPermission,
+  openritiProjectUpdatePermission,
+  openritiNamespaceReadPermission,
+  openritiNamespaceCreatePermission,
+  openritiNamespaceUpdatePermission,
+  openritiNamespaceDeletePermission,
+  openritiEnvironmentCreatePermission,
+  openritiEnvironmentReadPermission,
+  openritiNotificationChannelCreatePermission,
+  openritiNotificationChannelReadPermission,
+  openritiReleaseCreatePermission,
+  openritiReleaseReadPermission,
+  openritiReleaseBindingUpdatePermission,
+  openritiReleaseBindingDeletePermission,
+  openritiReleaseBindingReadPermission,
+  openritiReleaseBindingViewPermission,
+  openritiResourceReleaseBindingUpdatePermission,
+  openritiResourceReleaseBindingCreatePermission,
+  openritiResourceReleaseBindingDeletePermission,
+  openritiEndpointReleaseBindingUpdatePermission,
+  openritiEndpointReleaseBindingCreatePermission,
+  openritiEndpointReleaseBindingDeletePermission,
+  openritiRoleViewPermission,
+  openritiRoleCreatePermission,
+  openritiRoleUpdatePermission,
+  openritiRoleDeletePermission,
+  openritiClusterRoleViewPermission,
+  openritiClusterRoleCreatePermission,
+  openritiClusterRoleUpdatePermission,
+  openritiClusterRoleDeletePermission,
+  openritiRoleMappingViewPermission,
+  openritiRoleMappingCreatePermission,
+  openritiRoleMappingUpdatePermission,
+  openritiRoleMappingDeletePermission,
+  openritiClusterRoleMappingViewPermission,
+  openritiClusterRoleMappingCreatePermission,
+  openritiClusterRoleMappingUpdatePermission,
+  openritiClusterRoleMappingDeletePermission,
+  openritiExecPermission,
+  openritiLogsViewPermission,
+  openritiPlatformLogsViewPermission,
+  openritiAuditLogsViewPermission,
+  openritiEventsViewPermission,
+  openritiAlertsViewPermission,
+  openritiWirelogsViewPermission,
+  openritiIncidentsViewPermission,
+  openritiMetricsViewPermission,
+  openritiTracesViewPermission,
+  openritiRcaViewPermission,
+  openritiRcaUpdatePermission,
+  openritiFinopsUpdatePermission,
+  openritiTraitsViewPermission,
+  openritiTraitCreatePermission,
+  openritiComponentTypeCreatePermission,
+  openritiResourceTypeCreatePermission,
+  openritiProjectTypeCreatePermission,
+  openritiResourceCreatePermission,
+  openritiEndpointCreatePermission,
+  openritiClusterComponentTypeCreatePermission,
+  openritiClusterResourceTypeCreatePermission,
+  openritiClusterProjectTypeCreatePermission,
+  openritiClusterTraitCreatePermission,
+  openritiWorkflowCreatePermission,
+  openritiClusterWorkflowCreatePermission,
+  openritiComponentWorkflowCreatePermission,
+  openritiComponentTypeUpdatePermission,
+  openritiComponentTypeDeletePermission,
+  openritiResourceTypeUpdatePermission,
+  openritiResourceTypeDeletePermission,
+  openritiProjectTypeUpdatePermission,
+  openritiProjectTypeDeletePermission,
+  openritiResourceUpdatePermission,
+  openritiResourceDeletePermission,
+  openritiEndpointUpdatePermission,
+  openritiEndpointDeletePermission,
+  openritiEndpointTypeUpdatePermission,
+  openritiEndpointTypeDeletePermission,
+  openritiTraitUpdatePermission,
+  openritiTraitDeletePermission,
+  openritiWorkflowUpdatePermission,
+  openritiWorkflowDeletePermission,
+  openritiComponentWorkflowUpdatePermission,
+  openritiComponentWorkflowDeletePermission,
+  openritiEnvironmentUpdatePermission,
+  openritiEnvironmentDeletePermission,
+  openritiNotificationChannelUpdatePermission,
+  openritiNotificationChannelDeletePermission,
+  openritiDataplaneUpdatePermission,
+  openritiDataplaneDeletePermission,
+  openritiWorkflowplaneUpdatePermission,
+  openritiWorkflowplaneDeletePermission,
+  openritiObservabilityplaneUpdatePermission,
+  openritiObservabilityplaneDeletePermission,
+  openritiDeploymentpipelineCreatePermission,
+  openritiDeploymentpipelineUpdatePermission,
+  openritiDeploymentpipelineDeletePermission,
+  openritiClusterComponentTypeUpdatePermission,
+  openritiClusterComponentTypeDeletePermission,
+  openritiClusterResourceTypeUpdatePermission,
+  openritiClusterResourceTypeDeletePermission,
+  openritiClusterEndpointTypeUpdatePermission,
+  openritiClusterEndpointTypeDeletePermission,
+  openritiClusterProjectTypeUpdatePermission,
+  openritiClusterProjectTypeDeletePermission,
+  openritiClusterTraitUpdatePermission,
+  openritiClusterTraitDeletePermission,
+  openritiClusterDataplaneUpdatePermission,
+  openritiClusterDataplaneDeletePermission,
+  openritiClusterWorkflowplaneUpdatePermission,
+  openritiClusterWorkflowplaneDeletePermission,
+  openritiClusterObservabilityplaneUpdatePermission,
+  openritiClusterObservabilityplaneDeletePermission,
+  openritiClusterWorkflowUpdatePermission,
+  openritiClusterWorkflowDeletePermission,
+  openritiPermissions,
+  OPENRITI_PERMISSION_TO_ACTION,
+  CATALOG_PERMISSION_TO_ACTION,
+  CATALOG_KIND_TO_ACTION,
+  OPENRITI_MANAGED_ENTITY_KINDS,
+} from './permissions';
+export {
+  getRepositoryInfo,
+  getRepositoryUrl,
+  sanitizeLabel,
+  filterEmptyObjectProperties,
+  parseWorkflowParametersAnnotation,
+} from './utils';
+export type { RepositoryInfo } from './utils';
+export {
+  ComponentTypeUtils,
+  type PageVariant,
+  type ComponentTypeMapping,
+} from './utils/componentTypeUtils';
+export {
+  MAX_ENDPOINT_BACKENDS,
+  MAX_ENDPOINT_BACKEND_WEIGHT,
+  deriveEndpointBackendName,
+  endpointBackendsTakeTraffic,
+  isEndpointBackendWeight,
+} from './utils/endpointBackends';
+export {
+  NO_ENDPOINT,
+  LEGACY_ENDPOINTS_ANNOTATION,
+  isLegacyEndpointsComponentType,
+  endpointProtocol,
+  endpointTypeKey,
+  parseEndpointTypeKey,
+  exposableVisibilities,
+  endpointVisibilities,
+  endpointTypeCandidates,
+  endpointTypeOptions,
+  endpointTypeProtocols,
+  protocolForEndpointType,
+  defaultEndpointType,
+  resolveEndpointType,
+  workloadEndpointsForSave,
+  type AllowedEndpointTypeEntry,
+  type EndpointTypeKind,
+  type EndpointTypeOption,
+  type ExposableEndpoint,
+  type EndpointExposureChoice,
+  type EndpointExposures,
+} from './utils/endpointExposure';
+export {
+  endpointManagingComponent,
+  endpointManagingReleaseLine,
+  type EndpointOwner,
+} from './utils/endpointOwnership';
+export {
+  toDnsLabel,
+  componentEndpointName,
+  buildComponentEndpoint,
+  releaseLineEndpointInputs,
+  type ComponentEndpointInput,
+  type ComponentEndpointSummary,
+  type ReleaseLineEndpointTarget,
+} from './utils/componentEndpoint';
+export {
+  planEndpointFollow,
+  emptyEndpointFollowResult,
+  checkPromotion,
+  promotionBlockedMessage,
+  type PromotionBlocker,
+  type EndpointFollowAction,
+  type EndpointFollowResult,
+  type EndpointFollowStep,
+  type FollowingEndpoint,
+} from './utils/endpointFollow';
+
+// Feature flags types
+export type { OpenRitiFeatures, FeatureName } from './types/features';
+
+// BFF response & request types (hand-written, decoupled from generated client)
+export type {
+  APIResponse,
+  ListResponse,
+  NamespaceResponse,
+  ProjectResponse,
+  DeploymentPipelineResponse,
+  PromotionPath,
+  TargetEnvironmentRef,
+  ComponentResponse,
+  ComponentTypeRef,
+  ComponentTypeResponse,
+  AllowedTraitResponse,
+  PatchComponentRequest,
+  ComponentWorkflowConfig,
+  ComponentTraitResponse,
+  ComponentTraitRequest,
+  UpdateComponentTraitsRequest,
+  TraitResponse,
+  ClusterComponentTypeResponse,
+  ClusterTraitResponse,
+  WorkflowResponse,
+  ComponentWorkflowRunResponse,
+  ComponentWorkflowConfigResponse,
+  ComponentWorkflowRunStatusResponse,
+  WorkflowStepStatus,
+  ComponentWorkflowRunLogEntry,
+  ComponentWorkflowRunEventEntry,
+  BuildResponse,
+  BuildTemplateResponse,
+  BuildTemplateParameter,
+  DataPlaneRef,
+  EnvironmentResponse,
+  AgentConnectionStatusResponse,
+  DataPlaneResponse,
+  ClusterDataPlaneResponse,
+  WorkflowPlaneResponse,
+  ObservabilityPlaneResponse,
+  ReleaseBindingEndpointURLDetails,
+  ReleaseBindingEndpoint,
+  ReleaseBindingResponse,
+  ReleaseBindingCondition,
+  ResourceReleaseBindingResponse,
+  ResolvedEndpointBackend,
+  EndpointServiceURL,
+  ProjectReleaseBindingResponse,
+  ResolvedResourceOutput,
+  ResourceSecretKeyRef,
+  ResourceConfigMapKeyRef,
+  WorkloadOverrides,
+  ContainerOverride,
+  ComponentReleaseResponse,
+  ComponentSchemaResponse,
+  BindingResponse,
+  BindingStatus,
+  ServiceBinding,
+  WebApplicationBinding,
+  ScheduledTaskBinding,
+  EndpointStatus,
+  ExposedEndpoint,
+  WorkloadType,
+  WorkloadResponse,
+  Container,
+  EnvVar,
+  FileVar,
+  EnvVarValueFrom,
+  SecretKeyRef,
+  WorkloadEndpoint,
+  WorkloadEndpointProtocol,
+  Dependency,
+  DependencyEnvBindings,
+  WorkloadOwner,
+  Schema,
+  SecretReferenceResponse,
+  SecretReferenceTargetPlane,
+  SecretStoreReference,
+  SecretDataSourceInfo,
+  RemoteReferenceInfo,
+  SubjectType,
+  UserCapabilitiesResponse,
+  SubjectContext,
+  ActionCapability,
+  CapabilityResource,
+  CapabilityConstraints,
+  ReleaseResponse,
+  ReleaseSpec,
+  ReleaseStatus,
+  ReleaseOwner,
+  Resource,
+  ResourceStatus,
+  Condition,
+  PromoteComponentRequest,
+  DeployReleaseRequest,
+  PatchReleaseBindingRequest,
+  CreateComponentReleaseRequest,
+  ReleaseLineSummary,
+  ReleaseLineEnvironmentSummary,
+  ReleaseLineOverrides,
+  ReleaseLineResource,
+} from './types/bff-types';
+
+// Convenience aliases for backwards compatibility
+import type {
+  BuildResponse,
+  WorkloadResponse,
+  ComponentResponse,
+  ComponentWorkflowRunStatusResponse,
+} from './types/bff-types';
+import type { OpenRitiComponents } from '@openriti/openriti-client-node';
+
+export type ModelsBuild = BuildResponse;
+export type ModelsWorkload = WorkloadResponse;
+/** Full K8s Workload resource type from the OpenAPI spec */
+export type WorkloadResource = OpenRitiComponents['schemas']['Workload'];
+/** Spec portion of a WorkloadResource */
+export type WorkloadSpec = NonNullable<WorkloadResource['spec']>;
+/**
+ * A resource dependency entry under Workload.spec.dependencies.resources[].
+ * Binds named outputs of a Resource into the consuming container as env vars
+ * (envBindings) and file mounts (fileBindings).
+ */
+export type ResourceDependency =
+  OpenRitiComponents['schemas']['WorkloadResourceDependency'];
+/**
+ * An output declared on a (Cluster)ResourceType's spec.outputs[]. The "kind"
+ * (value / secretKeyRef / configMapKeyRef) is implicit in which field is set.
+ * Consumed by the resource-dependency editor to render one row per output.
+ */
+export type ResourceTypeOutput =
+  OpenRitiComponents['schemas']['ResourceTypeOutput'];
+/** ComponentRelease resource type from the OpenAPI spec */
+export type ComponentRelease =
+  OpenRitiComponents['schemas']['ComponentRelease'];
+export type ModelsCompleteComponent = ComponentResponse;
+export type WorkflowRunStatusResponse = ComponentWorkflowRunStatusResponse;
+
+// Re-export types from separate OpenAPI specs (not part of this migration)
+export type {
+  OpenRitiComponents,
+  ObservabilityComponents,
+  AIRCAAgentComponents,
+} from '@openriti/openriti-client-node';
+
+// Workflow status helpers (shared by build/workflow log + event tabs)
+export { isTerminalStatus, isStepLive } from './workflowStatus';
+
+// Observability types — aligned with /api/v1/logs/query response schema
+import type { ObservabilityComponents } from '@openriti/openriti-client-node';
+
+/** A single component log entry returned by the unified logs query endpoint */
+export type ComponentLogEntry =
+  ObservabilityComponents['schemas']['ComponentLogEntry'];
+
+/** A single workflow/build log entry returned by the unified logs query endpoint */
+export type WorkflowLogEntry =
+  ObservabilityComponents['schemas']['WorkflowLogEntry'];
+
+/**
+ * Response from the unified /api/v1/logs/query endpoint.
+ * `logs` is ComponentLogEntry[] when using ComponentSearchScope,
+ * WorkflowLogEntry[] when using WorkflowSearchScope.
+ */
+export type LogsQueryResponse =
+  ObservabilityComponents['schemas']['LogsQueryResponse'];
+
+/** A single Kubernetes event entry returned by the /api/v1/events/query endpoint */
+export type ComponentEventEntry =
+  ObservabilityComponents['schemas']['EventEntry'];
+
+/** Response from the /api/v1/events/query endpoint. */
+export type EventsQueryResponse =
+  ObservabilityComponents['schemas']['EventsQueryResponse'];

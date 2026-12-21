@@ -10,8 +10,8 @@ export {
   buildNotReadyCondition,
 } from './fixtures';
 export {
-  createMockOpenChoreoClient,
-  type MockOpenChoreoClient,
+  createMockOpenRitiClient,
+  type MockOpenRitiClient,
   mockComponentEntity,
   mockSystemEntity,
 } from './frontend';

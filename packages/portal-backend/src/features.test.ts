@@ -16,8 +16,8 @@ describe('portalBackendFeatures', () => {
     expect((portalBackendFeatures as any).featureType).toBe('loader');
   });
 
-  it('registers the OpenChoreo service factories ahead of the plugins', () => {
-    // openchoreo-backend depends on the AnnotationStore initialized by the
+  it('registers the OpenRiti service factories ahead of the plugins', () => {
+    // openriti-backend depends on the AnnotationStore initialized by the
     // catalog module, so the factories must be registered before any plugin.
     expect(portalServiceFactories).toEqual([
       immediateCatalogServiceFactory,

@@ -4,7 +4,7 @@ import {
 } from '@backstage/backend-plugin-api';
 import { createRouter } from './router';
 import { PlatformEnvironmentInfoService } from './services/PlatformEnvironmentService';
-import { openChoreoTokenServiceRef } from '@openriti/openriti-auth';
+import { openRitiTokenServiceRef } from '@openriti/openriti-auth';
 
 /**
  * platformEngineerCorePlugin backend plugin
@@ -19,21 +19,21 @@ export const platformEngineerCorePlugin = createBackendPlugin({
         logger: coreServices.logger,
         httpRouter: coreServices.httpRouter,
         config: coreServices.rootConfig,
-        tokenService: openChoreoTokenServiceRef,
+        tokenService: openRitiTokenServiceRef,
       },
       async init({ logger, config, httpRouter, tokenService }) {
-        const openchoreoConfig = config.getOptionalConfig('openriti');
+        const openritiConfig = config.getOptionalConfig('openriti');
 
-        if (!openchoreoConfig) {
+        if (!openritiConfig) {
           logger.info(
-            'Platform Engineer Core plugin disabled - no OpenChoreo configuration found',
+            'Platform Engineer Core plugin disabled - no OpenRiti configuration found',
           );
           return;
         }
 
         const platformEnvironmentService = new PlatformEnvironmentInfoService(
           logger,
-          openchoreoConfig.get('baseUrl'),
+          openritiConfig.get('baseUrl'),
         );
 
         httpRouter.use(

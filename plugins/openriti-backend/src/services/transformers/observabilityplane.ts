@@ -1,0 +1,33 @@
+import type { OpenRitiComponents } from '@openriti/openriti-client-node';
+import type { ObservabilityPlaneResponse } from '@openriti/backstage-plugin-common';
+import {
+  getName,
+  getNamespace,
+  getCreatedAt,
+  getDisplayName,
+  getDescription,
+  deriveStatus,
+} from './common';
+
+type ObservabilityPlane = OpenRitiComponents['schemas']['ObservabilityPlane'];
+
+export function transformObservabilityPlane(
+  plane: ObservabilityPlane,
+): ObservabilityPlaneResponse {
+  return {
+    name: getName(plane) ?? '',
+    namespace: getNamespace(plane) ?? '',
+    displayName: getDisplayName(plane),
+    description: getDescription(plane),
+    observerURL: plane.spec?.observerURL,
+    agentConnection: plane.status?.agentConnection
+      ? {
+          connected: plane.status.agentConnection.connected,
+          connectedAgents: plane.status.agentConnection.connectedAgents,
+          lastConnectedTime: plane.status.agentConnection.lastConnectedTime,
+        }
+      : undefined,
+    createdAt: getCreatedAt(plane) ?? '',
+    status: deriveStatus(plane),
+  };
+}

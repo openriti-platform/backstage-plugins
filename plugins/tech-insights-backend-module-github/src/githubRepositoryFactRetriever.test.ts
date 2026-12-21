@@ -89,7 +89,7 @@ describe('githubRepositoryFactRetriever', () => {
             annotations: {
               'backstage.io/source-location':
                 'url:https://github.com/org/repo/tree/release-lines-next/svc/',
-              'openchoreo.io/branch': 'release-lines-next',
+              'openriti.io/branch': 'release-lines-next',
             },
           },
         },
@@ -323,7 +323,7 @@ describe('githubRepositoryFactRetriever', () => {
       ]);
     });
 
-    it('reads the branch from openchoreo.io/branch without config', async () => {
+    it('reads the branch from openriti.io/branch without config', async () => {
       mockGetEntities.mockResolvedValue({
         items: [
           {
@@ -332,7 +332,7 @@ describe('githubRepositoryFactRetriever', () => {
               ...component.metadata,
               annotations: {
                 ...sourceLocation,
-                'openchoreo.io/branch': 'feature/login',
+                'openriti.io/branch': 'feature/login',
               },
             },
           },

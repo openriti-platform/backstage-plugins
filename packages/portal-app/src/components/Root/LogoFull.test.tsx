@@ -51,7 +51,7 @@ describe('LogoFull', () => {
 });
 
 describe('LogoIcon', () => {
-  it('renders the OpenChoreo mark by default', () => {
+  it('renders the OpenRiti mark by default', () => {
     const { container } = renderWithBranding(<LogoIcon />);
     expect(container.querySelector('svg')).toBeInTheDocument();
   });

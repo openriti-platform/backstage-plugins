@@ -1,1 +1,0 @@
-export { OpenChoreoAboutCard } from './OpenChoreoAboutCard';

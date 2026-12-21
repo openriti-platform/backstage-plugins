@@ -16,7 +16,7 @@ export interface HomeLayoutItem {
 
 export const DEFAULT_HOME_LAYOUT: HomeLayoutItem[] = [
   { widget: 'HomePageStarredEntities', width: 6 },
-  { widget: 'OpenChoreoRecentlyVisited', width: 6 },
+  { widget: 'OpenRitiRecentlyVisited', width: 6 },
 ];
 
 // Reads `openriti.home.defaultLayout`, skipping malformed entries.

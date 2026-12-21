@@ -1,7 +1,4 @@
-import {
-  OpenChoreoIcon,
-  useBranding,
-} from '@openriti/backstage-design-system';
+import { OpenRitiIcon, useBranding } from '@openriti/backstage-design-system';
 
 const LogoIcon = () => {
   const branding = useBranding();
@@ -16,7 +13,7 @@ const LogoIcon = () => {
     );
   }
 
-  return <OpenChoreoIcon />;
+  return <OpenRitiIcon />;
 };
 
 export default LogoIcon;

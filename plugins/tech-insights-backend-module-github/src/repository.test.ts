@@ -208,16 +208,16 @@ describe('branchCandidates', () => {
   it('takes only a configured branch annotation when present', () => {
     expect(
       branchCandidates(
-        entityWith({ 'openchoreo.io/branch': 'feature/login' }),
+        entityWith({ 'openriti.io/branch': 'feature/login' }),
         repository,
-        ['openchoreo.io/branch'],
+        ['openriti.io/branch'],
       ),
     ).toEqual(['feature/login']);
   });
 
   it('falls back to each leading part of the URL ref path, shortest first', () => {
     expect(
-      branchCandidates(entityWith({}), repository, ['openchoreo.io/branch']),
+      branchCandidates(entityWith({}), repository, ['openriti.io/branch']),
     ).toEqual(['feature', 'feature/login', 'feature/login/svc']);
   });
 
@@ -279,8 +279,8 @@ describe('resolveBranch', () => {
       '/branches/release/1.x': { status: 200, body: {} },
     });
     const resolved = await resolve(api, {
-      annotations: { 'openchoreo.io/branch': 'release/1.x' },
-      branchAnnotations: ['openchoreo.io/branch'],
+      annotations: { 'openriti.io/branch': 'release/1.x' },
+      branchAnnotations: ['openriti.io/branch'],
     });
     expect(resolved?.branch.name).toBe('release/1.x');
   });
@@ -347,10 +347,10 @@ describe('resolveBranch', () => {
 });
 
 describe('readGithubFactsOptions', () => {
-  it('reads the branch from openchoreo.io/branch by default', () => {
+  it('reads the branch from openriti.io/branch by default', () => {
     expect(
       readGithubFactsOptions(new ConfigReader({})).branchAnnotations,
-    ).toEqual(['openchoreo.io/branch']);
+    ).toEqual(['openriti.io/branch']);
   });
 
   it('lets an empty branchAnnotations turn the default off', () => {

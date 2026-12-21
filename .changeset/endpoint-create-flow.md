@@ -23,7 +23,7 @@ The wizard asks for:
 
 The wizard can also add an API schema to the Endpoint. It is optional and off by
 default; turned on, it starts from the first backend's workload endpoint schema
-and can be edited. The new `openchoreo:endpoint:create` action
+and can be edited. The new `openriti:endpoint:create` action
 creates the Endpoint and adds it, with the API entity for its schema, to the
 catalog straight away.
 
@@ -31,4 +31,4 @@ An Endpoint's API entity is named `endpoint-<name>`. When that would exceed the
 catalog's 63-character limit, the name is cut and suffixed with a hash of the
 Endpoint name, so long Endpoint names still get their API entity.
 
-Creating Endpoints is gated by the new `openchoreo.endpoint.create` permission.
+Creating Endpoints is gated by the new `openriti.endpoint.create` permission.

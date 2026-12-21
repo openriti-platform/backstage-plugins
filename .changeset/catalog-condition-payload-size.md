@@ -6,7 +6,7 @@ Shrink the catalog visibility condition so portal search stops failing for
 users who belong to many projects.
 
 `catalog.entity.read` resolves to a conditional decision carrying the user's
-capability paths for every OpenChoreo-managed kind. The permission framework
+capability paths for every OpenRiti-managed kind. The permission framework
 repeats that payload once per authorized resource when it batches checks back
 to the catalog, and the catalog parses the batch with a fixed 100 KB body
 limit. A user holding a project-scoped role in each of their projects produced

@@ -3,10 +3,10 @@ import useAsync from 'react-use/esm/useAsync';
 import { useApi } from '@backstage/core-plugin-api';
 import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
 import { catalogApiRef, EntityRefLink } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-import { openChoreoClientApiRef } from '@openriti/backstage-plugin';
+import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { openRitiClientApiRef } from '@openriti/backstage-plugin';
 import { getNodeColor } from '@openriti/backstage-plugin-react';
-import { useChoreoTokens } from '@openriti/backstage-design-system';
+import { useRitiTokens } from '@openriti/backstage-design-system';
 import {
   List,
   ListItem,
@@ -141,7 +141,7 @@ function statusColor(status: EnvDeployment['status'], theme: Theme): string {
 const DeploymentItem = ({ row }: { row: DeploymentRow }) => {
   const classes = useStyles();
   const theme = useTheme();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   const rowStatus = aggregateStatus(row.environments);
 
   return (
@@ -221,7 +221,7 @@ const DeploymentItemSkeleton = () => {
 // MAX_COMPONENTS. The card and title come from the widget's card extension.
 export const RecentDeploymentsContent = () => {
   const catalogApi = useApi(catalogApiRef);
-  const client = useApi(openChoreoClientApiRef);
+  const client = useApi(openRitiClientApiRef);
   const [collapsed, setCollapsed] = useState(true);
 
   const {
@@ -240,7 +240,7 @@ export const RecentDeploymentsContent = () => {
       limit: MAX_COMPONENTS,
       orderFields: [
         {
-          field: `metadata.annotations.${CHOREO_ANNOTATIONS.CREATED_AT}`,
+          field: `metadata.annotations.${RITI_ANNOTATIONS.CREATED_AT}`,
           order: 'desc',
         },
       ],
@@ -258,7 +258,7 @@ export const RecentDeploymentsContent = () => {
       components.map(async (entity): Promise<DeploymentRow | null> => {
         const releaseLine =
           entity.kind === 'ReleaseLine'
-            ? entity.metadata.annotations?.[CHOREO_ANNOTATIONS.RELEASE_LINE] ??
+            ? entity.metadata.annotations?.[RITI_ANNOTATIONS.RELEASE_LINE] ??
               entity.metadata.name
             : undefined;
         const environments = (await client.fetchEnvironmentInfo(

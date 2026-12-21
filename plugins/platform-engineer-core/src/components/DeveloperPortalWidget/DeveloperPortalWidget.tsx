@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { fetchDistinctDeployedComponentsCount } from '../../api/distinctDeployedComponents';
 import { SummaryWidgetWrapper } from '@openriti/backstage-plugin-react';
@@ -17,7 +17,7 @@ export const DeveloperPortalWidget = () => {
   const [error, setError] = useState<string | null>(null);
 
   const discovery = useApi(discoveryApiRef);
-  const fetchApi = useApi(openChoreoFetchApiRef);
+  const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
 
   const fetchData = useCallback(async () => {

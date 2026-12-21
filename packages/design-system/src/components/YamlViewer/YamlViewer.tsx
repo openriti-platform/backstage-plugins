@@ -5,7 +5,7 @@ import oneDark from 'react-syntax-highlighter/dist/cjs/styles/prism/one-dark';
 import oneLight from 'react-syntax-highlighter/dist/cjs/styles/prism/one-light';
 import { useTheme } from '@material-ui/core/styles';
 import { Box } from '@material-ui/core';
-import { useChoreoTokens } from '../../theme/useChoreoTokens';
+import { useRitiTokens } from '../../theme/useRitiTokens';
 
 SyntaxHighlighter.registerLanguage('yaml', yaml);
 
@@ -66,7 +66,7 @@ export const YamlViewer: React.FC<YamlViewerProps> = ({
   style,
 }) => {
   const theme = useTheme();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   const isDarkMode = tokens.mode === 'dark';
 
   // Select theme based on Material-UI palette type

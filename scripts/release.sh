@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Release script for Backstage OpenChoreo
+# Release script for Backstage OpenRiti
 # This script helps create consistent releases for both Docker image and Helm chart
 
 set -e

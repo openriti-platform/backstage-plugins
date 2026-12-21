@@ -1,0 +1,49 @@
+{
+  "name": "@openriti/openriti-client-node",
+  "version": "1.4.0-m.3",
+  "description": "OpenRiti API client with auto-generated TypeScript types",
+  "license": "Apache-2.0",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openriti-platform/backstage-plugins.git",
+    "directory": "packages/openriti-client-node"
+  },
+  "backstage": {
+    "role": "node-library"
+  },
+  "openRitiVersion": "1.0.0",
+  "scripts": {
+    "start": "backstage-cli package start",
+    "build": "backstage-cli package build",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test",
+    "clean": "backstage-cli package clean",
+    "clean:generated": "rimraf src/generated src/version.ts",
+    "generate:clients": "bash ../../node_modules/@openriti/openapi-client-generator-node/scripts/generate-client.sh --config openapi-config.json",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
+  },
+  "dependencies": {
+    "@backstage/backend-plugin-api": "^1.12.0",
+    "@backstage/config": "^1.3.11",
+    "@backstage/errors": "^1.4.0",
+    "json-schema": "0.4.0",
+    "openapi-fetch": "0.13.8"
+  },
+  "devDependencies": {
+    "@backstage/cli": "^0.36.8",
+    "@openriti/openapi-client-generator-node": "workspace:^",
+    "openapi-typescript": "7.10.1",
+    "rimraf": "5.0.10"
+  },
+  "files": [
+    "dist"
+  ]
+}

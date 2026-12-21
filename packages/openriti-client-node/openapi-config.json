@@ -1,0 +1,25 @@
+{
+  "outputDir": "src/generated",
+  "specs": [
+    {
+      "name": "openriti",
+      "input": "openapi/openriti-api.yaml",
+      "description": "OpenRiti API"
+    },
+    {
+      "name": "observability",
+      "input": "openapi/openriti-observability-api.yaml",
+      "description": "OpenRiti Observability API"
+    },
+    {
+      "name": "ai-rca-agent",
+      "input": "openapi/openriti-ai-rca-agent.yaml",
+      "description": "OpenRiti AI RCA Agent API"
+    }
+  ],
+  "versionField": "openRitiVersion",
+  "versionFile": "src/version.ts",
+  "lastSyncCommit": "12dce69e",
+  "lastSyncDate": "2026-11-19T13:26:45+05:30",
+  "lastSyncDescription": "feat: make the Backstage portal excludable at install time (#5200)"
+}

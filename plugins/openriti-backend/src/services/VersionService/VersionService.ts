@@ -1,0 +1,42 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+  type OpenRitiComponents,
+} from '@openriti/openriti-client-node';
+
+export type PlatformVersion = OpenRitiComponents['schemas']['VersionResponse'];
+
+/**
+ * Service for retrieving the deployed OpenRiti platform version.
+ * Calls the OpenRiti API server's public, unauthenticated `/version`
+ * endpoint (served at the API root, outside `/api/v1`).
+ */
+export class VersionService {
+  private readonly logger: LoggerService;
+  private readonly baseUrl: string;
+
+  public constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+  }
+
+  async fetchPlatformVersion(): Promise<PlatformVersion> {
+    try {
+      this.logger.debug('Fetching platform version');
+
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET('/version');
+      assertApiResponse({ data, error, response }, 'fetch platform version');
+
+      return data!;
+    } catch (error: unknown) {
+      this.logger.error('Error fetching platform version:', error as Error);
+      throw error;
+    }
+  }
+}

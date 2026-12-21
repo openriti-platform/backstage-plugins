@@ -55,7 +55,7 @@ mcpActions:
 The server is served at `/api/mcp-actions/v1/check-authoring`. The Portal
 Assistant points `BACKSTAGE_MCP_URL` at it; the OpenRiti Helm chart sets it
 to the in-cluster Backstage Service when Scorecards is enabled. Every call runs as the signed-in
-user (openchoreo/openchoreo#5502); there is no static token.
+user (openriti-platform/openriti#5502); there is no static token.
 
 `backend.actions.filter` is not set: the MCP server and the scaffolder read
 the same action list, so a global filter would hide actions from both.
@@ -63,7 +63,7 @@ the same action list, so a global filter would hide actions from both.
 ## How the Portal Assistant saves a check
 
 1. In a check-authoring chat, the drawer sends the user's Backstage token to
-   the `openchoreo-portal-assistant-backend` forwarder, which verifies it and
+   the `openriti-portal-assistant-backend` forwarder, which verifies it and
    issues a short-lived token on the user's behalf, valid only for
    `mcp-actions`. The user's own token is not forwarded, and other chats get no
    token.

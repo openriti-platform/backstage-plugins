@@ -23,7 +23,7 @@ export function mockComponentEntity(
       namespace: overrides.namespace ?? 'default',
       description: overrides.description,
       annotations: {
-        'openchoreo.io/namespace': 'test-ns',
+        'openriti.io/namespace': 'test-ns',
         ...overrides.annotations,
       },
       tags: overrides.tags ?? ['service'],
@@ -53,7 +53,7 @@ export function mockSystemEntity(
       name,
       namespace: overrides.namespace ?? 'default',
       annotations: {
-        'openchoreo.io/namespace': 'test-ns',
+        'openriti.io/namespace': 'test-ns',
         ...overrides.annotations,
       },
     },

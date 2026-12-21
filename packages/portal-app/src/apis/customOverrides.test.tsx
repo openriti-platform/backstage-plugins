@@ -85,12 +85,12 @@ describe('customOverrides', () => {
 
     // SignInPage, Translation override (catalog-import), and the two
     // swappable-component overrides: core-progress (PageLoader) and
-    // core-page-layout (OpenChoreoPageLayout).
+    // core-page-layout (OpenRitiPageLayout).
     //
     // The assistant's LogRowAction renderer used to be a fifth entry here. It
     // now ships from the assistant plugin's own alpha module so the shell
     // carries no dependency on the private plugin — see
-    // plugins/openchoreo-portal-assistant/src/alpha.tsx.
+    // plugins/openriti-portal-assistant/src/alpha.tsx.
     expect(extensions).toHaveLength(4);
     expect(extensions.map(e => e.id)).toContain('component:app/progress');
     expect(extensions.map(e => e.id)).toContain('component:app/page-layout');

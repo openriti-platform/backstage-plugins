@@ -5,7 +5,7 @@ import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
  * Root HTTP router service factory pre-configured with the OpenRiti IDP
  * token header middleware.
  *
- * The middleware reads the IDP token from the x-openchoreo-token header and
+ * The middleware reads the IDP token from the x-openriti-token header and
  * establishes the AsyncLocalStorage context so getUserTokenFromContext() works
  * in the permission policy and elsewhere. It must wrap ALL route handlers,
  * which is why it is registered on the root HTTP router before applyDefaults().

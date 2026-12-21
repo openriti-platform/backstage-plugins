@@ -1,0 +1,52 @@
+{
+  "name": "@openriti/backstage-plugin-openriti-portal-assistant-backend",
+  "version": "1.4.0-m.3",
+  "license": "Apache-2.0",
+  "private": true,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openriti-platform/backstage-plugins.git",
+    "directory": "plugins/openriti-portal-assistant-backend"
+  },
+  "backstage": {
+    "role": "backend-plugin",
+    "pluginId": "openriti-portal-assistant-backend",
+    "pluginPackages": [
+      "@openriti/backstage-plugin-openriti-portal-assistant-backend"
+    ]
+  },
+  "scripts": {
+    "start": "backstage-cli package start",
+    "build": "backstage-cli package build",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test",
+    "clean": "backstage-cli package clean",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
+  },
+  "dependencies": {
+    "@backstage/backend-defaults": "^0.19.0",
+    "@backstage/backend-plugin-api": "^1.12.0",
+    "@backstage/errors": "^1.4.0",
+    "express": "4.22.3",
+    "express-promise-router": "4.1.1",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@backstage/backend-test-utils": "^1.12.0",
+    "@backstage/cli": "^0.36.8",
+    "@types/express": "4.17.21",
+    "@types/supertest": "6.0.2",
+    "supertest": "7.0.0"
+  },
+  "files": [
+    "dist"
+  ]
+}

@@ -1,9 +1,9 @@
 import { ConfigReader } from '@backstage/config';
 import { resolveAsyncFeatures } from '@backstage/frontend-defaults';
-import openchoreoCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
-import openchoreoPluginAlpha, {
-  openChoreoAppModule,
+import openritiCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openritiObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openritiPluginAlpha, {
+  openRitiAppModule,
 } from '@openriti/backstage-plugin/alpha';
 import platformEngineerCorePluginAlpha from '@openriti/backstage-plugin-platform-engineer-core/alpha';
 
@@ -43,13 +43,13 @@ describe('portal feature loader', () => {
     ],
     [
       'Build (CI) before Deploy (base) in the `deployment` tab group',
-      openchoreoCiPluginAlpha,
-      openchoreoPluginAlpha,
+      openritiCiPluginAlpha,
+      openritiPluginAlpha,
     ],
     [
       'Platform Overview before Platform Logs',
       platformEngineerCorePluginAlpha,
-      openchoreoObservabilityPluginAlpha,
+      openritiObservabilityPluginAlpha,
     ],
   ])('keeps %s', (_label, first, second) => {
     it('in the declared order', () => {
@@ -88,18 +88,18 @@ describe('portal feature loader', () => {
     });
 
     // Resolution expands loaders but does *not* de-duplicate features, so
-    // `openChoreoAppModule` arrives twice: once from its explicit slot near the
+    // `openRitiAppModule` arrives twice: once from its explicit slot near the
     // top of `portalFeatures`, and again from the nested
     // `@openriti/backstage-plugin/alpha` loader much further down.
     expect(
-      features.filter(f => f === openChoreoAppModule).length,
+      features.filter(f => f === openRitiAppModule).length,
     ).toBeGreaterThan(1);
 
     // That is safe only because `prepareSpecializedApp` de-duplicates on first
     // insertion, so the early slot is the one that takes effect — which is what
     // keeps the module's API overrides ahead of the `withOverrides` below it.
     // Removing the explicit slot as "redundant" would silently move it.
-    expect(features.indexOf(openChoreoAppModule)).toBeLessThan(
+    expect(features.indexOf(openRitiAppModule)).toBeLessThan(
       features.indexOf(customAppModule),
     );
   });

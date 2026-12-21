@@ -10,12 +10,10 @@
 # dist-tag for each package that is not on the registry yet. It holds no code,
 # and it does not set `latest`: the release workflow sets the real dist-tags.
 #
-# Order for a new package (or the move from @openchoreo to @openriti):
+# Order for a new package:
 #   1. scripts/bootstrap-npm-packages.sh --execute
 #   2. scripts/configure-npm-trusted-publishers.sh --execute
 #   3. release as usual
-#   4. after the first real @openriti release:
-#      scripts/bootstrap-npm-packages.sh --deprecate-old
 #
 # Prerequisites
 #   - npm >= 11.5.1
@@ -23,9 +21,8 @@
 #   - 2FA on the npm account; npm asks for a one-time password per publish
 #
 # Usage
-#   scripts/bootstrap-npm-packages.sh                  # show what is missing
-#   scripts/bootstrap-npm-packages.sh --execute        # publish placeholders
-#   scripts/bootstrap-npm-packages.sh --deprecate-old  # deprecate @openchoreo/*
+#   scripts/bootstrap-npm-packages.sh            # show what is missing
+#   scripts/bootstrap-npm-packages.sh --execute  # publish placeholders
 
 set -euo pipefail
 
@@ -40,10 +37,9 @@ BOOTSTRAP_TAG="bootstrap"
 MODE="dry-run"
 case "${1:-}" in
     --execute) MODE="execute" ;;
-    --deprecate-old) MODE="deprecate-old" ;;
     "") ;;
     *)
-        echo "Usage: $0 [--execute|--deprecate-old]" >&2
+        echo "Usage: $0 [--execute]" >&2
         exit 1
         ;;
 esac
@@ -57,66 +53,43 @@ mapfile -t PACKAGES < <(
     '
 )
 
-# The name each package had before the move to @openriti.
-old_name() {
-    echo "$1" | sed -e 's#^@openriti/#@openchoreo/#' -e 's#openriti#openchoreo#g'
-}
-
 exists() {
     npm view "$1" name --registry "${REGISTRY}" >/dev/null 2>&1
 }
 
 failed=()
 
-if [ "${MODE}" = "deprecate-old" ]; then
-    for pkg in "${PACKAGES[@]}"; do
-        old="$(old_name "${pkg}")"
-        if ! exists "${old}"; then
-            echo "skip    ${old} (not on the registry)"
-            continue
-        fi
-        if ! exists "${pkg}"; then
-            echo "skip    ${old} (${pkg} is not published yet)"
-            continue
-        fi
-        echo "== deprecate ${old} -> ${pkg}"
-        npm deprecate "${old}" \
-            "OpenChoreo is now OpenRiti. This package moved to ${pkg}." \
-            --registry "${REGISTRY}" || failed+=("${old}")
-    done
-else
-    work="$(mktemp -d)"
-    trap 'rm -rf "${work}"' EXIT
-    for pkg in "${PACKAGES[@]}"; do
-        if exists "${pkg}"; then
-            echo "exists  ${pkg}"
-            continue
-        fi
-        if [ "${MODE}" = "dry-run" ]; then
-            echo "missing ${pkg} (would publish ${BOOTSTRAP_VERSION} --tag ${BOOTSTRAP_TAG})"
-            continue
-        fi
-        dir="${work}/$(echo "${pkg}" | tr '/@' '__')"
-        mkdir -p "${dir}"
-        (cd "${dir}" && PKG="${pkg}" VERSION="${BOOTSTRAP_VERSION}" REPO="${REPOSITORY_URL}" node -e '
-            const fs = require("fs");
-            fs.writeFileSync("package.json", JSON.stringify({
-                name: process.env.PKG,
-                version: process.env.VERSION,
-                description: "Placeholder that reserves this name. Releases are published from the OpenRiti Backstage plugins repository.",
-                license: "Apache-2.0",
-                repository: { type: "git", url: process.env.REPO },
-                files: ["README.md"],
-            }, null, 2) + "\n");
-            fs.writeFileSync("README.md", `# ${process.env.PKG}\n\nThis version only reserves the package name. Use a released version instead.\n`);
-        ')
-        echo "== publish ${pkg}@${BOOTSTRAP_VERSION} --tag ${BOOTSTRAP_TAG}"
-        (cd "${dir}" && npm publish \
-            --access public \
-            --tag "${BOOTSTRAP_TAG}" \
-            --registry "${REGISTRY}") || failed+=("${pkg}")
-    done
-fi
+work="$(mktemp -d)"
+trap 'rm -rf "${work}"' EXIT
+for pkg in "${PACKAGES[@]}"; do
+    if exists "${pkg}"; then
+        echo "exists  ${pkg}"
+        continue
+    fi
+    if [ "${MODE}" = "dry-run" ]; then
+        echo "missing ${pkg} (would publish ${BOOTSTRAP_VERSION} --tag ${BOOTSTRAP_TAG})"
+        continue
+    fi
+    dir="${work}/$(echo "${pkg}" | tr '/@' '__')"
+    mkdir -p "${dir}"
+    (cd "${dir}" && PKG="${pkg}" VERSION="${BOOTSTRAP_VERSION}" REPO="${REPOSITORY_URL}" node -e '
+        const fs = require("fs");
+        fs.writeFileSync("package.json", JSON.stringify({
+            name: process.env.PKG,
+            version: process.env.VERSION,
+            description: "Placeholder that reserves this name. Releases are published from the OpenRiti Backstage plugins repository.",
+            license: "Apache-2.0",
+            repository: { type: "git", url: process.env.REPO },
+            files: ["README.md"],
+        }, null, 2) + "\n");
+        fs.writeFileSync("README.md", `# ${process.env.PKG}\n\nThis version only reserves the package name. Use a released version instead.\n`);
+    ')
+    echo "== publish ${pkg}@${BOOTSTRAP_VERSION} --tag ${BOOTSTRAP_TAG}"
+    (cd "${dir}" && npm publish \
+        --access public \
+        --tag "${BOOTSTRAP_TAG}" \
+        --registry "${REGISTRY}") || failed+=("${pkg}")
+done
 
 echo
 if [ "${#failed[@]}" -gt 0 ]; then

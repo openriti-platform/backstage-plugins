@@ -1,0 +1,252 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+  fetchAllPages,
+} from '@openriti/openriti-client-node';
+import type {
+  TraitResponse,
+  ComponentTraitResponse,
+  UpdateComponentTraitsRequest as UpdateTraitsRequest,
+} from '@openriti/backstage-plugin-common';
+import {
+  getName,
+  getDisplayName,
+  getDescription,
+  getCreatedAt,
+} from '../transformers/common';
+import type { ApiListResponse, ApiSchemaResponse } from '../types';
+
+type TraitListResponse = ApiListResponse<TraitResponse>;
+
+export type ComponentTrait = ComponentTraitResponse;
+export type UpdateComponentTraitsRequest = UpdateTraitsRequest;
+
+export class TraitInfoService {
+  private logger: LoggerService;
+  private baseUrl: string;
+
+  constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+  }
+
+  async fetchTraits(
+    namespaceName: string,
+    _page: number = 1,
+    _pageSize: number = 100,
+    token?: string,
+  ): Promise<TraitListResponse> {
+    this.logger.debug(`Fetching traits for namespace: ${namespaceName}`);
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const allTraits = await fetchAllPages(cursor =>
+        client
+          .GET('/api/v1/namespaces/{namespaceName}/traits', {
+            params: {
+              path: { namespaceName },
+              query: { limit: 100, cursor },
+            },
+          })
+          .then(res => {
+            assertApiResponse(res, 'fetch traits');
+            return res.data;
+          }),
+      );
+
+      const items = allTraits.map(trait => ({
+        name: getName(trait) ?? '',
+        displayName: getDisplayName(trait),
+        description: getDescription(trait),
+        createdAt: getCreatedAt(trait) ?? '',
+      }));
+
+      this.logger.debug(
+        `Successfully fetched ${items.length} traits for namespace: ${namespaceName}`,
+      );
+
+      return {
+        success: true,
+        data: {
+          items,
+          total: items.length,
+        },
+      } as TraitListResponse;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch traits for namespace ${namespaceName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+
+  async fetchTraitSchema(
+    namespaceName: string,
+    traitName: string,
+    token?: string,
+  ): Promise<ApiSchemaResponse> {
+    this.logger.debug(
+      `Fetching schema for trait: ${traitName} in namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/traits/{traitName}/schema',
+        {
+          params: {
+            path: { namespaceName, traitName },
+          },
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'fetch trait schema');
+
+      this.logger.debug(`Successfully fetched schema for trait: ${traitName}`);
+
+      // Wrap in legacy response shape
+      return {
+        success: true,
+        data: data,
+      } as ApiSchemaResponse;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch schema for trait ${traitName} in namespace ${namespaceName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+
+  async fetchComponentTraits(
+    namespaceName: string,
+    _projectName: string,
+    componentName: string,
+    userToken?: string,
+  ): Promise<ComponentTrait[]> {
+    this.logger.debug(
+      `Fetching component traits for: ${componentName} in namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token: userToken,
+        logger: this.logger,
+      });
+
+      // In the new API, component traits are part of the Component spec
+      const { data, error, response } = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/components/{componentName}',
+        {
+          params: {
+            path: { namespaceName, componentName },
+          },
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'fetch component');
+
+      // Extract traits from component spec — shape matches ComponentTrait
+      const traits = (data!.spec?.traits ?? []) as ComponentTrait[];
+
+      this.logger.debug(
+        `Successfully fetched ${traits.length} traits for component: ${componentName}`,
+      );
+      return traits;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch component traits for ${componentName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+
+  async updateComponentTraits(
+    namespaceName: string,
+    _projectName: string,
+    componentName: string,
+    traits: UpdateComponentTraitsRequest,
+    userToken?: string,
+  ): Promise<ComponentTrait[]> {
+    this.logger.debug(
+      `Updating component traits for: ${componentName} in namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token: userToken,
+        logger: this.logger,
+      });
+
+      // First fetch the current component to get full spec
+      const {
+        data: component,
+        error: getError,
+        response: getResponse,
+      } = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/components/{componentName}',
+        {
+          params: {
+            path: { namespaceName, componentName },
+          },
+        },
+      );
+
+      assertApiResponse(
+        { data: component, error: getError, response: getResponse },
+        'fetch component',
+      );
+
+      if (!component!.spec?.owner) {
+        throw new Error(`Component ${componentName} is missing spec.owner`);
+      }
+
+      // Update the component with the new traits
+      const updatedComponent = {
+        metadata: component!.metadata,
+        spec: {
+          ...component!.spec,
+          owner: component!.spec.owner,
+          traits: traits.traits,
+        },
+      } as NonNullable<typeof component>;
+
+      const { data, error, response } = await client.PUT(
+        '/api/v1/namespaces/{namespaceName}/components/{componentName}',
+        {
+          params: {
+            path: { namespaceName, componentName },
+          },
+          body: updatedComponent,
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'update component traits');
+
+      // Extract updated traits from response
+      const updatedTraits = (data!.spec?.traits ?? []) as ComponentTrait[];
+
+      this.logger.debug(
+        `Successfully updated traits for component: ${componentName}`,
+      );
+      return updatedTraits;
+    } catch (error) {
+      this.logger.error(
+        `Failed to update component traits for ${componentName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+}

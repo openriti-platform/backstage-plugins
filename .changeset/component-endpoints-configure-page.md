@@ -17,7 +17,7 @@ endpoints are defined on its configure page after creation.
 The component's ComponentType decides what the configure page's Endpoints tab
 shows. Before upgrading, platform engineers annotate every
 (Cluster)ComponentType that predates Endpoints with
-`openchoreo.dev/legacy-endpoints: "true"`.
+`openriti.dev/legacy-endpoints: "true"`.
 
 - An annotated type gets the legacy form: the workload endpoint editor, with
   visibility on the workload (deprecated), served by the type's own templated
@@ -32,7 +32,7 @@ shows. Before upgrading, platform engineers annotate every
   the right, which scroll within the left half's height. Project is a visibility like the others: the
   Endpoint carries every visibility chosen, project included, so an endpoint
   with only Project ticked gets an Endpoint with `project` visibility (this
-  needs an openchoreo that accepts it). Saving creates the Endpoint and
+  needs an openriti that accepts it). Saving creates the Endpoint and
   drops the visibility from the workload.
   Workload endpoints without an Endpoint stay within the project, and those
   from before Endpoints, which carry visibility beyond project but have no
@@ -71,5 +71,5 @@ parameters form. Naming and building these Endpoints, and choosing their
 EndpointType, live in `@openriti/backstage-plugin-common`.
 
 Project contents no longer list Endpoints a component owns. Catalog Endpoint
-entities carry an `openchoreo.io/endpoint-scope` label, `component` or
+entities carry an `openriti.io/endpoint-scope` label, `component` or
 `project`, so views can filter on it.

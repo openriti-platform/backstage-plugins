@@ -17,7 +17,7 @@ const defaultWidgetLayout = {
 const recentlyVisitedWidget = HomePageWidgetBlueprint.make({
   name: 'oc-recently-visited',
   params: {
-    name: 'OpenChoreoRecentlyVisited',
+    name: 'OpenRitiRecentlyVisited',
     title: 'Recently Visited',
     description: 'Pages and entities you visited recently.',
     layout: defaultWidgetLayout,
@@ -31,7 +31,7 @@ const recentlyVisitedWidget = HomePageWidgetBlueprint.make({
 const overviewWidget = HomePageWidgetBlueprint.make({
   name: 'oc-overview',
   params: {
-    name: 'OpenChoreoOverview',
+    name: 'OpenRitiOverview',
     title: 'Overview',
     description:
       'Project, component, deployment, environment, API and resource counts at a glance.',
@@ -46,7 +46,7 @@ const overviewWidget = HomePageWidgetBlueprint.make({
 const quickActionsWidget = HomePageWidgetBlueprint.make({
   name: 'oc-quick-actions',
   params: {
-    name: 'OpenChoreoQuickActions',
+    name: 'OpenRitiQuickActions',
     title: 'Quick Actions',
     description: 'Shortcuts to common tasks like creating a component.',
     layout: defaultWidgetLayout,
@@ -62,7 +62,7 @@ const quickActionsWidget = HomePageWidgetBlueprint.make({
 const recentDeploymentsWidget = HomePageWidgetBlueprint.make({
   name: 'oc-recent-deployments',
   params: {
-    name: 'OpenChoreoRecentDeployments',
+    name: 'OpenRitiRecentDeployments',
     title: 'Recent Deployments',
     description: 'Latest releases across your components.',
     layout: defaultWidgetLayout,

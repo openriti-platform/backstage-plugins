@@ -248,11 +248,11 @@ class EntityProjectFilter {
   }
   getCatalogFilters() {
     return {
-      'metadata.annotations.openchoreo.io/project': this.values,
+      'metadata.annotations.openriti.io/project': this.values,
     };
   }
   filterEntity(entity: Entity): boolean {
-    const project = entity.metadata.annotations?.['openchoreo.io/project'];
+    const project = entity.metadata.annotations?.['openriti.io/project'];
     return project !== undefined && this.values.includes(project);
   }
   toQueryValue() {
@@ -279,7 +279,7 @@ export const ProjectChip = () => {
     return Array.from(
       new Set([
         ...toQueryArray(params.project),
-        ...toQueryArray(params['metadata.annotations.openchoreo.io/project']),
+        ...toQueryArray(params['metadata.annotations.openriti.io/project']),
       ]),
     );
   }, [queryParameters]);
@@ -306,12 +306,12 @@ export const ProjectChip = () => {
     catalogApi
       .getEntityFacets({
         filter: { kind: kindLower },
-        facets: ['metadata.annotations.openchoreo.io/project'],
+        facets: ['metadata.annotations.openriti.io/project'],
       })
       .then(response => {
         if (cancelled) return;
         const projects = (
-          response.facets['metadata.annotations.openchoreo.io/project'] || []
+          response.facets['metadata.annotations.openriti.io/project'] || []
         ).map(f => f.value);
         setAvailableProjects([...new Set(projects)].sort());
       });
@@ -447,11 +447,11 @@ class EntityComponentFilter {
   }
   getCatalogFilters() {
     return {
-      'metadata.annotations.openchoreo.io/component': this.values,
+      'metadata.annotations.openriti.io/component': this.values,
     };
   }
   filterEntity(entity: Entity): boolean {
-    const component = entity.metadata.annotations?.['openchoreo.io/component'];
+    const component = entity.metadata.annotations?.['openriti.io/component'];
     return component !== undefined && this.values.includes(component);
   }
   toQueryValue() {
@@ -477,7 +477,7 @@ export const ComponentChip = () => {
     return Array.from(
       new Set([
         ...toQueryArray(params.component),
-        ...toQueryArray(params['metadata.annotations.openchoreo.io/component']),
+        ...toQueryArray(params['metadata.annotations.openriti.io/component']),
       ]),
     );
   }, [queryParameters]);
@@ -499,12 +499,12 @@ export const ComponentChip = () => {
     catalogApi
       .getEntityFacets({
         filter: { kind: 'api' },
-        facets: ['metadata.annotations.openchoreo.io/component'],
+        facets: ['metadata.annotations.openriti.io/component'],
       })
       .then(response => {
         if (cancelled) return;
         const components = (
-          response.facets['metadata.annotations.openchoreo.io/component'] || []
+          response.facets['metadata.annotations.openriti.io/component'] || []
         ).map(f => f.value);
         setAvailableComponents([...new Set(components)].sort());
       });

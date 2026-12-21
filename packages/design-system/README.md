@@ -10,12 +10,12 @@ Add it directly only if you import the theme or components into your own code.
 
 ## What's in here
 
-- `openChoreoTheme` / `openChoreoDarkTheme` — the prebuilt Backstage themes, and
-  `buildOpenChoreoTheme` to build one from your own tokens.
+- `openRitiTheme` / `openRitiDarkTheme` — the prebuilt Backstage themes, and
+  `buildOpenRitiTheme` to build one from your own tokens.
 - `appThemes` — the same two themes as `AppTheme` entries, ready for
   `ThemeBlueprint`. `@openriti/backstage-plugin` already registers these, so an
   app that installs the plugins gets them without touching this package.
-- `lightTokens` / `darkTokens` / `useChoreoTokens` — the design tokens, including
+- `lightTokens` / `darkTokens` / `useRitiTokens` — the design tokens, including
   the extended set (graph, entity-kind palettes) that MUI's theme has no slot for.
 - `useBranding` / `brandName` / `readBrandingConfig` — readers for `app.branding.*`,
   whose schema this package declares. `resolveBrandTokens` applies a brand accent

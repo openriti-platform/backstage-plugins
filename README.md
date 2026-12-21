@@ -187,7 +187,7 @@ export GITHUB_TOKEN=your-github-token  # Optional
 
 Then run: `yarn start`
 
-**Note:** In production deployments (Kubernetes/Helm), environment variables are automatically injected by the Helm chart. See the [openchoreo/openchoreo repository](https://github.com/openchoreo/openchoreo) at `install/helm/openchoreo/templates/backstage/deployment.yaml` for details.
+**Note:** In production deployments (Kubernetes/Helm), environment variables are automatically injected by the Helm chart. See the [openriti-platform/openriti repository](https://github.com/openriti-platform/openriti) at `install/helm/openriti/templates/backstage/deployment.yaml` for details.
 
 ### 4. Start the Application
 
@@ -240,7 +240,7 @@ and [`packages/portal-app`](packages/portal-app/README.md) for details.
 
 ## Installation
 
-The plugins are published to the public npm registry under the [`@openriti`](https://www.npmjs.com/org/openchoreo) scope. No registry configuration or authentication is required.
+The plugins are published to the public npm registry under the [`@openriti`](https://www.npmjs.com/org/openriti) scope. No registry configuration or authentication is required.
 
 In your **app** workspace:
 
@@ -296,29 +296,29 @@ The plugins ship as [Backstage New Frontend System](https://backstage.io/docs/fr
 
 ```ts
 import { createApp } from '@backstage/frontend-defaults';
-import openchoreoPluginAlpha, {
+import openritiPluginAlpha, {
   // Opt-in feature — see "Entity page chrome" below
-  openChoreoEntityPageOverride,
+  openRitiEntityPageOverride,
 } from '@openriti/backstage-plugin/alpha';
-import openchoreoCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
-import openchoreoObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
-import openchoreoWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
+import openritiCiPluginAlpha from '@openriti/backstage-plugin-openriti-ci/alpha';
+import openritiObservabilityPluginAlpha from '@openriti/backstage-plugin-openriti-observability/alpha';
+import openritiWorkflowsPluginAlpha from '@openriti/backstage-plugin-openriti-workflows/alpha';
 
 const app = createApp({
   features: [
-    openchoreoPluginAlpha,
-    openchoreoCiPluginAlpha,
-    openchoreoObservabilityPluginAlpha,
-    openchoreoWorkflowsPluginAlpha,
+    openritiPluginAlpha,
+    openritiCiPluginAlpha,
+    openritiObservabilityPluginAlpha,
+    openritiWorkflowsPluginAlpha,
     // Opt-in: applies the OpenRiti compact header + styled tab bar to
     // every entity page. Omit if you prefer vanilla Backstage chrome —
     // tabs, cards, and per-kind Overview layouts still work either way.
-    openChoreoEntityPageOverride,
+    openRitiEntityPageOverride,
   ],
 });
 ```
 
-[Feature discovery](https://backstage.io/docs/frontend-system/building-apps/installing-plugins) — `app.packages: all`, the default in new apps — works too: adding the package as a dependency is enough. The `/alpha` default export is a feature loader carrying both the plugin and the `openChoreoAppModule` it depends on, so discovery cannot pick up one without the other. Add `openChoreoEntityGroupsModule` explicitly if you want OpenRiti's canonical entity tab order.
+[Feature discovery](https://backstage.io/docs/frontend-system/building-apps/installing-plugins) — `app.packages: all`, the default in new apps — works too: adding the package as a dependency is enough. The `/alpha` default export is a feature loader carrying both the plugin and the `openRitiAppModule` it depends on, so discovery cannot pick up one without the other. Add `openRitiEntityGroupsModule` explicitly if you want OpenRiti's canonical entity tab order.
 
 If you want the entire OpenRiti portal (custom pages, sign-in, catalog view, everything), install `@openriti/backstage-portal-app` instead — that package composes all of the above plus a lot more. Its `/alpha` default export is a feature loader too, so with discovery on, the dependency is the whole installation:
 
@@ -342,12 +342,12 @@ Installing `@openriti/backstage-plugin` (and the sibling plugins for CI / observ
 - **Cards** (`EntityCardBlueprint`) — 28 kind-scoped cards feeding the Overview tab (DeploymentStatusCard for component, EnvironmentStatusSummaryCard for environment, and so on)
 - **Per-kind Overview layouts** (`EntityContentLayoutBlueprint`) — 18 bespoke grids that arrange the cards in the same positions as the portal. Component, System (Project), Domain (Namespace), managed Resource, Environment, Dataplane / ClusterDataplane, WorkflowPlane / Cluster, ObservabilityPlane / Cluster, DeploymentPipeline, and every Type / Workflow family kind get a bespoke layout; upstream kinds (User, Group, API, vanilla Resource) fall back to Backstage's default 2-column info/content grid
 - **Context menu items** (`EntityContextMenuItemBlueprint`) — permission-gated "Delete" and "Edit annotations" entries in the entity's `...` menu
-- **The `OpenChoreoAboutCard` + `ContainedCatalogGraphCard`** components, exposed as regular React exports for direct use if you compose your own layouts
+- **The `OpenRitiAboutCard` + `ContainedCatalogGraphCard`** components, exposed as regular React exports for direct use if you compose your own layouts
 - **Themes** (`ThemeBlueprint`) — the OpenRiti light and dark themes, added to your theme picker alongside your own (see below)
 
 ### Themes and branding
 
-`@openriti/backstage-plugin` registers two themes, `openchoreo-light` and `openchoreo-dark`. They appear in Settings next to whatever themes your app already has, and the OpenRiti cards and tabs are designed against their palette — under the stock Backstage themes some surfaces lose contrast, and dark mode paints the page background grey.
+`@openriti/backstage-plugin` registers two themes, `openriti-light` and `openriti-dark`. They appear in Settings next to whatever themes your app already has, and the OpenRiti cards and tabs are designed against their palette — under the stock Backstage themes some surfaces lose contrast, and dark mode paints the page background grey.
 
 To make one of them the only choice, switch the upstream pair off:
 
@@ -358,7 +358,7 @@ app:
     - theme:app/dark: false
 ```
 
-To keep your own themes and drop ours, do the inverse with `theme:app/openchoreo-light` and `theme:app/openchoreo-dark`.
+To keep your own themes and drop ours, do the inverse with `theme:app/openriti-light` and `theme:app/openriti-dark`.
 
 A brand accent recolors the primary palette, links, selection, header gradients, and graph accents in whichever of the two themes is active:
 
@@ -378,7 +378,7 @@ The sibling keys `app.branding.name`, `iconLogo`, and `fullLogo` only drive the 
 
 ### Entity page chrome
 
-The OpenRiti portal uses a bespoke compact header + styled tab bar (`OpenChoreoEntityLayout`). This isn't the default — you opt in by adding `openChoreoEntityPageOverride` to your `features` array (see the snippet above). Without it, entity pages render inside upstream's canonical `<EntityLayout>` — same tabs, same Overview grids, different framing.
+The OpenRiti portal uses a bespoke compact header + styled tab bar (`OpenRitiEntityLayout`). This isn't the default — you opt in by adding `openRitiEntityPageOverride` to your `features` array (see the snippet above). Without it, entity pages render inside upstream's canonical `<EntityLayout>` — same tabs, same Overview grids, different framing.
 
 ### Tab ordering and grouping
 
@@ -401,7 +401,7 @@ app:
 
 Each of our `EntityContentBlueprint`s declares a `group` matching one of these ids — Build / Deploy / Cell Diagram / Runs go into `deployment`, Logs / Events / Metrics / Alerts / Wirelogs into `runtime`, Traces / Incidents / RCA / Cost into `analysis`, and Definition gets its own group.
 
-Note: `openChoreoEntityPageOverride` renders its own tab bar (via `OpenChoreoEntityLayout`) and doesn't read `groups` — the config block above only affects vanilla-chrome adopters.
+Note: `openRitiEntityPageOverride` renders its own tab bar (via `OpenRitiEntityLayout`) and doesn't read `groups` — the config block above only affects vanilla-chrome adopters.
 
 ### Disabling or overriding individual pieces
 
@@ -412,11 +412,11 @@ app:
   extensions:
     # Turn off the OpenRiti Component Overview layout and fall back to
     # the upstream default 2-column info/content grid
-    - entity-content-layout:openchoreo/component-overview: false
+    - entity-content-layout:openriti/component-overview: false
     # Hide the Wirelogs tab in your deployment
-    - entity-content:openchoreo-observability/wirelogs: false
+    - entity-content:openriti-observability/wirelogs: false
     # Move the Build tab into your own custom group
-    - entity-content:openchoreo-ci/workflows:
+    - entity-content:openriti-ci/workflows:
         config:
           group: engineering
 ```
@@ -436,7 +436,7 @@ import gitlabPluginAlpha from '@immobiliarelabs/backstage-plugin-gitlab/alpha';
 
 const app = createApp({
   features: [
-    // ...openchoreo plugins...
+    // ...openriti plugins...
     techdocsPluginAlpha,
     jenkinsPluginAlpha,
     githubActionsPluginAlpha,
@@ -530,7 +530,7 @@ Both are enabled by default. If the event-driven sync is disabled, the periodic 
 | `openriti.events.enabled`     | `OPENRITI_EVENTS_ENABLED`         | `true`  | Enables event-driven catalog sync. When `false`, the entity provider runs in poll-only mode. Should match `eventForwarder.enabled`. |
 | `openriti.schedule.frequency` | `OPENRITI_CATALOG_SYNC_FREQUENCY` | `300`   | Seconds between periodic full syncs. Lower the value when `eventForwarder.enabled` is `false`.                                      |
 
-The events HTTP topic is registered in `app-config.yaml` (`events.http.topics: [openchoreo]`). When running Backstage locally, see [Receiving live catalog-sync events locally](#receiving-live-catalog-sync-events-locally) for pointing the event-forwarder at your local backend.
+The events HTTP topic is registered in `app-config.yaml` (`events.http.topics: [openriti]`). When running Backstage locally, see [Receiving live catalog-sync events locally](#receiving-live-catalog-sync-events-locally) for pointing the event-forwarder at your local backend.
 
 **Production (Helm):**
 

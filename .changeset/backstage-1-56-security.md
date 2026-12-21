@@ -33,6 +33,6 @@ own Backstage app should upgrade it to 1.56.6 as well
 (`versions:bump --release 1.56.6`): the frontend plugins now depend on
 `@backstage/frontend-plugin-api` 0.18, which a 1.51 app cannot share.
 
-`openChoreoEntityPageOverride` now hides the plugin page header on the entity
+`openRitiEntityPageOverride` now hides the plugin page header on the entity
 page. Backstage's own entity page did this until 1.53; without it a "Catalog"
-header appears above the OpenChoreo entity header.
+header appears above the OpenRiti entity header.

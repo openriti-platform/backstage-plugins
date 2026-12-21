@@ -5,11 +5,11 @@ metadata:
   title: ClusterTrait
   description: Define a cluster-wide reusable trait template to add cross-cutting capabilities like storage or observability to components across all namespaces.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ClusterTrait
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ClusterTrait Metadata
       required:
@@ -46,7 +46,7 @@ spec:
   steps:
     - id: create-openriti-clustertrait
       name: Create OpenRiti ClusterTrait
-      action: openchoreo:clustertrait-definition:create
+      action: openriti:clustertrait-definition:create
       input:
         yamlContent: ${{ parameters.yaml_definition }}
   output:

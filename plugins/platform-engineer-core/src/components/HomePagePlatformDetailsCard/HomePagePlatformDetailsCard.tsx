@@ -1,8 +1,8 @@
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-import { useOpenChoreoQuery } from '@openriti/backstage-plugin-react';
+import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { useOpenRitiQuery } from '@openriti/backstage-plugin-react';
 import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { PlatformDetailsCard } from '../PlatformDetailsCard';
 import { fetchDataplanesWithEnvironmentsAndComponents } from '../../api/dataplanesWithEnvironmentsAndComponents';
@@ -38,11 +38,11 @@ const EMPTY_PLANES: PlatformPlanes = {
  */
 export const HomePagePlatformDetailsCard = () => {
   const discovery = useApi(discoveryApiRef);
-  const fetchApi = useApi(openChoreoFetchApiRef);
+  const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
 
   const { data, loading, isRefetching, error, refetch } =
-    useOpenChoreoQuery<PlatformPlanes>(
+    useOpenRitiQuery<PlatformPlanes>(
       ['platform-details', 'planes'],
       async () => {
         const [
@@ -73,15 +73,14 @@ export const HomePagePlatformDetailsCard = () => {
         const dataplaneAgentMap = new Map<string, boolean>();
         dataplaneCatalogResult.items.forEach(entity => {
           const ns =
-            entity.metadata.annotations?.[CHOREO_ANNOTATIONS.NAMESPACE] ||
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.NAMESPACE] ||
             entity.metadata.namespace ||
             'default';
           const key = `${ns}/${entity.metadata.name}`;
           dataplaneAgentMap.set(
             key,
-            entity.metadata.annotations?.[
-              CHOREO_ANNOTATIONS.AGENT_CONNECTED
-            ] === 'true',
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.AGENT_CONNECTED] ===
+              'true',
           );
         });
 
@@ -93,18 +92,17 @@ export const HomePagePlatformDetailsCard = () => {
           displayName: entity.metadata.title || entity.metadata.name,
           description: entity.metadata.description,
           namespaceName:
-            entity.metadata.annotations?.[CHOREO_ANNOTATIONS.NAMESPACE] ||
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.NAMESPACE] ||
             entity.metadata.namespace ||
             'default',
           observabilityPlaneRef: (entity.spec as any)?.observabilityPlaneRef,
-          status: entity.metadata.annotations?.[CHOREO_ANNOTATIONS.STATUS],
+          status: entity.metadata.annotations?.[RITI_ANNOTATIONS.STATUS],
           agentConnected:
-            entity.metadata.annotations?.[
-              CHOREO_ANNOTATIONS.AGENT_CONNECTED
-            ] === 'true',
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.AGENT_CONNECTED] ===
+            'true',
           agentConnectedCount: parseInt(
             entity.metadata.annotations?.[
-              CHOREO_ANNOTATIONS.AGENT_CONNECTED_COUNT
+              RITI_ANNOTATIONS.AGENT_CONNECTED_COUNT
             ] || '0',
             10,
           ),
@@ -118,18 +116,17 @@ export const HomePagePlatformDetailsCard = () => {
           displayName: entity.metadata.title || entity.metadata.name,
           description: entity.metadata.description,
           namespaceName:
-            entity.metadata.annotations?.[CHOREO_ANNOTATIONS.NAMESPACE] ||
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.NAMESPACE] ||
             entity.metadata.namespace ||
             'default',
           observerURL: (entity.spec as any)?.observerURL,
-          status: entity.metadata.annotations?.[CHOREO_ANNOTATIONS.STATUS],
+          status: entity.metadata.annotations?.[RITI_ANNOTATIONS.STATUS],
           agentConnected:
-            entity.metadata.annotations?.[
-              CHOREO_ANNOTATIONS.AGENT_CONNECTED
-            ] === 'true',
+            entity.metadata.annotations?.[RITI_ANNOTATIONS.AGENT_CONNECTED] ===
+            'true',
           agentConnectedCount: parseInt(
             entity.metadata.annotations?.[
-              CHOREO_ANNOTATIONS.AGENT_CONNECTED_COUNT
+              RITI_ANNOTATIONS.AGENT_CONNECTED_COUNT
             ] || '0',
             10,
           ),
@@ -151,7 +148,7 @@ export const HomePagePlatformDetailsCard = () => {
             namespaceName: 'openriti-cluster',
             agentConnected:
               entity.metadata.annotations?.[
-                CHOREO_ANNOTATIONS.AGENT_CONNECTED
+                RITI_ANNOTATIONS.AGENT_CONNECTED
               ] === 'true',
             environments: [],
           })),

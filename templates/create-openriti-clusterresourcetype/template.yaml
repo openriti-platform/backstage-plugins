@@ -5,11 +5,11 @@ metadata:
   title: ClusterResourceType
   description: Define a cluster-wide template for managed-infrastructure dependencies (databases, queues, caches, object storage) that components can consume.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ClusterResourceType
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: ClusterResourceType Metadata
       required:
@@ -46,7 +46,7 @@ spec:
   steps:
     - id: create-openriti-clusterresourcetype
       name: Create OpenRiti ClusterResourceType
-      action: openchoreo:clusterresourcetype-definition:create
+      action: openriti:clusterresourcetype-definition:create
       input:
         yamlContent: ${{ parameters.yaml_definition }}
   output:

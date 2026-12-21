@@ -17,7 +17,7 @@ of traffic each receives, and adds, reweights and removes them:
   1,000,000, and at least one backend must take traffic;
 - adding a backend on another component to a component-owned Endpoint moves
   the Endpoint to its project, and the dialog says so first;
-- changes need the `openchoreo.endpoint.update` permission.
+- changes need the `openriti.endpoint.update` permission.
 
 Each change cuts a new release, which the pane offers to deploy. The Overview's
 Routing card is read-only. The backend adds `POST`, `PATCH` and `DELETE
@@ -30,8 +30,8 @@ deploy. Refreshing an entity no longer swaps its page for a spinner, so open
 panes stay open.
 
 Endpoint entities carry their owning component in the
-`openchoreo.io/endpoint-owner-component` annotation.
+`openriti.io/endpoint-owner-component` annotation.
 
-The OpenChoreo API client is synced to openchoreo `main`. Workload endpoints
+The OpenRiti API client is synced to openriti `main`. Workload endpoints
 have a `protocol` field, and the deprecated `type` is optional; read them
 through the new `endpointProtocol()` helper.

@@ -1,0 +1,119 @@
+import type { FactRetriever } from '@backstage-community/plugin-tech-insights-node';
+import type { OpenRitiTokenService } from '@openriti/openriti-auth';
+import {
+  collectOpenRitiFacts,
+  createServiceClient,
+  unresolvedFacts,
+} from './collectOpenRitiFacts';
+import {
+  componentTypeFacts,
+  type ComponentTypeSpec,
+} from './componentTypeFacts';
+
+export const OPENRITI_COMPONENT_TYPE_FACT_RETRIEVER_ID =
+  'openritiComponentTypeFactRetriever';
+
+const schema: FactRetriever['schema'] = {
+  openritiComponentTypeResolved: {
+    type: 'boolean',
+    description:
+      'Whether the component type was found in OpenRiti. When false, every other fact is null.',
+  },
+  openritiWorkloadType: {
+    type: 'string',
+    description:
+      'Workload the component type renders: deployment, statefulset, cronjob, job or proxy',
+  },
+  openritiAllowedTraits: {
+    type: 'set',
+    description:
+      'Traits developers may attach to components of this type, as Kind/name (Trait/name or ClusterTrait/name)',
+  },
+  openritiEmbeddedTraits: {
+    type: 'set',
+    description:
+      'Traits every component of this type gets, as Kind/name (Trait/name or ClusterTrait/name)',
+  },
+  openritiAllowedWorkflows: {
+    type: 'set',
+    description:
+      'Build workflows components of this type may use, as Kind/name (Workflow/name or ClusterWorkflow/name)',
+  },
+  openritiValidationRuleCount: {
+    type: 'integer',
+    description:
+      'Validation rules checked before and after a component is rendered',
+  },
+  openritiTemplatesSetResourceLimits: {
+    type: 'boolean',
+    description:
+      'Whether every container written out in the templates sets CPU and memory limits that riti_omit() cannot drop. Pod specs, container lists and containers written as CEL expressions are not checked',
+  },
+  openritiTemplatesRunAsNonRoot: {
+    type: 'boolean',
+    description:
+      'Whether every container written out in the templates sets runAsNonRoot or a non-zero runAsUser as a literal value. A securityContext written as a CEL expression does not count. Pod specs, container lists and containers written as CEL expressions are not checked',
+  },
+  openritiTemplatesAllowPrivileged: {
+    type: 'boolean',
+    description:
+      'Whether any container written out in the templates sets privileged to anything other than false, or writes its securityContext as a CEL expression. Pod specs, container lists and containers written as CEL expressions are not checked',
+  },
+};
+
+const UNRESOLVED_FACTS = unresolvedFacts(
+  schema,
+  'openritiComponentTypeResolved',
+);
+
+export function createOpenRitiComponentTypeFactRetriever(
+  tokenService: OpenRitiTokenService,
+): FactRetriever {
+  return {
+    id: OPENRITI_COMPONENT_TYPE_FACT_RETRIEVER_ID,
+    version: '0.1.0',
+    title: 'OpenRiti Component Type',
+    description:
+      'What an OpenRiti component type allows and how its templates run containers, read from the OpenRiti API.',
+    entityFilter: [{ kind: ['ClusterComponentType', 'ComponentType'] }],
+    schema,
+    handler: context =>
+      collectOpenRitiFacts(
+        context,
+        () => createServiceClient(context, tokenService),
+        async (entity, client, signal) => {
+          const name = entity.metadata.name;
+          const clusterScoped =
+            entity.kind.toLowerCase() === 'clustercomponenttype';
+          const { data, response } = clusterScoped
+            ? await client.GET('/api/v1/clustercomponenttypes/{cctName}', {
+                params: { path: { cctName: name } },
+                signal,
+              })
+            : await client.GET(
+                '/api/v1/namespaces/{namespaceName}/componenttypes/{ctName}',
+                {
+                  params: {
+                    path: {
+                      namespaceName: entity.metadata.namespace ?? 'default',
+                      ctName: name,
+                    },
+                  },
+                  signal,
+                },
+              );
+          if (response.status === 404) {
+            return UNRESOLVED_FACTS;
+          }
+          if (!data) {
+            throw new Error(
+              `GET ${entity.kind} ${name} returned HTTP ${response.status}`,
+            );
+          }
+          return componentTypeFacts((data.spec ?? {}) as ComponentTypeSpec, {
+            clusterScoped,
+          });
+        },
+      ),
+  };
+}

@@ -22,13 +22,13 @@ export function createTestQueryClient(): QueryClient {
 /**
  * Builds a `wrapper` for `renderHook`/`render` that mounts children inside a
  * fresh `QueryClientProvider` **around** the usual `TestApiProvider` — the two
- * layers any hook built on `useOpenChoreoQuery` needs. Drops into the repo's
+ * layers any hook built on `useOpenRitiQuery` needs. Drops into the repo's
  * existing test idiom:
  *
  * @example
  * ```tsx
  * const { result } = renderHook(() => useEnvironmentData(entity), {
- *   wrapper: createQueryWrapper([[openChoreoClientApiRef, mockClient]]),
+ *   wrapper: createQueryWrapper([[openRitiClientApiRef, mockClient]]),
  * });
  * ```
  *

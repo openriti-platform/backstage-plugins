@@ -1,5 +1,5 @@
 import { Box, Typography, Chip, IconButton, Tooltip } from '@material-ui/core';
-import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import StarIcon from '@material-ui/icons/Star';
 import StarBorderIcon from '@material-ui/icons/StarBorder';
 import FolderOutlinedIcon from '@material-ui/icons/FolderOutlined';
@@ -66,7 +66,7 @@ export const CustomTemplateCard = ({
   const type = template.spec.type;
   const icon = TYPE_ICONS[type] ?? DEFAULT_ICON;
   const workloadType =
-    template.metadata.annotations?.[CHOREO_ANNOTATIONS.WORKLOAD_TYPE];
+    template.metadata.annotations?.[RITI_ANNOTATIONS.WORKLOAD_TYPE];
 
   const handleClick = () => {
     if (!disabled) onSelected?.(template);

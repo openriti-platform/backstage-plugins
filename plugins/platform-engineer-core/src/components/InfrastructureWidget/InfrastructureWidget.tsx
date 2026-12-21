@@ -1,10 +1,10 @@
 import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
-import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { fetchPlatformOverview } from '../../api/platformOverview';
 import {
   SummaryWidgetWrapper,
-  useOpenChoreoQuery,
+  useOpenRitiQuery,
 } from '@openriti/backstage-plugin-react';
 import InfrastructureIcon from '@material-ui/icons/Storage';
 import BuildIcon from '@material-ui/icons/Build';
@@ -39,11 +39,11 @@ const EMPTY_COUNTS: InfrastructureCounts = {
  */
 export const InfrastructureWidget = () => {
   const discovery = useApi(discoveryApiRef);
-  const fetchApi = useApi(openChoreoFetchApiRef);
+  const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
 
   const { data, loading, isRefetching, error } =
-    useOpenChoreoQuery<InfrastructureCounts>(
+    useOpenRitiQuery<InfrastructureCounts>(
       ['platform-infrastructure', 'summary'],
       async () => {
         const [

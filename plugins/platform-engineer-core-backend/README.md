@@ -29,7 +29,7 @@ backend.add(platformEngineerViewPlugin);
 
 ```yaml
 openriti:
-  baseUrl: 'https://your-openchoreo-instance.com'
+  baseUrl: 'https://your-openriti-instance.com'
   token: 'your-api-token' # optional
 ```
 

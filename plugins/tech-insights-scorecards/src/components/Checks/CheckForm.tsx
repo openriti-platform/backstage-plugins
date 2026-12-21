@@ -536,7 +536,7 @@ export function CheckForm(props: CheckFormProps) {
             }
             kinds={narrowingKinds}
             raw={rawFilter}
-            placeholder={`e.g. {"metadata.annotations['openchoreo.io/component-type']": "deployment/service"}`}
+            placeholder={`e.g. {"metadata.annotations['openriti.io/component-type']": "deployment/service"}`}
             error={!!errors.filter}
             helperText={
               errors.filter ??

@@ -23,7 +23,7 @@ import {
 const NAME_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 async function resolveName(opts: OptionValues): Promise<string> {
-  const preset = opts.name ?? process.env.OPENCHOREO_PORTAL_NAME;
+  const preset = opts.name ?? process.env.OPENRITI_PORTAL_NAME;
   if (preset) {
     if (!NAME_PATTERN.test(preset)) {
       throw new Error(

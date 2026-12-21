@@ -212,7 +212,7 @@ yarn workspaces foreach --all --no-private --topological --verbose pack
 Then confirm a sample tarball has no `workspace:` leaks in its `dependencies`:
 
 ```bash
-cd plugins/openchoreo
+cd plugins/openriti
 tar -xzf package.tgz package/package.json -O | \
   python3 -c "import json,sys; d=json.load(sys.stdin).get('dependencies',{}); leaks={k:v for k,v in d.items() if str(v).startswith('workspace:')}; print('workspace: leaks:', leaks if leaks else 'NONE')"
 rm package.tgz

@@ -32,7 +32,7 @@ describe('platform-engineer-core alpha plugin', () => {
 
   // The attach point is a bare extension-id string with no compile-time check, and
   // getting it wrong fails silently — the node is collected as an orphan and the tab
-  // simply never appears. openchoreo-observability pins the same target from its side
+  // simply never appears. openriti-observability pins the same target from its side
   // for its Logs tab; renaming this page breaks both.
   it('attaches the Overview tab to the Platform page', () => {
     const tab = extensions.find(e => e.id === OVERVIEW_TAB);

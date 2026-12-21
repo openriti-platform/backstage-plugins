@@ -29,13 +29,13 @@ runs `yarn install` and `yarn tsc`.
 
 Flags:
 
-| Flag                    | Meaning                                                                                                                |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `--name <name>`         | Portal name (lowercase, digits, dashes); skips the prompt. `OPENCHOREO_PORTAL_NAME` works too.                         |
-| `--path <dir>`          | Scaffold into an existing directory instead of `./<name>`.                                                             |
+| Flag                    | Meaning                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `--name <name>`         | Portal name (lowercase, digits, dashes); skips the prompt. `OPENRITI_PORTAL_NAME` works too.                       |
+| `--path <dir>`          | Scaffold into an existing directory instead of `./<name>`.                                                         |
 | `--registry <url>`      | npm registry the scaffold resolves `@openriti/*` from. Default: the registry npm uses for `@openriti`, else npmjs. |
-| `--skip-install`        | Skip `yarn install` + `yarn tsc` after scaffolding.                                                                    |
-| `--template-path <dir>` | Use an external template directory instead of the built-in one.                                                        |
+| `--skip-install`        | Skip `yarn install` + `yarn tsc` after scaffolding.                                                                |
+| `--template-path <dir>` | Use an external template directory instead of the built-in one.                                                    |
 
 Without `--registry`, the CLI uses the registry npm itself resolves
 `@openriti/*` from, which is the registry `npm init @openriti/portal`
@@ -46,7 +46,7 @@ carries over with no flag, and so does `npm init @openriti/portal --registry <ur
 Otherwise the default is npmjs.
 
 If that is a private registry, set an `npmAuthToken` for the
-`openchoreo` scope in your user-level `~/.yarnrc.yml` before installing —
+`openriti` scope in your user-level `~/.yarnrc.yml` before installing —
 don't commit registry tokens to the scaffold's `.yarnrc.yml`. A plain-`http://`
 registry (such as an in-cluster mirror) is added to the scaffold's
 `unsafeHttpWhitelist`, since Yarn otherwise refuses to install from it.

@@ -29,7 +29,7 @@ const platformEngineerDashboardPage = PageBlueprint.make({
  * redirect to the first tab.
  *
  * Tabs are `SubPageBlueprint` extensions attached to this page's id — Overview from
- * this plugin, Logs from openchoreo-observability. Any plugin can add one without
+ * this plugin, Logs from openriti-observability. Any plugin can add one without
  * depending on this package.
  *
  * `title` + `icon` + `routeRef` are all load-bearing: the nav drops any page node
@@ -66,16 +66,16 @@ const platformOverviewTab = SubPageBlueprint.make({
   },
 });
 
-// Wraps this plugin's extensions in the shared OpenChoreoQueryProvider.
+// Wraps this plugin's extensions in the shared OpenRitiQueryProvider.
 const queryProvider = PluginWrapperBlueprint.make({
   name: 'query-provider',
   params: defineParams =>
     defineParams({
       loader: async () => {
-        const { OpenChoreoQueryProvider } = await import(
+        const { OpenRitiQueryProvider } = await import(
           '@openriti/backstage-plugin-react'
         );
-        return { component: OpenChoreoQueryProvider };
+        return { component: OpenRitiQueryProvider };
       },
     }),
 });

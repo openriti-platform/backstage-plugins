@@ -1,0 +1,159 @@
+import { createTemplateAction } from '@backstage/plugin-scaffolder-node';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+  getName,
+  getDisplayName,
+  getDescription,
+  getCreatedAt,
+} from '@openriti/openriti-client-node';
+import { Config } from '@backstage/config';
+import {
+  type ImmediateCatalogService,
+  translateNamespaceToDomainEntity,
+} from '@openriti/backstage-plugin-catalog-backend-module';
+
+export const createNamespaceAction = (
+  config: Config,
+  immediateCatalog: ImmediateCatalogService,
+) => {
+  return createTemplateAction({
+    id: 'openriti:namespace:create',
+    description: 'Create OpenRiti Namespace',
+    schema: {
+      input: {
+        namespaceName: z =>
+          z.string({ description: 'The name of the namespace to create' }),
+        displayName: z =>
+          z
+            .string({ description: 'The display name of the namespace' })
+            .optional(),
+        description: z =>
+          z
+            .string({ description: 'The description of the namespace' })
+            .optional(),
+      },
+      output: {
+        namespaceName: z =>
+          z.string({ description: 'The name of the created namespace' }),
+        entityRef: z =>
+          z.string({
+            description: 'Entity reference for the created namespace',
+          }),
+      },
+    },
+    async handler(ctx) {
+      ctx.logger.debug(
+        `Creating namespace with parameters: ${JSON.stringify(ctx.input)}`,
+      );
+
+      const namespaceName = ctx.input.namespaceName;
+
+      // Get the base URL from configuration
+      const baseUrl = config.getString('openriti.baseUrl');
+
+      // Check if authorization is enabled (defaults to true)
+      const authzEnabled =
+        config.getOptionalBoolean('openriti.features.auth.enabled') ?? true;
+
+      // Get user token from secrets (injected by form decorator) when authz is enabled
+      const token = authzEnabled ? ctx.secrets?.OPENRITI_USER_TOKEN : undefined;
+
+      if (authzEnabled && !token) {
+        throw new Error(
+          'User authentication token not available. Ensure you are logged in.',
+        );
+      }
+
+      if (token) {
+        ctx.logger.debug('Using user token from secrets for OpenRiti API');
+      } else {
+        ctx.logger.debug(
+          'Authorization disabled - calling OpenRiti API without auth',
+        );
+      }
+
+      const client = createOpenRitiApiClient({
+        baseUrl,
+        token,
+        logger: ctx.logger,
+      });
+
+      try {
+        const { data, error, response } = await client.POST(
+          '/api/v1/namespaces',
+          {
+            body: {
+              metadata: {
+                name: namespaceName,
+                annotations: {
+                  ...(ctx.input.displayName && {
+                    'openriti.dev/display-name': ctx.input.displayName,
+                  }),
+                  ...(ctx.input.description && {
+                    'openriti.dev/description': ctx.input.description,
+                  }),
+                },
+              },
+            },
+          },
+        );
+
+        assertApiResponse({ data, error, response }, 'create namespace');
+
+        if (!data) {
+          throw new Error('API request returned no data');
+        }
+
+        ctx.logger.debug(
+          `Namespace created successfully: ${JSON.stringify(data)}`,
+        );
+
+        const resultName = getName(data) || namespaceName;
+
+        // Immediately insert the namespace into the catalog as a Domain entity
+        try {
+          ctx.logger.info(
+            `Inserting namespace '${resultName}' into catalog immediately...`,
+          );
+
+          const defaultOwner =
+            config.getOptionalString('openriti.defaultOwner') ||
+            'openriti-users';
+
+          const entity = translateNamespaceToDomainEntity(
+            {
+              name: resultName,
+              displayName: ctx.input.displayName || getDisplayName(data),
+              description: ctx.input.description || getDescription(data),
+              createdAt: getCreatedAt(data) || new Date().toISOString(),
+              status: data.status?.phase,
+            },
+            {
+              locationKey: 'provider:OpenRitiEntityProvider',
+              defaultOwner: `group:default/${defaultOwner}`,
+            },
+          );
+
+          await immediateCatalog.insertEntity(entity);
+
+          ctx.logger.info(
+            `Namespace '${resultName}' successfully added to catalog`,
+          );
+        } catch (catalogError) {
+          ctx.logger.error(
+            `Failed to immediately add namespace to catalog: ${catalogError}. ` +
+              `Namespace will be visible after the next scheduled catalog sync.`,
+          );
+        }
+
+        // Set outputs for the scaffolder
+        ctx.output('namespaceName', resultName);
+        ctx.output('entityRef', `domain:default/${resultName}`);
+      } catch (err) {
+        ctx.logger.error(`Error creating namespace: ${err}`);
+        throw new Error(`Failed to create namespace: ${err}`);
+      }
+    },
+  });
+};

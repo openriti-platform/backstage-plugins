@@ -15,7 +15,7 @@ whether it is behind the environment before it. From the tab you can:
 - edit per-environment overrides against the pinned release's schema;
 - view the release manifest, or remove the deployment from an environment.
 
-These actions are gated by new `openchoreo.endpointreleasebinding.create`,
+These actions are gated by new `openriti.endpointreleasebinding.create`,
 `.update` and `.delete` permissions, scoped per environment.
 
 The pipeline canvas and release manifest dialog are now shared between the

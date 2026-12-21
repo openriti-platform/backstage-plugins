@@ -229,7 +229,7 @@ export type ThemeTokens = {
 };
 
 // ---------------------------------------------------------------------------
-// Light tokens — ported from the original openChoreoTheme.ts
+// Light tokens — ported from the original openRitiTheme.ts
 // ---------------------------------------------------------------------------
 
 const lightPrimary: ColorScale = {

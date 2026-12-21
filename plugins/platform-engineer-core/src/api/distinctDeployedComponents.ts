@@ -28,12 +28,12 @@ export async function fetchDistinctDeployedComponentsCount(
 
       // Extract org, project, and component name from annotations or metadata
       const namespaceName =
-        annotations['openchoreo.io/namespace'] ||
+        annotations['openriti.io/namespace'] ||
         annotations['backstage.io/managed-by-location']?.split('/')[3] ||
         'default'; // fallback
 
       const projectName =
-        annotations['openchoreo.io/project'] ||
+        annotations['openriti.io/project'] ||
         component.metadata.namespace ||
         'default'; // fallback
 

@@ -105,7 +105,7 @@ describe('toLayoutConfiguration', () => {
     expect(toLayoutConfiguration(DEFAULT_HOME_LAYOUT, [])).toEqual([
       { component: 'HomePageStarredEntities', x: 0, y: 0, width: 6, height: 4 },
       {
-        component: 'OpenChoreoRecentlyVisited',
+        component: 'OpenRitiRecentlyVisited',
         x: 6,
         y: 0,
         width: 6,

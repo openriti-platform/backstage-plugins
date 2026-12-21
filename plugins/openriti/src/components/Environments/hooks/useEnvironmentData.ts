@@ -1,0 +1,99 @@
+import { Entity, stringifyEntityRef } from '@backstage/catalog-model';
+import { useApi } from '@backstage/core-plugin-api';
+import {
+  useOpenRitiQuery,
+  useReleaseLine,
+} from '@openriti/backstage-plugin-react';
+import type { ReleaseBindingCondition } from '@openriti/backstage-plugin-common';
+import { openRitiClientApiRef } from '../../../api/OpenRitiClientApi';
+import { isForbiddenError } from '../../../utils/errorUtils';
+
+/** Security an Endpoint's type declares for one of its URLs. */
+export interface EndpointURLSecurity {
+  scheme: 'none' | 'apiKey' | 'oauth2' | 'basicAuth';
+  apiKey?: { in: 'header' | 'query'; name: string };
+}
+
+export interface EndpointURLDetails {
+  host: string;
+  path?: string;
+  port: number;
+  scheme: string;
+  /** Present for URLs that come from an Endpoint's status.urls. */
+  security?: EndpointURLSecurity;
+}
+
+export interface EndpointInfo {
+  name: string;
+  type?: string;
+  externalURLs?: Record<string, EndpointURLDetails>;
+  internalURLs?: Record<string, EndpointURLDetails>;
+  /** Namespace-visibility URLs; only an Endpoint resolves them. */
+  namespaceURLs?: Record<string, EndpointURLDetails>;
+  serviceURL?: EndpointURLDetails;
+  /** The project-visibility URL an Endpoint resolved; preferred over serviceURL. */
+  projectURL?: EndpointURLDetails;
+  /**
+   * The component's Endpoint the URLs come from. Unset when they come from
+   * the component's ReleaseBinding.
+   */
+  endpointName?: string;
+}
+
+export interface Environment {
+  uid?: string;
+  name: string;
+  resourceName?: string;
+  bindingName?: string;
+  /**
+   * Whether the owning project is deployed in this environment (its cell
+   * namespace exists), which a component requires before it can run here.
+   * `ready` — deployed; `pending` — project binding exists but its namespace
+   * isn't ready yet; `not-deployed` — no project binding for this env.
+   * Absent → treat as deployed (backend fail-open).
+   */
+  projectDeploymentStatus?: 'ready' | 'pending' | 'not-deployed';
+  hasComponentTypeOverrides?: boolean;
+  dataPlaneRef?: string;
+  dataPlaneKind?: 'DataPlane' | 'ClusterDataPlane';
+  deployment: {
+    status?: 'Ready' | 'NotReady' | 'Failed';
+    statusReason?: string;
+    statusMessage?: string;
+    /** Raw Ready/other conditions from the ReleaseBinding, surfaced so the
+     *  detail panel can show the controller's failure reason + message. */
+    conditions?: ReleaseBindingCondition[];
+    lastDeployed?: string;
+    image?: string;
+    releaseName?: string;
+  };
+  endpoints: EndpointInfo[];
+  promotionTargets?: {
+    name: string;
+    resourceName?: string;
+  }[];
+}
+
+export function useEnvironmentData(entity: Entity) {
+  const client = useApi(openRitiClientApiRef);
+  const { releaseLine } = useReleaseLine();
+
+  const { data, loading, isRefetching, error, refetch } = useOpenRitiQuery(
+    ['environments', stringifyEntityRef(entity), releaseLine ?? ''],
+    () =>
+      client.fetchEnvironmentInfo(entity, releaseLine) as Promise<
+        Environment[]
+      >,
+  );
+
+  return {
+    environments: data ?? [],
+    loading,
+    // Background refresh with environments already on screen — lets the Deploy
+    // tab keep content and show a subtle overlay instead of blanking.
+    isRefetching,
+    error,
+    isForbidden: isForbiddenError(error),
+    refetch,
+  };
+}

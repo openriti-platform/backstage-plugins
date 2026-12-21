@@ -1,5 +1,5 @@
 import { createBackendFeatureLoader } from '@backstage/backend-plugin-api';
-import { OpenChoreoAuthModule } from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
+import { OpenRitiAuthModule } from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
 import {
   immediateCatalogServiceFactory,
   annotationStoreFactory,
@@ -8,7 +8,7 @@ import { portalRootHttpRouterServiceFactory } from './rootHttpRouter';
 
 /**
  * OpenRiti service factories, registered ahead of every plugin: the catalog
- * module and openchoreo-backend depend on these (the AnnotationStore is
+ * module and openriti-backend depend on these (the AnnotationStore is
  * initialized by the catalog module). Exported for tests — consume
  * {@link portalBackendFeatures} instead.
  *
@@ -38,7 +38,7 @@ export const portalFeatureLoaders = [
   () => import('@backstage/plugin-auth-backend'),
   // Auth providers - both registered, but each checks config to determine if it should activate
   // OpenRiti Auth provider - works with any OIDC-compliant IDP (active when openriti.features.auth.enabled = true)
-  () => OpenChoreoAuthModule,
+  () => OpenRitiAuthModule,
   // Guest provider for development/demo mode (active when openriti.features.auth.enabled = false)
   () => import('@backstage/plugin-auth-backend-module-guest-provider'),
   // Github provider
@@ -55,8 +55,8 @@ export const portalFeatureLoaders = [
 
   // permission plugin
   () => import('@backstage/plugin-permission-backend'),
-  // OpenRiti permission policy - handles openchoreo.* permissions via /authz/profile API
-  // Falls back to ALLOW for non-OpenChoreo permissions (composable with other policies)
+  // OpenRiti permission policy - handles openriti.* permissions via /authz/profile API
+  // Falls back to ALLOW for non-OpenRiti permissions (composable with other policies)
   () =>
     import(
       '@openriti/backstage-plugin-permission-backend-module-openriti-policy'
@@ -71,16 +71,14 @@ export const portalFeatureLoaders = [
   // user settings plugin - enables centralized storage for starred entities and user preferences
   () => import('@backstage/plugin-user-settings-backend'),
 
-  // IMPORTANT: catalog-backend-module MUST be registered before openchoreo-backend
-  // because openchoreo-backend depends on the AnnotationStore which is initialized
+  // IMPORTANT: catalog-backend-module MUST be registered before openriti-backend
+  // because openriti-backend depends on the AnnotationStore which is initialized
   // by the catalog module.
   () => import('@openriti/backstage-plugin-catalog-backend-module'),
   () => import('@openriti/backstage-plugin-backend'),
   () => import('@openriti/backstage-plugin-scaffolder-backend-module'),
   () =>
-    import(
-      '@openriti/backstage-plugin-catalog-backend-module-openriti-users'
-    ),
+    import('@openriti/backstage-plugin-catalog-backend-module-openriti-users'),
   () => import('@openriti/backstage-plugin-platform-engineer-core-backend'),
   () => import('@openriti/backstage-plugin-openriti-observability-backend'),
   () => import('@openriti/backstage-plugin-openriti-ci-backend'),

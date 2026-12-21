@@ -5,7 +5,7 @@ import oneDark from 'react-syntax-highlighter/dist/cjs/styles/prism/one-dark';
 import oneLight from 'react-syntax-highlighter/dist/cjs/styles/prism/one-light';
 import { useTheme } from '@material-ui/core/styles';
 import { Box } from '@material-ui/core';
-import { useChoreoTokens } from '../../theme/useChoreoTokens';
+import { useRitiTokens } from '../../theme/useRitiTokens';
 
 SyntaxHighlighter.registerLanguage('json', json);
 
@@ -73,7 +73,7 @@ export const JsonViewer: React.FC<JsonViewerProps> = ({
   style,
 }) => {
   const theme = useTheme();
-  const tokens = useChoreoTokens();
+  const tokens = useRitiTokens();
   const isDarkMode = tokens.mode === 'dark';
 
   // Memoize the JSON string to avoid re-stringify on every render

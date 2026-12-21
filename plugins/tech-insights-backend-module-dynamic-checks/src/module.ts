@@ -23,7 +23,7 @@ import type { CheckEvaluation } from './dryRun';
 import { createEntityAccessGate } from './entityAccess';
 import { registeredFactStore } from './registeredFactStore';
 import { createDynamicChecksRouter } from './router';
-import { seedOpenChoreoStarterChecks } from './starterChecks';
+import { seedOpenRitiStarterChecks } from './starterChecks';
 import { CheckValidator } from './validation';
 import { registerCheckActions } from './actions';
 
@@ -83,10 +83,10 @@ export const techInsightsModuleDynamicChecks = createBackendModule({
           });
           if (
             config.getOptionalBoolean(
-              'techInsights.dynamicChecks.openchoreoStarterChecks',
+              'techInsights.dynamicChecks.openritiStarterChecks',
             )
           ) {
-            await seedOpenChoreoStarterChecks(client);
+            await seedOpenRitiStarterChecks(client);
           }
         }
 

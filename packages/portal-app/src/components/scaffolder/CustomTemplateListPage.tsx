@@ -45,7 +45,7 @@ import type { TemplateListPageProps } from '@backstage/plugin-scaffolder/alpha';
 import { Link } from 'react-router-dom';
 import { usePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
-import { CHOREO_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import useMediaQuery from '@material-ui/core/useMediaQuery';
 import { Theme } from '@material-ui/core/styles';
 import CreateComponentIcon from '@material-ui/icons/AddCircleOutline';
@@ -337,9 +337,9 @@ const TemplateListContent = (props: TemplateListPageProps) => {
   const componentTypeItems = useMemo<ComponentCreateContextItem[]>(() => {
     const items: ComponentCreateContextItem[] = [];
     for (const t of componentTemplates) {
-      const ctdName = t.metadata.annotations?.[CHOREO_ANNOTATIONS.CTD_NAME];
+      const ctdName = t.metadata.annotations?.[RITI_ANNOTATIONS.CTD_NAME];
       if (!ctdName) continue;
-      const ctdKind = t.metadata.annotations?.[CHOREO_ANNOTATIONS.CTD_KIND];
+      const ctdKind = t.metadata.annotations?.[RITI_ANNOTATIONS.CTD_KIND];
       items.push({
         key: stringifyEntityRef(t as any),
         componentType: {
@@ -377,7 +377,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       }
       if (decision.allowed) return { disabled: false };
       const ctdName =
-        template.metadata.annotations?.[CHOREO_ANNOTATIONS.CTD_NAME] ?? 'this';
+        template.metadata.annotations?.[RITI_ANNOTATIONS.CTD_NAME] ?? 'this';
       return {
         disabled: true,
         reason: `You do not have permission to create a '${ctdName}' component.`,
@@ -395,7 +395,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       title: 'Resource Templates',
       filter: (e: any) =>
         e.spec?.type === 'Resource' &&
-        e.metadata?.annotations?.[CHOREO_ANNOTATIONS.RTD_GENERATED] === 'true',
+        e.metadata?.annotations?.[RITI_ANNOTATIONS.RTD_GENERATED] === 'true',
     },
   ];
 
@@ -406,7 +406,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       title: 'Endpoint Templates',
       filter: (e: any) =>
         e.spec?.type === 'Endpoint' &&
-        e.metadata?.annotations?.[CHOREO_ANNOTATIONS.ETD_GENERATED] === 'true',
+        e.metadata?.annotations?.[RITI_ANNOTATIONS.ETD_GENERATED] === 'true',
     },
   ];
 
@@ -419,7 +419,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       title: 'Project Templates',
       filter: (e: any) =>
         e.spec?.type === 'Project' &&
-        e.metadata?.annotations?.[CHOREO_ANNOTATIONS.PTD_GENERATED] === 'true',
+        e.metadata?.annotations?.[RITI_ANNOTATIONS.PTD_GENERATED] === 'true',
     },
   ];
 
@@ -428,7 +428,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       templates.filter(
         t =>
           t.spec?.type === 'Resource' &&
-          t.metadata.annotations?.[CHOREO_ANNOTATIONS.RTD_GENERATED] === 'true',
+          t.metadata.annotations?.[RITI_ANNOTATIONS.RTD_GENERATED] === 'true',
       ),
     [templates],
   );
@@ -436,9 +436,9 @@ const TemplateListContent = (props: TemplateListPageProps) => {
   const resourceTypeItems = useMemo<ResourceCreateContextItem[]>(() => {
     const items: ResourceCreateContextItem[] = [];
     for (const t of resourceTemplates) {
-      const rtdName = t.metadata.annotations?.[CHOREO_ANNOTATIONS.RTD_NAME];
+      const rtdName = t.metadata.annotations?.[RITI_ANNOTATIONS.RTD_NAME];
       if (!rtdName) continue;
-      const rtdKind = t.metadata.annotations?.[CHOREO_ANNOTATIONS.RTD_KIND];
+      const rtdKind = t.metadata.annotations?.[RITI_ANNOTATIONS.RTD_KIND];
       items.push({
         key: stringifyEntityRef(t as any),
         resourceType: {
@@ -478,7 +478,7 @@ const TemplateListContent = (props: TemplateListPageProps) => {
       }
       if (decision.allowed) return { disabled: false };
       const rtdName =
-        template.metadata.annotations?.[CHOREO_ANNOTATIONS.RTD_NAME] ?? 'this';
+        template.metadata.annotations?.[RITI_ANNOTATIONS.RTD_NAME] ?? 'this';
       return {
         disabled: true,
         reason: `You do not have permission to create a '${rtdName}' resource.`,

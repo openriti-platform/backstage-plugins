@@ -2,7 +2,7 @@
 '@openriti/create-portal': minor
 ---
 
-New `npx @openriti/create-portal` CLI that scaffolds a custom OpenChoreo
+New `npx @openriti/create-portal` CLI that scaffolds a custom OpenRiti
 Portal: a thin Backstage app on the published portal packages, pinned to one
 release. The template is rendered from the live monorepo at pack time
 (private assistant wiring stripped, every `@openriti/*` package pinned to

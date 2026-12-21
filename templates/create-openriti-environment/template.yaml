@@ -5,11 +5,11 @@ metadata:
   title: Environment
   description: Create a new environment for deploying components across your organization.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: Environment
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: Environment Details
       required:
@@ -22,7 +22,7 @@ spec:
   steps:
     - id: create-openriti-environment
       name: Create OpenRiti Environment
-      action: openchoreo:environment:create
+      action: openriti:environment:create
       input:
         namespaceName: ${{ parameters.environmentConfig.namespace_name }}
         environmentName: ${{ parameters.environmentConfig.environment_name }}

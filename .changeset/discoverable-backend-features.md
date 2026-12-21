@@ -8,9 +8,9 @@ Make both packages work under Backstage backend feature discovery
 export only.
 
 `@openriti/backstage-plugin-auth-backend-module-openriti-auth` had no
-default export at all — `OpenChoreoAuthModule` was reachable as a named export
+default export at all — `OpenRitiAuthModule` was reachable as a named export
 alone, which is why the install guide adds it with
-`backend.add(OpenChoreoAuthModule)` while every sibling package uses a dynamic
+`backend.add(OpenRitiAuthModule)` while every sibling package uses a dynamic
 import. It is now also the default export.
 
 `@openriti/backstage-plugin-catalog-backend-module` exported the catalog

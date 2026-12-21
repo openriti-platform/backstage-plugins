@@ -20,7 +20,7 @@ export interface MockApiClient {
  *
  * jest.mock('@openriti/openriti-client-node', () => ({
  *   ...jest.requireActual('@openriti/openriti-client-node'),
- *   createOpenChoreoApiClient: jest.fn(() => mocks),
+ *   createOpenRitiApiClient: jest.fn(() => mocks),
  * }));
  * ```
  */

@@ -23,8 +23,8 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --ref "$GITHUB_REF_NAME"
 
-  # The portal image ships with openchoreo's releases under the same version
-  # tags, so the targets come from openchoreo's release list and the support
+  # The portal image ships with openriti's releases under the same version
+  # tags, so the targets come from openriti's release list and the support
   # policy script in that repo.
   targets:
     name: Pick release targets

@@ -1,0 +1,122 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+  fetchAllPages,
+} from '@openriti/openriti-client-node';
+import type { ClusterComponentTypeResponse } from '@openriti/backstage-plugin-common';
+import {
+  getName,
+  getDisplayName,
+  getDescription,
+  getCreatedAt,
+} from '../transformers/common';
+import type { ApiListResponse, ApiSchemaResponse } from '../types';
+
+type ClusterComponentTypeListResponse =
+  ApiListResponse<ClusterComponentTypeResponse>;
+
+export class ClusterComponentTypeInfoService {
+  private logger: LoggerService;
+  private baseUrl: string;
+
+  constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+  }
+
+  async fetchClusterComponentTypes(
+    token?: string,
+  ): Promise<ClusterComponentTypeListResponse> {
+    this.logger.debug('Fetching cluster component types');
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const allTypes = await fetchAllPages(cursor =>
+        client
+          .GET('/api/v1/clustercomponenttypes', {
+            params: {
+              query: { limit: 100, cursor },
+            },
+          })
+          .then(res => {
+            assertApiResponse(res, 'fetch cluster component types');
+            return res.data;
+          }),
+      );
+
+      const items = allTypes.map(ct => ({
+        name: getName(ct) ?? '',
+        displayName: getDisplayName(ct),
+        description: getDescription(ct),
+        workloadType: ct.spec?.workloadType ?? '',
+        allowedWorkflows: ct.spec?.allowedWorkflows,
+        allowedTraits: ct.spec?.allowedTraits,
+        createdAt: getCreatedAt(ct) ?? '',
+      }));
+
+      this.logger.debug(
+        `Successfully fetched ${items.length} cluster component types`,
+      );
+
+      return {
+        success: true,
+        data: {
+          items,
+          totalCount: items.length,
+        },
+      } as ClusterComponentTypeListResponse;
+    } catch (error) {
+      this.logger.error(`Failed to fetch cluster component types: ${error}`);
+      throw error;
+    }
+  }
+
+  async fetchClusterComponentTypeSchema(
+    cctName: string,
+    token?: string,
+  ): Promise<ApiSchemaResponse> {
+    this.logger.debug(`Fetching schema for cluster component type: ${cctName}`);
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET(
+        '/api/v1/clustercomponenttypes/{cctName}/schema',
+        {
+          params: {
+            path: { cctName },
+          },
+        },
+      );
+
+      assertApiResponse(
+        { data, error, response },
+        'fetch cluster component type schema',
+      );
+
+      this.logger.debug(
+        `Successfully fetched schema for cluster component type: ${cctName}`,
+      );
+
+      return {
+        success: true,
+        data: data,
+      } as ApiSchemaResponse;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch schema for cluster component type ${cctName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+}

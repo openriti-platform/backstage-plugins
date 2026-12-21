@@ -4,7 +4,7 @@ This is the frontend plugin for the Platform Engineer Core, which provides a com
 
 ## Requirements
 
-Requires [`@openriti/backstage-plugin`](../openchoreo) (the OpenRiti
+Requires [`@openriti/backstage-plugin`](../openriti) (the OpenRiti
 core plugin) to be installed in the same Backstage app. The core plugin
 provides the fetch / permission / auth APIs this plugin uses.
 
@@ -51,7 +51,7 @@ The plugin uses the same OpenRiti configuration as other plugins:
 
 ```yaml
 openriti:
-  baseUrl: 'https://your-openchoreo-instance.com'
+  baseUrl: 'https://your-openriti-instance.com'
   token: 'your-api-token' # optional
 ```
 

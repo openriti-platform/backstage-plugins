@@ -5,7 +5,7 @@
 ---
 
 Make the home page's default layout configurable via
-`openchoreo.home.defaultLayout`, using MUI Grid-style `widget`/`width` entries.
+`openriti.home.defaultLayout`, using MUI Grid-style `widget`/`width` entries.
 
 Fix the Quick Actions widget's extra top spacing and cropped tiles, and point
 Create Component to `/create?view=components`.

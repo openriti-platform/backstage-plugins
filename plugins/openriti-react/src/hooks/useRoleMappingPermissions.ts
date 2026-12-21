@@ -1,0 +1,95 @@
+import { usePermission } from '@backstage/plugin-permission-react';
+import {
+  openritiRoleMappingViewPermission,
+  openritiRoleMappingCreatePermission,
+  openritiRoleMappingUpdatePermission,
+  openritiRoleMappingDeletePermission,
+} from '@openriti/backstage-plugin-common';
+
+/**
+ * Result of the useRoleMappingPermissions hook.
+ */
+export interface UseRoleMappingPermissionsResult {
+  /** Whether the user has permission to view role bindings */
+  canView: boolean;
+  /** Whether the user has permission to create role bindings */
+  canCreate: boolean;
+  /** Whether the user has permission to update role bindings */
+  canUpdate: boolean;
+  /** Whether the user has permission to delete role bindings */
+  canDelete: boolean;
+  /** Whether any permission check is still loading */
+  loading: boolean;
+  /** Tooltip message for view permission denied (empty string when allowed/loading) */
+  viewDeniedTooltip: string;
+  /** Tooltip message for create permission denied (empty string when allowed/loading) */
+  createDeniedTooltip: string;
+  /** Tooltip message for update permission denied (empty string when allowed/loading) */
+  updateDeniedTooltip: string;
+  /** Tooltip message for delete permission denied (empty string when allowed/loading) */
+  deleteDeniedTooltip: string;
+}
+
+/**
+ * Hook for checking if the current user has permissions for role mapping management.
+ *
+ * These are org-level permissions (no resource context required).
+ *
+ * @example
+ * ```tsx
+ * const { canCreate, canUpdate, canDelete, loading, createDeniedTooltip } = useRoleMappingPermissions();
+ *
+ * return (
+ *   <Tooltip title={createDeniedTooltip}>
+ *     <span>
+ *       <Button disabled={loading || !canCreate}>New Mapping</Button>
+ *     </span>
+ *   </Tooltip>
+ * );
+ * ```
+ */
+export const useRoleMappingPermissions =
+  (): UseRoleMappingPermissionsResult => {
+    const { allowed: canView, loading: viewLoading } = usePermission({
+      permission: openritiRoleMappingViewPermission,
+    });
+
+    const { allowed: canCreate, loading: createLoading } = usePermission({
+      permission: openritiRoleMappingCreatePermission,
+    });
+
+    const { allowed: canUpdate, loading: updateLoading } = usePermission({
+      permission: openritiRoleMappingUpdatePermission,
+    });
+
+    const { allowed: canDelete, loading: deleteLoading } = usePermission({
+      permission: openritiRoleMappingDeletePermission,
+    });
+
+    const loading =
+      viewLoading || createLoading || updateLoading || deleteLoading;
+
+    return {
+      canView,
+      canCreate,
+      canUpdate,
+      canDelete,
+      loading,
+      viewDeniedTooltip:
+        !canView && !viewLoading
+          ? 'You do not have permission to view role bindings'
+          : '',
+      createDeniedTooltip:
+        !canCreate && !createLoading
+          ? 'You do not have permission to create role bindings'
+          : '',
+      updateDeniedTooltip:
+        !canUpdate && !updateLoading
+          ? 'You do not have permission to edit role bindings'
+          : '',
+      deleteDeniedTooltip:
+        !canDelete && !deleteLoading
+          ? 'You do not have permission to delete role bindings'
+          : '',
+    };
+  };

@@ -6,7 +6,7 @@ export const DEFAULT_REPO_ANNOTATIONS = [
 ];
 
 /** Where the OpenRiti catalog provider records a component's build branch. */
-export const DEFAULT_BRANCH_ANNOTATIONS = ['openchoreo.io/branch'];
+export const DEFAULT_BRANCH_ANNOTATIONS = ['openriti.io/branch'];
 
 export interface GithubFactsOptions {
   /** Entity annotations naming the repository, tried in order. */

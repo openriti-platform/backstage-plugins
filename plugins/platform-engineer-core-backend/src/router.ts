@@ -2,14 +2,14 @@ import express from 'express';
 import Router from 'express-promise-router';
 import { PlatformEnvironmentInfoService } from './services/PlatformEnvironmentService';
 import {
-  OpenChoreoTokenService,
+  OpenRitiTokenService,
   createUserTokenMiddleware,
   getUserTokenFromRequest,
 } from '@openriti/openriti-auth';
 
 export interface RouterOptions {
   platformEnvironmentService: PlatformEnvironmentInfoService;
-  tokenService: OpenChoreoTokenService;
+  tokenService: OpenRitiTokenService;
 }
 
 export async function createRouter(

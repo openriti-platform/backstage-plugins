@@ -5,11 +5,11 @@ metadata:
   title: Notification Channel
   description: Create a channel (email or webhook) that OpenRiti alert rules can send notifications to.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: ObservabilityAlertsNotificationChannel
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: Notification Channel Details
       required:
@@ -22,7 +22,7 @@ spec:
   steps:
     - id: create-openriti-notification-channel
       name: Create OpenRiti Notification Channel
-      action: openchoreo:notificationchannel:create
+      action: openriti:notificationchannel:create
       input:
         namespaceName: ${{ parameters.channelConfig.namespace_name }}
         channelName: ${{ parameters.channelConfig.channel_name }}

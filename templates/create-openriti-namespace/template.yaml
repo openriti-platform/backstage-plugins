@@ -5,11 +5,11 @@ metadata:
   title: Namespace
   description: Organize and isolate groups of related platform resources such as projects, environments, and dataplanes.
 spec:
-  owner: openchoreo-users
+  owner: openriti-users
   type: Namespace
   # Enable user token injection for user-based authorization at OpenRiti API
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   parameters:
     - title: Namespace Details
       required:
@@ -34,7 +34,7 @@ spec:
   steps:
     - id: create-openriti-namespace
       name: Create OpenRiti Namespace
-      action: openchoreo:namespace:create
+      action: openriti:namespace:create
       input:
         namespaceName: ${{ parameters.namespace_name }}
         displayName: ${{ parameters.displayName }}

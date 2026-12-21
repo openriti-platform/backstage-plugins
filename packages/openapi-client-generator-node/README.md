@@ -156,25 +156,25 @@ For a package with multiple related APIs:
   "outputDir": "src/generated",
   "specs": [
     {
-      "name": "openchoreo",
-      "input": "openapi/openchoreo-api.yaml",
-      "description": "OpenChoreo Main API"
+      "name": "openriti",
+      "input": "openapi/openriti-api.yaml",
+      "description": "OpenRiti Main API"
     },
     {
       "name": "observability",
-      "input": "openapi/openchoreo-observability-api.yaml",
-      "description": "OpenChoreo Observability API"
+      "input": "openapi/openriti-observability-api.yaml",
+      "description": "OpenRiti Observability API"
     }
   ],
-  "versionField": "openChoreoVersion",
+  "versionField": "openRitiVersion",
   "versionFile": "src/version.ts"
 }
 ```
 
 This generates:
 
-- `src/generated/openchoreo/types.ts`
-- `src/generated/openchoreo/index.ts`
+- `src/generated/openriti/types.ts`
+- `src/generated/openriti/index.ts`
 - `src/generated/observability/types.ts`
 - `src/generated/observability/index.ts`
 - `src/version.ts` (with API_VERSION constant)

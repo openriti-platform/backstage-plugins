@@ -1,16 +1,16 @@
-export { openChoreoTheme } from './theme/openChoreoTheme';
-export { openChoreoDarkTheme } from './theme/openChoreoDarkTheme';
-export { buildOpenChoreoTheme } from './theme/buildOpenChoreoTheme';
+export { openRitiTheme } from './theme/openRitiTheme';
+export { openRitiDarkTheme } from './theme/openRitiDarkTheme';
+export { buildOpenRitiTheme } from './theme/buildOpenRitiTheme';
 export { lightTokens, darkTokens } from './theme/tokens';
 export type {
   ThemeTokens,
   ColorScale,
   EntityKindPalette,
 } from './theme/tokens';
-export { useChoreoTokens } from './theme/useChoreoTokens';
+export { useRitiTokens } from './theme/useRitiTokens';
 export { resolveBrandTokens } from './theme/brand';
 export type { BrandPaletteOverrides } from './theme/brand';
-export { ChoreoTokensProvider } from './theme/ChoreoTokensProvider';
+export { RitiTokensProvider } from './theme/RitiTokensProvider';
 export { appThemes } from './theme/appThemes';
 export {
   brandName,
@@ -19,7 +19,7 @@ export {
   DEFAULT_BRAND_NAME,
 } from './theme/branding';
 export type { BrandingConfig } from './theme/branding';
-export { OpenChoreoIcon } from './icons/OpenChoreoIcon';
+export { OpenRitiIcon } from './icons/OpenRitiIcon';
 export { StatusBadge } from './components/StatusBadge';
 export type { StatusType } from './components/StatusBadge';
 export { Card } from './components/Card';

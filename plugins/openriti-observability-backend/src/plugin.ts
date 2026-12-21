@@ -1,0 +1,67 @@
+import {
+  coreServices,
+  createBackendPlugin,
+} from '@backstage/backend-plugin-api';
+import { createRouter } from './router';
+import { observabilityServiceRef } from './services/ObservabilityService';
+import { openRitiTokenServiceRef } from '@openriti/openriti-auth';
+
+/**
+ * openritiObservabilityBackendPlugin backend plugin
+ *
+ * This plugin checks the openriti.features.observability.enabled config flag.
+ * When disabled (false), the plugin skips initialization and no routes are registered.
+ *
+ * @public
+ */
+export const openritiObservabilityBackendPlugin = createBackendPlugin({
+  pluginId: 'openriti-observability-backend',
+  register(env) {
+    env.registerInit({
+      deps: {
+        httpAuth: coreServices.httpAuth,
+        httpRouter: coreServices.httpRouter,
+        logger: coreServices.logger,
+        config: coreServices.rootConfig,
+        observabilityService: observabilityServiceRef,
+        tokenService: openRitiTokenServiceRef,
+      },
+      async init({
+        httpAuth,
+        httpRouter,
+        logger,
+        config,
+        observabilityService,
+        tokenService,
+      }) {
+        // Check if observability feature is enabled (defaults to true)
+        const observabilityEnabled =
+          config.getOptionalBoolean(
+            'openriti.features.observability.enabled',
+          ) ?? true;
+
+        if (!observabilityEnabled) {
+          logger.info(
+            'OpenRiti observability backend disabled via openriti.features.observability.enabled=false',
+          );
+          return;
+        }
+
+        // Check if auth feature is enabled (defaults to true)
+        // When auth is disabled, httpAuth checks are skipped to allow guest access
+        const authEnabled =
+          config.getOptionalBoolean('openriti.features.auth.enabled') ?? true;
+
+        httpRouter.use(
+          await createRouter({
+            httpAuth,
+            logger,
+            observabilityService,
+            tokenService,
+            authEnabled,
+          }),
+        );
+      },
+    });
+  },
+});

@@ -34,13 +34,13 @@ backend:
     connection:
       directory: ./.backstage-db
 
-# OpenChoreo API configuration (k3d cluster)
+# OpenRiti API configuration (k3d cluster)
 openriti:
   baseUrl: http://api.openriti.localhost:8080/api/v1
   # token: ""  # Optional: uncomment if you need API authentication
 
   # portal-template:strip-start
-  # Upstream URL the openchoreo-portal-assistant-backend plugin forwards
+  # Upstream URL the openriti-portal-assistant-backend plugin forwards
   # to (Portal Assistant). The k3d gateway routes
   # /api/v1alpha1/portal-assistant/* to the portal-assistant pod via
   # HTTPRoute. Only needed if you've enabled the assistant feature below.
@@ -104,7 +104,7 @@ auth:
     openriti-auth:
       development:
         # OAuth credentials from k3d cluster helm values
-        # (see openchoreo/install/dev/openchoreo-values.yaml)
+        # (see openriti/install/dev/openriti-values.yaml)
         clientId: openriti-backstage-client
         clientSecret: backstage-portal-secret
 

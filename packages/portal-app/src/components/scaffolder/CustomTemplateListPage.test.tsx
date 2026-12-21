@@ -14,7 +14,7 @@ import {
 } from '@backstage/plugin-catalog-react';
 import { catalogApiMock } from '@backstage/plugin-catalog-react/testUtils';
 import { scaffolderPlugin } from '@backstage/plugin-scaffolder';
-import { openChoreoFetchApiRef } from '@openriti/backstage-plugin-react';
+import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
 import { CustomTemplateListPage } from './CustomTemplateListPage';
 
 jest.mock('@backstage/plugin-scaffolder-react/alpha', () => ({
@@ -47,7 +47,7 @@ async function renderPage(data: object) {
         [catalogApiRef, catalogApiMock()],
         [starredEntitiesApiRef, new MockStarredEntitiesApi()],
         [discoveryApiRef, mockApis.discovery()],
-        [openChoreoFetchApiRef, mockFetchApi],
+        [openRitiFetchApiRef, mockFetchApi],
         [permissionApiRef, mockApis.permission()],
       ]}
     >

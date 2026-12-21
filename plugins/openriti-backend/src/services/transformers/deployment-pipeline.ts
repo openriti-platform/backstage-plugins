@@ -1,0 +1,33 @@
+import type { OpenRitiComponents } from '@openriti/openriti-client-node';
+import type { DeploymentPipelineResponse } from '@openriti/backstage-plugin-common';
+import {
+  getName,
+  getNamespace,
+  getCreatedAt,
+  getDisplayName,
+  getDescription,
+  deriveStatus,
+} from './common';
+
+type DeploymentPipeline = OpenRitiComponents['schemas']['DeploymentPipeline'];
+
+export function transformDeploymentPipeline(
+  pipeline: DeploymentPipeline,
+): DeploymentPipelineResponse {
+  return {
+    name: getName(pipeline) ?? '',
+    displayName: getDisplayName(pipeline),
+    description: getDescription(pipeline),
+    namespaceName: getNamespace(pipeline) ?? '',
+    createdAt: getCreatedAt(pipeline) ?? '',
+    status: deriveStatus(pipeline),
+    promotionPaths: pipeline.spec?.promotionPaths?.map(path => ({
+      ...path,
+      sourceEnvironmentRef:
+        typeof path.sourceEnvironmentRef === 'string'
+          ? path.sourceEnvironmentRef
+          : (path.sourceEnvironmentRef as unknown as { name: string })?.name ??
+            '',
+    })),
+  };
+}

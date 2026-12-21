@@ -1,0 +1,60 @@
+{
+  "name": "@openriti/backstage-plugin-catalog-backend-module",
+  "version": "1.4.0-m.3",
+  "license": "Apache-2.0",
+  "description": "Backstage catalog entity provider that syncs OpenRiti projects, components, environments, and platform resources into the software catalog.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openriti-platform/backstage-plugins.git",
+    "directory": "plugins/catalog-backend-module-openriti"
+  },
+  "publishConfig": {
+    "access": "public",
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "backstage": {
+    "role": "backend-plugin-module",
+    "pluginId": "catalog",
+    "pluginPackage": "@backstage/plugin-catalog-backend"
+  },
+  "scripts": {
+    "start": "backstage-cli package start",
+    "build": "backstage-cli package build",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test",
+    "clean": "backstage-cli package clean",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
+  },
+  "dependencies": {
+    "@backstage/backend-defaults": "^0.19.0",
+    "@backstage/backend-plugin-api": "^1.12.0",
+    "@backstage/catalog-client": "^1.16.4",
+    "@backstage/catalog-model": "^1.10.3",
+    "@backstage/config": "^1.3.11",
+    "@backstage/plugin-catalog-common": "^1.2.2",
+    "@backstage/plugin-catalog-node": "^3.0.0",
+    "@backstage/plugin-events-node": "^0.5.0",
+    "@backstage/plugin-permission-common": "^0.9.13",
+    "@backstage/types": "^1.2.2",
+    "@openriti/backstage-plugin-common": "workspace:^",
+    "@openriti/backstage-plugin-permission-backend-module-openriti-policy": "workspace:^",
+    "@openriti/openriti-auth": "workspace:^",
+    "@openriti/openriti-client-node": "workspace:^",
+    "json-schema": "0.4.0",
+    "knex": "3.1.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@backstage/backend-test-utils": "^1.12.0",
+    "@backstage/cli": "^0.36.8"
+  },
+  "files": [
+    "dist",
+    "config.d.ts"
+  ],
+  "configSchema": "config.d.ts"
+}

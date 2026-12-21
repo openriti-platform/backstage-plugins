@@ -1,0 +1,60 @@
+import { createApiRef } from '@backstage/core-plugin-api';
+import type { Observable } from '@backstage/types';
+
+/**
+ * Options for {@link OpenRitiTokenApi.getToken}.
+ */
+export interface OpenRitiTokenRequestOptions {
+  /**
+   * When true, resolve to `undefined` instead of prompting the user to
+   * authenticate. Use this for background/data fetches that should degrade
+   * rather than interrupt the user with a login popup.
+   */
+  optional?: boolean;
+}
+
+/**
+ * Session state of the OpenRiti identity, mirroring Backstage's
+ * `SessionState` without coupling callers to a specific auth provider.
+ */
+export type OpenRitiSessionState = 'SignedIn' | 'SignedOut';
+
+/**
+ * Supplies the access token that the OpenRiti API accepts for the current
+ * user.
+ *
+ * This is deliberately a *capability*, not a Backstage auth provider: how the
+ * token is obtained is an implementation detail. The default implementation
+ * (registered by `@openriti/backstage-plugin`) sources it from the
+ * `openriti-auth` OAuth provider, but a host whose own session already
+ * carries an OpenRiti-accepted token can override this API instead of
+ * forking the plugins.
+ */
+export interface OpenRitiTokenApi {
+  /**
+   * Resolves the current user's OpenRiti access token, or `undefined` when
+   * authentication is disabled or (with `optional: true`) no session exists.
+   */
+  getToken(options?: OpenRitiTokenRequestOptions): Promise<string | undefined>;
+
+  /**
+   * Establishes an OpenRiti session, prompting the user if necessary.
+   *
+   * Must be called from a user gesture — browsers block the authentication
+   * popup otherwise.
+   */
+  signIn(): Promise<void>;
+
+  /**
+   * Observes whether an OpenRiti session currently exists, so UI can offer a
+   * sign-in affordance instead of letting a fetch fail.
+   */
+  sessionState$(): Observable<OpenRitiSessionState>;
+}
+
+/**
+ * API reference for {@link OpenRitiTokenApi}.
+ */
+export const openRitiTokenApiRef = createApiRef<OpenRitiTokenApi>({
+  id: 'openriti.token',
+});

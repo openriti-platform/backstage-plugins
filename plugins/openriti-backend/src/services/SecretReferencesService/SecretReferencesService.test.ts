@@ -1,0 +1,135 @@
+import { mockServices } from '@backstage/backend-test-utils';
+import { createOkResponse, createErrorResponse } from '@openriti/test-utils';
+import { SecretReferencesService } from './SecretReferencesService';
+
+// ---------------------------------------------------------------------------
+// Mock the client-node module
+// ---------------------------------------------------------------------------
+
+const mockGET = jest.fn();
+
+jest.mock('@openriti/openriti-client-node', () => ({
+  ...jest.requireActual('@openriti/openriti-client-node'),
+  createOpenRitiApiClient: jest.fn(() => ({
+    GET: mockGET,
+  })),
+}));
+
+// ---------------------------------------------------------------------------
+// Fixtures
+// ---------------------------------------------------------------------------
+
+const baseMeta = {
+  name: 'db-secret',
+  namespace: 'test-ns',
+  uid: '550e8400-e29b-41d4-a716-446655440000',
+  creationTimestamp: '2025-01-06T10:00:00Z',
+  labels: {},
+  annotations: {
+    'openriti.dev/display-name': 'DB Secret',
+    'openriti.dev/description': 'Database credentials',
+  },
+};
+
+const readyCondition = {
+  type: 'Ready',
+  status: 'True',
+  lastTransitionTime: '2025-01-06T10:00:05Z',
+  reason: 'Reconciled',
+  message: 'Resource is ready',
+};
+
+const k8sSecretRef = {
+  metadata: baseMeta,
+  spec: {
+    template: { type: 'Opaque' },
+    data: [
+      {
+        secretKey: 'password',
+        remoteRef: {
+          key: 'prod/db/password',
+          property: 'value',
+          version: '1',
+        },
+      },
+    ],
+    refreshInterval: '1h',
+  },
+  status: {
+    conditions: [readyCondition],
+    lastRefreshTime: '2025-01-06T11:00:00Z',
+    secretStores: [{ name: 'vault', namespace: 'infra', kind: 'SecretStore' }],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+const mockLogger = mockServices.logger.mock();
+
+function createService() {
+  return new SecretReferencesService(mockLogger, 'http://test:8080');
+}
+
+// ---------------------------------------------------------------------------
+// Tests
+// ---------------------------------------------------------------------------
+
+describe('SecretReferencesService', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  describe('fetchSecretReferences', () => {
+    it('fetches and transforms secret references via new API', async () => {
+      mockGET.mockResolvedValueOnce(
+        createOkResponse({ items: [k8sSecretRef] }),
+      );
+
+      const service = createService();
+      const result = await service.fetchSecretReferences(
+        'test-ns',
+        'token-123',
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.data.items).toHaveLength(1);
+      expect(result.data.total).toBe(1);
+
+      const item = result.data.items[0];
+      expect(item.name).toBe('db-secret');
+      expect(item.data).toHaveLength(1);
+      expect(item.data![0].secretKey).toBe('password');
+      expect(item.data![0].remoteRef.key).toBe('prod/db/password');
+      expect(item.refreshInterval).toBe('1h');
+      expect(item.lastRefreshTime).toBe('2025-01-06T11:00:00Z');
+      expect(item.secretStores).toHaveLength(1);
+      expect(item.secretStores![0].name).toBe('vault');
+      expect(item.status).toBe('Ready');
+    });
+
+    it('returns empty list when no secrets exist', async () => {
+      mockGET.mockResolvedValueOnce(createOkResponse({ items: [] }));
+
+      const service = createService();
+      const result = await service.fetchSecretReferences(
+        'test-ns',
+        'token-123',
+      );
+
+      expect(result.success).toBe(true);
+      expect(result.data.items).toHaveLength(0);
+      expect(result.data.total).toBe(0);
+    });
+
+    it('throws on API error', async () => {
+      mockGET.mockResolvedValueOnce(createErrorResponse());
+
+      const service = createService();
+      await expect(
+        service.fetchSecretReferences('test-ns', 'token'),
+      ).rejects.toThrow();
+    });
+  });
+});

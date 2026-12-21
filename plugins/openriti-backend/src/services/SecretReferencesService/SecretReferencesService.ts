@@ -1,0 +1,76 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  assertApiResponse,
+} from '@openriti/openriti-client-node';
+import type { SecretReferenceResponse } from '@openriti/backstage-plugin-common';
+import { transformSecretReference } from '../transformers';
+
+type SecretReferenceItem = SecretReferenceResponse;
+
+// The actual response shape returned by the API
+export interface ModelsSecretReferences {
+  success: boolean;
+  data: {
+    items: SecretReferenceItem[];
+    total: number;
+  };
+}
+
+export class SecretReferencesService {
+  private logger: LoggerService;
+  private baseUrl: string;
+
+  constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+  }
+
+  async fetchSecretReferences(
+    namespaceName: string,
+    token?: string,
+  ): Promise<ModelsSecretReferences> {
+    this.logger.debug(
+      `Fetching secret references for namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/secretreferences',
+        {
+          params: {
+            path: { namespaceName },
+          },
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'fetch secret references');
+
+      const items = data!.items.map(transformSecretReference);
+
+      this.logger.debug(
+        `Successfully fetched ${items.length} secret references for namespace: ${namespaceName}`,
+      );
+
+      // Return in legacy response shape for backward compatibility
+      return {
+        success: true,
+        data: {
+          items,
+          total: items.length,
+        },
+      };
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch secret references for ${namespaceName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+}

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import type { AppTheme } from '@backstage/core-plugin-api';
 import { UnifiedThemeProvider } from '@backstage/theme';
-import { buildOpenChoreoTheme } from './buildOpenChoreoTheme';
-import { ChoreoTokensProvider } from './ChoreoTokensProvider';
+import { buildOpenRitiTheme } from './buildOpenRitiTheme';
+import { RitiTokensProvider } from './RitiTokensProvider';
 import { darkTokens, lightTokens, type ThemeTokens } from './tokens';
-import { OpenChoreoIcon } from '../icons/OpenChoreoIcon';
-import { openChoreoDarkTheme } from './openChoreoDarkTheme';
-import { openChoreoTheme } from './openChoreoTheme';
+import { OpenRitiIcon } from '../icons/OpenRitiIcon';
+import { openRitiDarkTheme } from './openRitiDarkTheme';
+import { openRitiTheme } from './openRitiTheme';
 import { resolveBrandTokens } from './brand';
 import { toBrandOverrides, useBranding } from './branding';
 
@@ -82,8 +82,8 @@ function BuiThemeBridge({
  * primary color is configured for the active mode, the theme is rebuilt from
  * brand-resolved tokens; otherwise the prebuilt stock theme singletons are
  * reused, keeping the default render byte-identical to the unbranded portal.
- * The resolved tokens also flow to `useChoreoTokens` consumers (via
- * `ChoreoTokensProvider`) and to the BUI CSS-variable bridge.
+ * The resolved tokens also flow to `useRitiTokens` consumers (via
+ * `RitiTokensProvider`) and to the BUI CSS-variable bridge.
  */
 function BrandedThemeProvider({
   mode,
@@ -98,18 +98,18 @@ function BrandedThemeProvider({
     const resolved = resolveBrandTokens(base, toBrandOverrides(branding, mode));
     if (resolved === base) {
       return {
-        theme: mode === 'dark' ? openChoreoDarkTheme : openChoreoTheme,
+        theme: mode === 'dark' ? openRitiDarkTheme : openRitiTheme,
         tokens: base,
       };
     }
-    return { theme: buildOpenChoreoTheme(resolved), tokens: resolved };
+    return { theme: buildOpenRitiTheme(resolved), tokens: resolved };
   }, [mode, branding]);
 
   return (
     <UnifiedThemeProvider theme={theme}>
-      <ChoreoTokensProvider tokens={tokens}>
+      <RitiTokensProvider tokens={tokens}>
         <BuiThemeBridge tokens={tokens}>{children}</BuiThemeBridge>
-      </ChoreoTokensProvider>
+      </RitiTokensProvider>
     </UnifiedThemeProvider>
   );
 }
@@ -126,19 +126,19 @@ function BrandedThemeProvider({
  */
 export const appThemes: AppTheme[] = [
   {
-    id: 'openchoreo-dark',
+    id: 'openriti-dark',
     title: 'Dark',
     variant: 'dark',
-    icon: <OpenChoreoIcon />,
+    icon: <OpenRitiIcon />,
     Provider: ({ children }) => (
       <BrandedThemeProvider mode="dark">{children}</BrandedThemeProvider>
     ),
   },
   {
-    id: 'openchoreo-light',
+    id: 'openriti-light',
     title: 'Light',
     variant: 'light',
-    icon: <OpenChoreoIcon />,
+    icon: <OpenRitiIcon />,
     Provider: ({ children }) => (
       <BrandedThemeProvider mode="light">{children}</BrandedThemeProvider>
     ),

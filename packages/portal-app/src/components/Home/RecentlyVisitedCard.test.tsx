@@ -9,7 +9,7 @@ jest.mock('@openriti/backstage-plugin-react', () => ({
   KIND_FULL_LABELS: {},
 }));
 jest.mock('@openriti/backstage-design-system', () => ({
-  useChoreoTokens: () => ({ entityKindDefault: { accent: '#123456' } }),
+  useRitiTokens: () => ({ entityKindDefault: { accent: '#123456' } }),
 }));
 jest.mock('@backstage/plugin-catalog-react', () => ({
   ...jest.requireActual('@backstage/plugin-catalog-react'),

@@ -1,0 +1,299 @@
+import { LoggerService } from '@backstage/backend-plugin-api';
+import {
+  createOpenRitiApiClient,
+  createObservabilityClientWithUrl,
+  assertApiResponse,
+  fetchAllPages,
+  ObservabilityUrlResolver,
+} from '@openriti/openriti-client-node';
+import type { ComponentWorkflowRunResponse } from '@openriti/backstage-plugin-common';
+import {
+  RITI_LABELS,
+  isSameReleaseLine,
+} from '@openriti/backstage-plugin-common';
+import { transformComponentWorkflowRun } from '../transformers';
+import { RuntimeLogsResponse } from '../../types';
+
+type ModelsBuild = ComponentWorkflowRunResponse;
+
+export class ObservabilityNotConfiguredError extends Error {
+  constructor(componentName: string) {
+    super(`Build logs are not available for component ${componentName}`);
+    this.name = 'ObservabilityNotConfiguredError';
+  }
+}
+
+export class BuildInfoService {
+  private logger: LoggerService;
+  private baseUrl: string;
+  private readonly resolver: ObservabilityUrlResolver;
+  constructor(logger: LoggerService, baseUrl: string) {
+    this.logger = logger;
+    this.baseUrl = baseUrl;
+    this.resolver = new ObservabilityUrlResolver({ baseUrl, logger });
+  }
+
+  /** The component's builds of one release line, the main line when none is given. */
+  async fetchBuilds(
+    namespaceName: string,
+    _projectName: string,
+    componentName: string,
+    releaseLine?: string,
+    token?: string,
+  ): Promise<ModelsBuild[]> {
+    this.logger.debug(
+      `Fetching component workflow runs for component: ${componentName} in namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const items = await fetchAllPages(cursor =>
+        client
+          .GET('/api/v1/namespaces/{namespaceName}/workflowruns', {
+            params: {
+              path: { namespaceName },
+              query: { limit: 100, cursor },
+            },
+          })
+          .then(res => {
+            assertApiResponse(res, 'fetch component workflow runs');
+            return res.data;
+          }),
+      );
+
+      // Filter by component and release line labels, transform, and sort by creation time descending
+      const builds = items
+        .filter(
+          (run: any) =>
+            run.metadata?.labels?.[RITI_LABELS.WORKFLOW_COMPONENT] ===
+              componentName &&
+            isSameReleaseLine(
+              run.metadata?.labels?.[RITI_LABELS.WORKFLOW_RELEASE_LINE],
+              releaseLine,
+            ),
+        )
+        .map(transformComponentWorkflowRun)
+        .sort((a, b) => {
+          const timeA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const timeB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          return timeB - timeA;
+        });
+
+      this.logger.debug(
+        `Successfully fetched ${builds.length} component workflow runs for component: ${componentName}`,
+      );
+      return builds;
+    } catch (error) {
+      this.logger.error(
+        `Failed to fetch component workflow runs for component ${componentName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+
+  async getWorkflowRun(
+    namespaceName: string,
+    projectName: string,
+    componentName: string,
+    runName: string,
+    token?: string,
+  ): Promise<any> {
+    this.logger.debug(
+      `Fetching workflow run: ${runName} in namespace: ${namespaceName}`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      const { data, error, response } = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/workflowruns/{runName}',
+        {
+          params: {
+            path: { namespaceName, runName },
+          },
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'fetch workflow run');
+
+      const runLabels = (data as any)?.metadata?.labels ?? {};
+      if (
+        runLabels[RITI_LABELS.WORKFLOW_COMPONENT] !== componentName ||
+        runLabels[RITI_LABELS.WORKFLOW_PROJECT] !== projectName
+      ) {
+        throw new Error(
+          `Workflow run ${runName} does not belong to component ${componentName} in project ${projectName}`,
+        );
+      }
+
+      this.logger.debug(`Successfully fetched workflow run: ${runName}`);
+      return transformComponentWorkflowRun(data!);
+    } catch (error) {
+      this.logger.error(`Failed to fetch workflow run ${runName}: ${error}`);
+      throw error;
+    }
+  }
+
+  async triggerBuild(
+    namespaceName: string,
+    projectName: string,
+    componentName: string,
+    commit?: string,
+    token?: string,
+  ): Promise<ModelsBuild> {
+    this.logger.info(
+      `Triggering component workflow for component: ${componentName} in project: ${projectName}, namespace: ${namespaceName}${
+        commit ? ` with commit: ${commit}` : ''
+      }`,
+    );
+
+    try {
+      const client = createOpenRitiApiClient({
+        baseUrl: this.baseUrl,
+        token,
+        logger: this.logger,
+      });
+
+      // Fetch component to resolve its configured workflow name
+      const compResult = await client.GET(
+        '/api/v1/namespaces/{namespaceName}/components/{componentName}',
+        { params: { path: { namespaceName, componentName } } },
+      );
+      assertApiResponse(
+        compResult,
+        'fetch component to determine workflow name',
+      );
+      const compData = compResult.data;
+      const workflowName = (compData as any)?.spec?.workflow?.name;
+      if (!workflowName) {
+        throw new Error(
+          `Component ${componentName} has no workflow configured`,
+        );
+      }
+
+      const parameters: Record<string, unknown> = {};
+      if (commit) parameters.commit = commit;
+
+      const { data, error, response } = await client.POST(
+        '/api/v1/namespaces/{namespaceName}/workflowruns',
+        {
+          params: { path: { namespaceName } },
+          body: {
+            metadata: {
+              name: `${componentName}-${Date.now()}`,
+              labels: {
+                [RITI_LABELS.WORKFLOW_COMPONENT]: componentName,
+                [RITI_LABELS.WORKFLOW_PROJECT]: projectName,
+              },
+            },
+            spec: { workflow: { name: workflowName, parameters } },
+          } as any,
+        },
+      );
+
+      assertApiResponse(
+        { data, error, response },
+        'create component workflow run',
+      );
+
+      this.logger.debug(
+        `Successfully triggered component workflow for component: ${componentName}`,
+      );
+      return transformComponentWorkflowRun(data!);
+    } catch (error) {
+      this.logger.error(
+        `Failed to trigger component workflow for component ${componentName}: ${error}`,
+      );
+      throw error;
+    }
+  }
+
+  async fetchBuildLogs(
+    namespaceName: string,
+    projectName: string,
+    componentName: string,
+    buildId: string,
+    limit?: number,
+    sortOrder?: 'asc' | 'desc',
+    token?: string,
+  ): Promise<RuntimeLogsResponse> {
+    this.logger.debug(
+      `Fetching build logs for component: ${componentName}, build: ${buildId}`,
+    );
+
+    try {
+      const { observerUrl } = await this.resolver.resolveForBuild(
+        namespaceName,
+        projectName,
+        token,
+      );
+
+      if (!observerUrl) {
+        throw new ObservabilityNotConfiguredError(componentName);
+      }
+      const obsClient = createObservabilityClientWithUrl(
+        observerUrl,
+        token,
+        this.logger,
+      );
+
+      this.logger.debug(
+        `Sending build logs request for component ${componentName} with build: ${buildId}`,
+      );
+
+      const { data, error, response } = await obsClient.POST(
+        '/api/v1/logs/query',
+        {
+          body: {
+            startTime: new Date(
+              Date.now() - 30 * 24 * 60 * 60 * 1000,
+            ).toISOString(), // 30 days ago
+            endTime: new Date().toISOString(),
+            limit: limit || 1000, // Default to 1000 until pagination is implemented
+            sortOrder: sortOrder || 'asc',
+            searchScope: {
+              namespace: namespaceName,
+              workflowRunName: buildId,
+            },
+          },
+        },
+      );
+
+      assertApiResponse({ data, error, response }, 'fetch build logs');
+
+      this.logger.debug(
+        `Successfully fetched ${
+          data!.logs?.length || 0
+        } build logs for component ${componentName}`,
+      );
+
+      return {
+        logs: data!.logs || [],
+        total: data!.total || 0,
+        tookMs: data!.tookMs || 0,
+      };
+    } catch (error: unknown) {
+      if (error instanceof ObservabilityNotConfiguredError) {
+        this.logger.info(
+          `Observability not configured for component ${componentName}`,
+        );
+        throw error;
+      }
+
+      this.logger.error(
+        `Error fetching build logs for component ${componentName}:`,
+        error as Error,
+      );
+      throw error;
+    }
+  }
+}
