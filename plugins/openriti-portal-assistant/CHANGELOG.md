@@ -1,5 +1,32 @@
 # @openriti/backstage-plugin-openriti-portal-assistant
 
+## 1.4.0-m.4
+
+### Patch Changes
+
+- 4598a93: Rule lines in the assistant's cards now wrap long text inside the card. A long value, such as a list fact's items in a test result, no longer squeezes the fact name to one letter a line or pushes the card wider than the drawer. Long labels and hints wrap too.
+- Updated dependencies [475f7c8]
+- Updated dependencies [7e831f0]
+- Updated dependencies [ab8a71c]
+- Updated dependencies [58fdad5]
+- Updated dependencies [5c0b61d]
+- Updated dependencies [342f7ef]
+- Updated dependencies [be43108]
+- Updated dependencies [7920881]
+- Updated dependencies [afa959c]
+- Updated dependencies [9ea1c9f]
+- Updated dependencies [c3a2dce]
+- Updated dependencies [e6132ec]
+- Updated dependencies [a66a0e8]
+- Updated dependencies [b772a7b]
+- Updated dependencies [bd4dd93]
+  - @openriti/backstage-plugin@1.4.0-m.4
+  - @openriti/backstage-plugin-common@1.4.0-m.4
+  - @openriti/backstage-plugin-openriti-ci@1.4.0-m.4
+  - @openriti/backstage-plugin-openriti-observability@1.4.0-m.4
+  - @openriti/backstage-plugin-react@1.4.0-m.4
+  - @openriti/backstage-plugin-tech-insights-scorecards@1.4.0-m.4
+
 ## 1.4.0-m.3
 
 ### Patch Changes

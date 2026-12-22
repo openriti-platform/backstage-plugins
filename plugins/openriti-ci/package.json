@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-openriti-ci",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage frontend plugin for OpenRiti CI: build and workflow runs, run logs, and manual build triggers on component pages.",
   "license": "Apache-2.0",
   "main": "src/index.ts",
@@ -70,7 +70,7 @@
     "yaml": "^2.8.1"
   },
   "peerDependencies": {
-    "@openriti/backstage-plugin": "^1.4.0-m.3",
+    "@openriti/backstage-plugin": "^1.4.0-m.4",
     "react": "^18.0.0",
     "react-router-dom": "^6.0.0"
   },

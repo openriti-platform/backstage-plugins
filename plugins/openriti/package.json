@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage frontend plugin for OpenRiti: cell diagrams, environment and deployment views, secrets, and access control on catalog entity pages.",
   "license": "Apache-2.0",
   "main": "src/index.ts",

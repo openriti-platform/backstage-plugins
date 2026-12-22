@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-backend",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage backend plugin for OpenRiti. Proxies the OpenRiti control plane API and serves the OpenRiti frontend plugins.",
   "license": "Apache-2.0",
   "main": "src/index.ts",

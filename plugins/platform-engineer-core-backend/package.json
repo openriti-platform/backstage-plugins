@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-platform-engineer-core-backend",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage backend plugin serving cross-platform environment and plane information for the OpenRiti platform engineer view.",
   "license": "Apache-2.0",
   "main": "src/index.ts",

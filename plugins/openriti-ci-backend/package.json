@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-openriti-ci-backend",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage backend plugin powering the OpenRiti CI tab: workflow runs, run details, and build triggering.",
   "license": "Apache-2.0",
   "main": "src/index.ts",

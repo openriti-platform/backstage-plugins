@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-openriti-observability-backend",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage backend plugin serving OpenRiti observability data: runtime logs, metrics, traces, alerts, audit logs, and cost insights.",
   "license": "Apache-2.0",
   "main": "src/index.ts",

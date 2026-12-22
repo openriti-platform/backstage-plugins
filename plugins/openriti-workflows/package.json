@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-openriti-workflows",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Backstage frontend plugin for OpenRiti generic workflows: browse workflows, trigger runs, and inspect run history.",
   "license": "Apache-2.0",
   "main": "src/index.ts",
@@ -67,7 +67,7 @@
     "yaml": "^2.8.2"
   },
   "peerDependencies": {
-    "@openriti/backstage-plugin": "^1.4.0-m.3",
+    "@openriti/backstage-plugin": "^1.4.0-m.4",
     "react": "^18.0.0",
     "react-router-dom": "^6.0.0"
   },

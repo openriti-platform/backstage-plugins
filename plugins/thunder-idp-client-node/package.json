@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-thunder-idp-client-node",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "license": "Apache-2.0",
   "description": "Typed Node.js client for the Thunder identity provider user and group management APIs.",
   "main": "src/index.ts",

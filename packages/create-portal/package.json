@@ -1,6 +1,6 @@
 {
   "name": "@openriti/create-portal",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "CLI that scaffolds a custom OpenRiti Portal on the published @openriti/* portal packages",
   "license": "Apache-2.0",
   "repository": {

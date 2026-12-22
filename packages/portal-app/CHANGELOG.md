@@ -1,5 +1,90 @@
 # @openriti/backstage-portal-app
 
+## 1.4.0-m.4
+
+### Minor Changes
+
+- 7e831f0: Move to Backstage 1.57. Hosts that install these packages into their own
+  Backstage app must upgrade it to 1.57 (`versions:bump --release 1.57.1`), with
+  Node 24.15+ or 26.13+, TypeScript 5.9 and React 18: the plugins now depend on
+  `@backstage/frontend-plugin-api` 1.x and `@backstage/plugin-catalog-react` 4.x,
+  which apps on older Backstage releases cannot share. Hosts that cannot
+  upgrade yet should stay on 1.3.x. The legacy frontend exports are unchanged.
+
+  `useUrlSyncedTab` no longer updates the URL again when the tab it last
+  requested is requested again. Under Backstage 1.57 the environment overrides
+  page otherwise looped on its default tab and crashed with React error #185.
+
+- ab8a71c: Make the home page's default layout configurable via
+  `openriti.home.defaultLayout`, using MUI Grid-style `widget`/`width` entries.
+
+  Fix the Quick Actions widget's extra top spacing and cropped tiles, and point
+  Create Component to `/create?view=components`.
+
+- 342f7ef: Replace the home page's My Projects widget with an Overview widget showing
+  project, component, active deployment, environment, API and resource counts as
+  linked tiles.
+
+  `MyProjectsWidget` is removed from `@openriti/backstage-plugin`; use
+  `OverviewWidget`. The home widget is now `OpenRitiOverview` (was
+  `OpenRitiMyProjects`), so saved or configured layouts naming the old widget
+  need updating.
+
+  `SummaryWidgetWrapper` gains a `columns` prop that fixes the column count of the
+  `cards` variant.
+
+- 7920881: Complete the OpenChoreo to OpenRiti rename. This is a breaking change for hosts that install the plugins:
+
+  - Packages move to the `@openriti` npm scope, and `openchoreo` in a package name becomes `openriti` (for example `@openchoreo/backstage-plugin-openchoreo-ci` is now `@openriti/backstage-plugin-openriti-ci`). The `@openchoreo/*` packages get no new versions.
+  - Exported names change the same way: `OpenChoreo*` becomes `OpenRiti*`, `openChoreo*` becomes `openRiti*`, and `Choreo*` becomes `Riti*` (for example `openChoreoClientApiRef` is now `openRitiClientApiRef`).
+  - Plugin and extension IDs, backend routes (`/api/openchoreo*` is now `/api/openriti*`), permission names (`openchoreo.*` is now `openriti.*`), catalog annotations (`openchoreo.io/*` is now `openriti.io/*`), HTTP headers (`x-openchoreo-*` is now `x-openriti-*`), Tech Insights fact retrievers and facts, and the `openchoreo` entity tag are renamed. Update `app.extensions` keys, permission policies and checks that use the old names. Facts collected under the old retriever IDs are not carried over.
+  - Scaffolder action IDs (`openchoreo:*` is now `openriti:*`, for example `openriti:component:create`), the field decorator (`openriti:inject-user-token`) and the template secret (`OPENRITI_USER_TOKEN`) are renamed. Update templates registered outside this repository, or their steps fail and get no user token.
+  - The ComponentType annotation `scaffolder.openchoreo.dev/backstage-template-url` is now `scaffolder.openriti.dev/backstage-template-url`. A ComponentType that still has the old key gets a generated template instead of its custom one.
+  - The home page widgets (`OpenChoreoRecentlyVisited`, `OpenChoreoOverview`, `OpenChoreoQuickActions`, `OpenChoreoRecentDeployments`) are now `OpenRiti*`. Saved home layouts drop the old names, so users add these widgets again. Update `openriti.home.defaultLayout` entries that use the old names.
+  - Smaller renames: the theme IDs (`openriti-light`, `openriti-dark`; a saved theme choice resets once), the config key `techInsights.dynamicChecks.openritiStarterChecks`, the default owner group `openriti-users`, and the trace switch `OPENRITI_CLIENT_TRACE_ENABLED`. With an identity provider that issues no refresh tokens, users sign in again once.
+  - Installs that ran a 1.4.0 milestone get the `openriti-starter-*` checks next to the old `openchoreo-starter-*` ones, including starter checks they had deleted. Delete the old checks (their facts no longer exist) and delete again any new starter checks you don't want.
+
+- afa959c: Follow the names the OpenRiti control plane renamed. This version works only with an OpenRiti control plane.
+
+  - Read the `openriti.dev/*` annotations and labels, the `openriti.dev/v1alpha1` API version, and the `x-openriti-backstage-portal` and `x-openriti-component-parameter-repository-*` schema extensions.
+  - Read the Helm chart's `OPENRITI_*` environment variables, and configure the portal under an `openriti:` app-config section instead of `openchoreo:`.
+  - The sign-in provider is now `openriti-auth`, so its redirect URI is `/api/auth/openriti-auth/handler/frame`. The event-forwarder posts to `/api/events/http/openriti`.
+  - Cluster-scoped entities live in the `openriti-cluster` catalog namespace, and the scaffolder templates are named `create-openriti-*`.
+  - The catalog module exports `OpenRitiEntityProvider` instead of `OpenChoreoEntityProvider`.
+  - The API client types follow the renamed API fields, such as `openriti_clients` and `openriti_security_enabled`.
+
+### Patch Changes
+
+- be43108: Fit the Quick Actions home widget's two rows of tiles in a default-height card,
+  so it lines up with the Overview widget beside it, and return the widget to the
+  default height.
+
+  Point the sample `openriti.home.defaultLayout` at `OpenRitiOverview`; it
+  still named the removed `OpenRitiMyProjects` widget.
+
+- 9ea1c9f: Rename OpenRiti to OpenRiti in user-visible text and show the new OpenRiti logo: the default brand name (sidebar wordmark and sign-in card), the sign-in provider title, the platform version card, scaffolder action and step names, Tech Insights fact titles, permission rule descriptions, create-portal output, package descriptions and READMEs. `OpenRitiIcon` now draws the OpenRiti icon (brand blue in light mode, white in dark mode); the portal favicons and app icons use the new logo. Package names, plugin ids, permission names and scaffolder action ids are unchanged, and log and error messages still say OpenRiti. Set `app.branding.name` to keep the old wordmark.
+- Updated dependencies [475f7c8]
+- Updated dependencies [7e831f0]
+- Updated dependencies [ab8a71c]
+- Updated dependencies [58fdad5]
+- Updated dependencies [5c0b61d]
+- Updated dependencies [342f7ef]
+- Updated dependencies [be43108]
+- Updated dependencies [7920881]
+- Updated dependencies [afa959c]
+- Updated dependencies [9ea1c9f]
+- Updated dependencies [c3a2dce]
+- Updated dependencies [e6132ec]
+- Updated dependencies [a66a0e8]
+  - @openriti/backstage-design-system@1.4.0-m.4
+  - @openriti/backstage-plugin@1.4.0-m.4
+  - @openriti/backstage-plugin-common@1.4.0-m.4
+  - @openriti/backstage-plugin-openriti-ci@1.4.0-m.4
+  - @openriti/backstage-plugin-openriti-observability@1.4.0-m.4
+  - @openriti/backstage-plugin-openriti-workflows@1.4.0-m.4
+  - @openriti/backstage-plugin-platform-engineer-core@1.4.0-m.4
+  - @openriti/backstage-plugin-react@1.4.0-m.4
+
 ## 1.4.0-m.3
 
 ### Minor Changes

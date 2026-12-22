@@ -1,6 +1,6 @@
 {
   "name": "@openriti/test-utils",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "license": "Apache-2.0",
   "description": "Shared test utilities for OpenRiti Backstage plugins",
   "main": "src/index.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-openriti-portal-assistant-backend",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "license": "Apache-2.0",
   "private": true,
   "main": "src/index.ts",

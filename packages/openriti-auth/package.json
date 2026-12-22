@@ -1,6 +1,6 @@
 {
   "name": "@openriti/openriti-auth",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "Authentication service for OpenRiti API integration",
   "license": "Apache-2.0",
   "main": "src/index.ts",

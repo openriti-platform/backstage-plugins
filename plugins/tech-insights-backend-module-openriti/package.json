@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-tech-insights-backend-module-openriti",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "license": "Apache-2.0",
   "description": "Tech Insights fact retrievers for OpenRiti.",
   "main": "src/index.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@openriti/backstage-plugin-catalog-backend-module-openriti-users",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "license": "Apache-2.0",
   "description": "Backstage catalog entity provider that syncs users and groups from the Thunder identity provider used by OpenRiti.",
   "main": "src/index.ts",

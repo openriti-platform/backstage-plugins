@@ -1,6 +1,6 @@
 {
   "name": "@openriti/openriti-client-node",
-  "version": "1.4.0-m.3",
+  "version": "1.4.0-m.4",
   "description": "OpenRiti API client with auto-generated TypeScript types",
   "license": "Apache-2.0",
   "main": "src/index.ts",
