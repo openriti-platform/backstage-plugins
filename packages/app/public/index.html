@@ -17,29 +17,21 @@
       href="<%= publicPath %>/manifest.json"
       crossorigin="use-credentials"
     />
+    <!--
+      The SVG icon turns white when the browser is in dark mode. Browsers that
+      can't use it fall back to favicon.ico; its `sizes` keeps Chrome from
+      preferring the ICO over the SVG.
+    -->
+    <link rel="icon" href="<%= publicPath %>/favicon.ico" sizes="32x32" />
     <link
       rel="icon"
       href="<%= publicPath %>/openriti-icon.svg"
       type="image/svg+xml"
     />
-    <link rel="icon" href="<%= publicPath %>/favicon.ico" />
-    <link rel="shortcut icon" href="<%= publicPath %>/favicon.ico" />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
       href="<%= publicPath %>/apple-touch-icon.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="<%= publicPath %>/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="<%= publicPath %>/favicon-16x16.png"
     />
     <link
       rel="mask-icon"
