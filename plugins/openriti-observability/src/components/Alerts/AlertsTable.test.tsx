@@ -49,6 +49,7 @@ describe('AlertsTable', () => {
     expect(screen.getByText('Severity')).toBeInTheDocument();
     expect(screen.getByText('Source')).toBeInTheDocument();
     expect(screen.getByText('Value')).toBeInTheDocument();
+    expect(screen.getByText('Notifications')).toBeInTheDocument();
   });
 
   it('renders alert rows', () => {
@@ -94,5 +95,25 @@ describe('AlertsTable', () => {
 
     expect(screen.getByText('WARNING')).toBeInTheDocument();
     expect(screen.getByText('CRITICAL')).toBeInTheDocument();
+  });
+
+  it('renders notification delivery summaries and dashes when absent', () => {
+    renderTable({
+      alerts: [
+        {
+          ...alerts[0],
+          notificationDeliveries: [
+            { channel: 'slack', status: 'sent', attempts: 1 },
+          ],
+        },
+        {
+          ...alerts[1],
+          notificationDeliveries: undefined,
+        },
+      ],
+    });
+
+    expect(screen.getByText('Sent')).toBeInTheDocument();
+    expect(screen.getByText('—')).toBeInTheDocument();
   });
 });

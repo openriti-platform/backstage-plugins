@@ -40,7 +40,7 @@ export const AlertsTable: FC<AlertsTableProps> = ({
 
   const renderEmptyState = () => (
     <TableRow>
-      <TableCell colSpan={5}>
+      <TableCell colSpan={6}>
         <Box className={classes.emptyState}>
           <Typography variant="h6" gutterBottom>
             No alerts found
@@ -61,25 +61,28 @@ export const AlertsTable: FC<AlertsTableProps> = ({
         <Table className={classes.table} size="small" stickyHeader>
           <TableHead>
             <TableRow>
-              <TableCell scope="col" className={classes.headerCell}>
+              <TableCell scope="col" className={classes.headerCell} width="17%">
                 Time
               </TableCell>
-              <TableCell scope="col" className={classes.headerCell}>
+              <TableCell scope="col" className={classes.headerCell} width="21%">
                 Rule
               </TableCell>
-              <TableCell scope="col" className={classes.headerCell}>
+              <TableCell scope="col" className={classes.headerCell} width="11%">
                 Severity
               </TableCell>
-              <TableCell scope="col" className={classes.headerCell}>
+              <TableCell scope="col" className={classes.headerCell} width="9%">
                 Source
               </TableCell>
-              <TableCell scope="col" className={classes.headerCell}>
+              <TableCell scope="col" className={classes.headerCell} width="14%">
                 Value
+              </TableCell>
+              <TableCell scope="col" className={classes.headerCell} width="28%">
+                Notifications
               </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {loading && <SkeletonRows rows={5} cols={5} />}
+            {loading && <SkeletonRows rows={5} cols={6} />}
             {!loading && filteredAlerts.length === 0 && renderEmptyState()}
             {!loading &&
               filteredAlerts.map(alert => (

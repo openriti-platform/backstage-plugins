@@ -13,6 +13,7 @@ import {
   RCAReportSummary,
   RCAReportDetailed,
   AlertSummary,
+  NotificationDelivery,
   IncidentSummary,
   FinOpsReportSummary,
   FinOpsReportDetailed,
@@ -999,6 +1000,19 @@ export class ObservabilityClient implements ObservabilityApi {
           environmentName: a.metadata?.labels?.environmentName,
           namespaceName: a.metadata?.labels?.namespaceName,
           notificationChannels: a.notificationChannels ?? [],
+          notificationDeliveries: Array.isArray(a.notificationDeliveries)
+            ? a.notificationDeliveries.map(
+                (d: any): NotificationDelivery => ({
+                  channel: d.channel,
+                  status: d.status,
+                  ...(d.reason !== undefined && { reason: d.reason }),
+                  attempts: d.attempts ?? 0,
+                  ...(d.lastAttemptAt !== undefined && {
+                    lastAttemptAt: d.lastAttemptAt,
+                  }),
+                }),
+              )
+            : undefined,
           incidentEnabled: a.incidentEnabled ?? false,
         }),
       ),

@@ -159,6 +159,16 @@ export type RCAReportDetailed =
 
 // Alerts & Incidents shared types
 
+export type NotificationDeliveryStatus = 'pending' | 'sent' | 'failed';
+
+export interface NotificationDelivery {
+  channel: string;
+  status: NotificationDeliveryStatus;
+  reason?: string;
+  attempts: number;
+  lastAttemptAt?: string;
+}
+
 export interface AlertSummary {
   timestamp?: string;
   alertId: string;
@@ -176,6 +186,7 @@ export interface AlertSummary {
   environmentName?: string;
   namespaceName?: string;
   notificationChannels?: string[];
+  notificationDeliveries?: NotificationDelivery[];
   incidentEnabled?: boolean;
 }
 

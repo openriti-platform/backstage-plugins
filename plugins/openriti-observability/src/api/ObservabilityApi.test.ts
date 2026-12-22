@@ -541,6 +541,58 @@ describe('ObservabilityClient release line scoping', () => {
     expect(lastBody().searchScope).not.toHaveProperty('releaseLine');
   });
 
+  it('maps notificationDeliveries from observer alert responses', async () => {
+    mockFetchApi.fetch.mockResolvedValueOnce(
+      mockOkResponse({
+        alerts: [
+          {
+            alertId: 'a1',
+            notificationChannels: ['slack', 'email'],
+            notificationDeliveries: [
+              {
+                channel: 'slack',
+                status: 'sent',
+                attempts: 1,
+                lastAttemptAt: '2026-12-22T10:00:05Z',
+              },
+              {
+                channel: 'email',
+                status: 'failed',
+                reason: 'smtp_temporary',
+                attempts: 3,
+                lastAttemptAt: '2026-12-22T10:00:12Z',
+              },
+            ],
+          },
+          {
+            alertId: 'a2',
+            notificationChannels: ['slack'],
+          },
+        ],
+        total: 2,
+      }),
+    );
+
+    const result = await createClient().getAlerts('ns', 'proj', 'dev', 'comp');
+
+    expect(result.alerts[0].notificationDeliveries).toEqual([
+      {
+        channel: 'slack',
+        status: 'sent',
+        attempts: 1,
+        lastAttemptAt: '2026-12-22T10:00:05Z',
+      },
+      {
+        channel: 'email',
+        status: 'failed',
+        reason: 'smtp_temporary',
+        attempts: 3,
+        lastAttemptAt: '2026-12-22T10:00:12Z',
+      },
+    ]);
+    expect(result.alerts[1].notificationDeliveries).toBeUndefined();
+  });
+
   it('sends the release line on an incidents query and maps it back', async () => {
     mockFetchApi.fetch.mockResolvedValueOnce(
       mockOkResponse({
