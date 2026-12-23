@@ -7,6 +7,7 @@ import { Card } from '@openriti/backstage-design-system';
 import { useOpenRitiQuery } from '@openriti/backstage-plugin-react';
 import { openRitiClientApiRef } from '../../api/OpenRitiClientApi';
 import { countEnvDefaultChannels } from './countEnvDefaultChannels';
+import { EmailTemplatePreview } from './EmailTemplatePreview';
 import { useNotificationChannelOverviewStyles } from './styles';
 
 interface SecretKeyRef {
@@ -31,6 +32,8 @@ interface NotificationChannelSpec {
       };
     };
     template?: {
+      subject?: string;
+      body?: string;
       contentType?: 'text/plain' | 'text/html';
     };
   };
@@ -216,6 +219,17 @@ export const NotificationChannelConfigCard = () => {
               <span className={classes.headerSourceBadge}>
                 {`secret: ${formatSecretKeyRef(smtpPasswordRef)}`}
               </span>
+            </Box>
+          )}
+          {spec.emailConfig.template?.contentType === 'text/html' && (
+            <Box className={classes.templatePreviewSection}>
+              <EmailTemplatePreview
+                title="Email Template Preview"
+                subjectTemplate={spec.emailConfig.template.subject ?? ''}
+                bodyTemplate={spec.emailConfig.template.body ?? ''}
+                emptyMessage="No HTML body template configured."
+                minHeight={360}
+              />
             </Box>
           )}
         </>

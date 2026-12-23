@@ -32,6 +32,7 @@ import {
   NamespaceSelectField,
   type NamespaceOption,
 } from '../NamespaceEntityPicker';
+import { EmailTemplatePreview } from '../../components/NotificationChannelOverview/EmailTemplatePreview';
 
 export interface WebhookHeaderFormData {
   name: string;
@@ -858,7 +859,11 @@ export const NotificationChannelFormWithYamlExtension = ({
                     helperText="Supports CEL expressions, e.g. ${alertName}"
                   />
                 </Grid>
-                <Grid item xs={12}>
+                <Grid
+                  item
+                  xs={12}
+                  md={data.emailConfig.contentType === 'text/html' ? 6 : 12}
+                >
                   <TextField
                     label="Body Template"
                     value={data.emailConfig.bodyTemplate}
@@ -869,10 +874,30 @@ export const NotificationChannelFormWithYamlExtension = ({
                     variant="outlined"
                     required
                     multiline
-                    minRows={4}
+                    minRows={
+                      data.emailConfig.contentType === 'text/html' ? 10 : 4
+                    }
+                    maxRows={
+                      data.emailConfig.contentType === 'text/html'
+                        ? 16
+                        : undefined
+                    }
+                    inputProps={
+                      data.emailConfig.contentType === 'text/html'
+                        ? { spellCheck: false }
+                        : undefined
+                    }
                     helperText="Supports CEL expressions, e.g. ${alertDescription}"
                   />
                 </Grid>
+                {data.emailConfig.contentType === 'text/html' && (
+                  <Grid item xs={12} md={6}>
+                    <EmailTemplatePreview
+                      bodyTemplate={data.emailConfig.bodyTemplate}
+                      minHeight={220}
+                    />
+                  </Grid>
+                )}
                 <Grid item xs={12}>
                   <TextField
                     select

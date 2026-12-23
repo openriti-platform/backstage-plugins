@@ -352,4 +352,99 @@ describe('NotificationChannelConfigCard', () => {
       'RemoteKeyNotAllowed: SecretReference "creds" points at remote key "platform-key"',
     );
   });
+
+  describe('HTML email template preview', () => {
+    it('renders the subject and sandboxed HTML preview for text/html email channels', () => {
+      mockEntity = baseEntity({
+        environment: 'dev',
+        type: 'email',
+        emailConfig: {
+          from: 'alerts@example.com',
+          to: ['team@example.com'],
+          smtp: { host: 'smtp.example.com', port: 587 },
+          template: {
+            subject: '[${alertSeverity}] ${alertName}',
+            body: '<h1>${alertName}</h1><p>${alertDescription}</p><p>${unknownExpr()}</p>',
+            contentType: 'text/html',
+          },
+        },
+      });
+
+      render(<NotificationChannelConfigCard />);
+
+      expect(screen.getByText('Email Template Preview')).toBeInTheDocument();
+      expect(screen.getByText('Preview (sample data)')).toBeInTheDocument();
+      expect(
+        screen.getByText('[critical] high-error-rate'),
+      ).toBeInTheDocument();
+
+      const iframe = screen.getByTitle('Email HTML template preview');
+      expect(iframe).toHaveAttribute('sandbox', '');
+      expect(iframe).toHaveAttribute('referrerpolicy', 'no-referrer');
+      const srcDoc = iframe.getAttribute('srcdoc') ?? '';
+      expect(srcDoc).toContain('<h1>high-error-rate</h1>');
+      expect(srcDoc).toContain('<p>${unknownExpr()}</p>');
+    });
+
+    it('shows an empty-body message when a text/html channel has no body template', () => {
+      mockEntity = baseEntity({
+        environment: 'dev',
+        type: 'email',
+        emailConfig: {
+          from: 'alerts@example.com',
+          to: ['team@example.com'],
+          smtp: { host: 'smtp.example.com', port: 587 },
+          template: {
+            subject: 'Alert: ${alertName}',
+            contentType: 'text/html',
+          },
+        },
+      });
+
+      render(<NotificationChannelConfigCard />);
+
+      expect(screen.getByText('Alert: high-error-rate')).toBeInTheDocument();
+      expect(
+        screen.getByText('No HTML body template configured.'),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByTitle('Email HTML template preview'),
+      ).not.toBeInTheDocument();
+    });
+
+    it('does not render an HTML preview for text/plain or webhook channels', () => {
+      mockEntity = baseEntity({
+        environment: 'dev',
+        type: 'email',
+        emailConfig: {
+          from: 'alerts@example.com',
+          to: ['team@example.com'],
+          smtp: { host: 'smtp.example.com', port: 587 },
+          template: {
+            subject: 'Alert: ${alertName}',
+            body: '<b>Not HTML</b>',
+            contentType: 'text/plain',
+          },
+        },
+      });
+
+      const { rerender } = render(<NotificationChannelConfigCard />);
+      expect(
+        screen.queryByText('Email Template Preview'),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.queryByTitle('Email HTML template preview'),
+      ).not.toBeInTheDocument();
+
+      mockEntity = baseEntity({
+        environment: 'dev',
+        type: 'webhook',
+        webhookConfig: { url: 'https://hooks.example.com' },
+      });
+      rerender(<NotificationChannelConfigCard />);
+      expect(
+        screen.queryByText('Email Template Preview'),
+      ).not.toBeInTheDocument();
+    });
+  });
 });

@@ -76,4 +76,13 @@ export const useNotificationChannelOverviewStyles = makeStyles(theme => ({
     backgroundColor: theme.palette.background.default,
     color: theme.palette.text.secondary,
   },
+  templatePreviewSection: {
+    marginTop: theme.spacing(2),
+    paddingTop: theme.spacing(2),
+    borderTop: `1px solid ${
+      theme.palette.type === 'dark'
+        ? darkTokens.border.subtle
+        : lightTokens.border.subtle
+    }`,
+  },
 }));

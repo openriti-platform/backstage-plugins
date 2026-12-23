@@ -70,6 +70,7 @@ jest.mock('@openriti/backstage-plugin-react', () => ({
 }));
 
 jest.mock('@openriti/backstage-design-system', () => ({
+  ...jest.requireActual('@openriti/backstage-design-system'),
   FormYamlToggle: ({
     value,
     onChange,
@@ -623,6 +624,69 @@ describe('NotificationChannelFormWithYamlExtension — email fields', () => {
     await waitFor(() =>
       expect(latestFormData!.emailConfig!.contentType).toBe('text/html'),
     );
+  });
+
+  it('shows a live sandboxed HTML preview only when contentType is text/html', async () => {
+    render(<Harness />);
+    await waitFor(() => expect(latestFormData).toBeDefined());
+
+    // Preview is hidden while contentType is text/plain.
+    expect(screen.queryByText('HTML Preview')).not.toBeInTheDocument();
+    expect(
+      screen.queryByTitle('Email HTML template preview'),
+    ).not.toBeInTheDocument();
+
+    openSelect('Content Type');
+    await selectOption('text/html');
+    await waitFor(() =>
+      expect(latestFormData!.emailConfig!.contentType).toBe('text/html'),
+    );
+
+    expect(screen.getByText('HTML Preview')).toBeInTheDocument();
+    expect(screen.getByText('Preview (sample data)')).toBeInTheDocument();
+    expect(
+      screen.getByText('Enter an HTML body template to see a preview.'),
+    ).toBeInTheDocument();
+
+    fireEvent.change(getFieldByLabel('Body Template'), {
+      target: {
+        value:
+          '<h1>${alertName}</h1><p>${alertDescription}</p><p>${customExpr()}</p>',
+      },
+    });
+
+    await waitFor(() => {
+      const iframe = screen.getByTitle('Email HTML template preview');
+      expect(iframe).toHaveAttribute('sandbox', '');
+      expect(iframe).toHaveAttribute('referrerpolicy', 'no-referrer');
+      const srcDoc = iframe.getAttribute('srcdoc') ?? '';
+      expect(srcDoc).toContain('<h1>high-error-rate</h1>');
+      expect(srcDoc).toContain(
+        '<p>Error rate exceeded 5% over the last 5 minutes</p>',
+      );
+      expect(srcDoc).toContain('<p>${customExpr()}</p>');
+    });
+
+    // Updating the template updates the preview live.
+    fireEvent.change(getFieldByLabel('Body Template'), {
+      target: { value: '<p>Updated: ${environment}</p>' },
+    });
+
+    await waitFor(() => {
+      const srcDoc =
+        screen
+          .getByTitle('Email HTML template preview')
+          .getAttribute('srcdoc') ?? '';
+      expect(srcDoc).toContain('<p>Updated: production</p>');
+    });
+
+    // Switching back to text/plain hides the preview.
+    openSelect('Content Type');
+    await selectOption('text/plain');
+    await waitFor(() =>
+      expect(latestFormData!.emailConfig!.contentType).toBe('text/plain'),
+    );
+    expect(screen.queryByText('HTML Preview')).not.toBeInTheDocument();
   });
 });
 
