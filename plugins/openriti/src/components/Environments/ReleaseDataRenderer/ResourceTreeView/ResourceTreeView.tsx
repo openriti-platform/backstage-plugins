@@ -66,6 +66,10 @@ export const ResourceTreeView: FC<ResourceTreeViewProps> = ({
     }
   }, [layout, selectedNode]);
 
+  const currentSelectedNode = selectedNode
+    ? layout.nodes.find(n => n.id === selectedNode.id) ?? null
+    : null;
+
   if (layout.nodes.length === 0) {
     return (
       <Box
@@ -135,7 +139,7 @@ export const ResourceTreeView: FC<ResourceTreeViewProps> = ({
       </div>
 
       <ResourceDetailPanel
-        node={selectedNode}
+        node={currentSelectedNode}
         onClose={() => setSelectedNode(null)}
         releaseBindingData={releaseBindingData}
         namespaceName={namespaceName}
