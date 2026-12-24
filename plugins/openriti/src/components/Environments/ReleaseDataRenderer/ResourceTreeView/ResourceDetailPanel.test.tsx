@@ -127,6 +127,43 @@ describe('ResourceDetailPanel', () => {
 
       expect(screen.getByText('v1')).toBeInTheDocument();
     });
+
+    it('shows node name chip for a scheduled Pod node', () => {
+      const node = makeLayoutNode({
+        kind: 'Pod',
+        name: 'web-0',
+        namespace: 'my-namespace',
+        healthStatus: 'Healthy',
+        specObject: { spec: { nodeName: 'worker-1' } },
+      });
+
+      render(<ResourceDetailPanel {...defaultProps} node={node} />);
+
+      expect(screen.getByText('Node: worker-1')).toBeInTheDocument();
+    });
+
+    it('omits node name chip when Pod spec.nodeName is not set', () => {
+      const node = makeLayoutNode({
+        kind: 'Pod',
+        name: 'web-0',
+        specObject: { spec: {} },
+      });
+
+      render(<ResourceDetailPanel {...defaultProps} node={node} />);
+
+      expect(screen.queryByText(/^Node:/)).not.toBeInTheDocument();
+    });
+
+    it('does not show node name chip for non-Pod kinds', () => {
+      const node = makeLayoutNode({
+        kind: 'Deployment',
+        specObject: { spec: { nodeName: 'worker-1' } },
+      });
+
+      render(<ResourceDetailPanel {...defaultProps} node={node} />);
+
+      expect(screen.queryByText(/^Node:/)).not.toBeInTheDocument();
+    });
   });
 
   describe('content routing', () => {

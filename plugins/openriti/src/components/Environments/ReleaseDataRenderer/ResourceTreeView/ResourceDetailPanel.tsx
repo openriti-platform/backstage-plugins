@@ -9,6 +9,7 @@ import {
 } from '@material-ui/core';
 import CloseIcon from '@material-ui/icons/Close';
 import { ResourceKindIcon } from './ResourceKindIcon';
+import { getPodNodeName } from './podUtils';
 import { ResourceDetailTabs } from './ResourceDetailTabs';
 import { ReleaseDetailTabs } from './ReleaseDetailTabs';
 import { ReleaseBindingDetailTabs } from './ReleaseBindingDetailTabs';
@@ -46,6 +47,8 @@ export const ResourceDetailPanel: FC<ResourceDetailPanelProps> = ({
 }) => {
   const classes = useTreeStyles();
   const releaseClasses = useReleaseInfoStyles();
+  const podNodeName =
+    node?.kind === 'Pod' ? getPodNodeName(node.specObject) : undefined;
 
   return (
     <Drawer anchor="right" open={node !== null} onClose={onClose}>
@@ -77,6 +80,13 @@ export const ResourceDetailPanel: FC<ResourceDetailPanelProps> = ({
                   node.healthStatus,
                   releaseClasses,
                 )}
+              />
+            )}
+            {podNodeName && (
+              <Chip
+                label={`Node: ${podNodeName}`}
+                size="small"
+                variant="outlined"
               />
             )}
             {(node.group || node.version) && (

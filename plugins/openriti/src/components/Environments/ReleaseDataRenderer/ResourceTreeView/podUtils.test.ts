@@ -1,4 +1,8 @@
-import { getPodContainerNames, treeHasPodNode } from './podUtils';
+import {
+  getPodContainerNames,
+  getPodNodeName,
+  treeHasPodNode,
+} from './podUtils';
 import type { ResourceTreeData } from '../types';
 
 describe('getPodContainerNames', () => {
@@ -30,6 +34,29 @@ describe('getPodContainerNames', () => {
       spec: { containers: [{ image: 'x' }, { name: 'main' }, { name: 42 }] },
     };
     expect(getPodContainerNames(specObject as any)).toEqual(['main']);
+  });
+});
+
+describe('getPodNodeName', () => {
+  it('returns the trimmed spec.nodeName when set', () => {
+    expect(getPodNodeName({ spec: { nodeName: 'node-1' } })).toBe('node-1');
+    expect(getPodNodeName({ spec: { nodeName: '  worker-a  ' } })).toBe(
+      'worker-a',
+    );
+  });
+
+  it('returns undefined when specObject or spec is missing or not an object', () => {
+    expect(getPodNodeName(undefined)).toBeUndefined();
+    expect(getPodNodeName({})).toBeUndefined();
+    expect(getPodNodeName({ spec: null })).toBeUndefined();
+    expect(getPodNodeName({ spec: 'invalid' })).toBeUndefined();
+  });
+
+  it('returns undefined when spec.nodeName is empty, whitespace, or non-string', () => {
+    expect(getPodNodeName({ spec: {} })).toBeUndefined();
+    expect(getPodNodeName({ spec: { nodeName: '' } })).toBeUndefined();
+    expect(getPodNodeName({ spec: { nodeName: '   ' } })).toBeUndefined();
+    expect(getPodNodeName({ spec: { nodeName: 123 } })).toBeUndefined();
   });
 });
 

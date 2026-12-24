@@ -50,4 +50,51 @@ describe('ResourceTreeNode', () => {
 
     expect(screen.queryByText(/^Target plane:/)).not.toBeInTheDocument();
   });
+
+  it('shows the node name subtitle for a scheduled Pod node', () => {
+    render(
+      <ResourceTreeNode
+        {...defaultProps}
+        node={makeNode({
+          kind: 'Pod',
+          name: 'web-0',
+          targetPlane: undefined,
+          specObject: { spec: { nodeName: 'worker-1' } },
+        })}
+      />,
+    );
+
+    expect(screen.getByText('Node: worker-1')).toBeInTheDocument();
+  });
+
+  it('omits the node name subtitle when spec.nodeName is not set', () => {
+    render(
+      <ResourceTreeNode
+        {...defaultProps}
+        node={makeNode({
+          kind: 'Pod',
+          name: 'web-0',
+          targetPlane: undefined,
+          specObject: { spec: {} },
+        })}
+      />,
+    );
+
+    expect(screen.queryByText(/^Node:/)).not.toBeInTheDocument();
+  });
+
+  it('does not show the node name subtitle for non-Pod kinds', () => {
+    render(
+      <ResourceTreeNode
+        {...defaultProps}
+        node={makeNode({
+          kind: 'Deployment',
+          targetPlane: undefined,
+          specObject: { spec: { nodeName: 'worker-1' } },
+        })}
+      />,
+    );
+
+    expect(screen.queryByText(/^Node:/)).not.toBeInTheDocument();
+  });
 });
