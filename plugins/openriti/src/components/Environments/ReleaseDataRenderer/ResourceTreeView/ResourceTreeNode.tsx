@@ -1,6 +1,7 @@
 import type { FC } from 'react';
 import clsx from 'clsx';
 import { ResourceKindIcon } from './ResourceKindIcon';
+import { getPodNodeName } from './podUtils';
 import { useTreeStyles } from './treeStyles';
 import type { LayoutNode } from './treeTypes';
 import type { HealthStatus } from '../types';
@@ -38,6 +39,8 @@ export const ResourceTreeNode: FC<ResourceTreeNodeProps> = ({
   onClick,
 }) => {
   const classes = useTreeStyles();
+  const podNodeName =
+    node.kind === 'Pod' ? getPodNodeName(node.specObject) : undefined;
 
   return (
     <div
@@ -71,6 +74,9 @@ export const ResourceTreeNode: FC<ResourceTreeNodeProps> = ({
           <span className={classes.nodeSubtitle}>
             Target plane: {node.targetPlane}
           </span>
+        )}
+        {podNodeName && (
+          <span className={classes.nodeSubtitle}>Node: {podNodeName}</span>
         )}
       </div>
       {node.healthStatus && (

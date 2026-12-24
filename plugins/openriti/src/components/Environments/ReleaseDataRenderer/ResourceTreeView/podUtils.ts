@@ -24,6 +24,21 @@ export function getPodContainerNames(
 }
 
 /**
+ * Extracts the node name a Pod is scheduled on from its full K8s object
+ * (`node.specObject`); returns `undefined` when unscheduled or unavailable.
+ */
+export function getPodNodeName(
+  specObject: Record<string, unknown> | undefined,
+): string | undefined {
+  const spec = specObject?.spec;
+  if (!spec || typeof spec !== 'object') return undefined;
+  const nodeName = (spec as Record<string, unknown>).nodeName;
+  if (typeof nodeName !== 'string') return undefined;
+  const trimmed = nodeName.trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+/**
  * True when the rendered resource tree contains at least one Pod node — i.e.
  * the workload pod is OpenRiti-managed and surfaced in the tree, so the
  * Terminal can be offered on the Pod node's drawer. When false, the pod is
