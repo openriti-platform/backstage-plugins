@@ -5,6 +5,7 @@ import BuildIcon from '@material-ui/icons/Build';
 import VisibilityIcon from '@material-ui/icons/Visibility';
 import clsx from 'clsx';
 import { useNavigate } from 'react-router-dom';
+import { useClusterNamespace } from '@openriti/backstage-plugin-react';
 import {
   DataPlaneWithEnvironments,
   WorkflowPlane,
@@ -37,6 +38,7 @@ export const PlatformDetailsCard = ({
   clusterObservabilityPlanes = [],
 }: PlatformDetailsCardProps) => {
   const classes = useStyles();
+  const clusterNamespace = useClusterNamespace();
   const theme = useTheme();
   const navigate = useNavigate();
 
@@ -138,20 +140,20 @@ export const PlatformDetailsCard = ({
           'Cluster Data Planes',
           <StorageIcon className={classes.planeSectionIcon} />,
           clusterDataplanes,
-          dp => `/catalog/openriti-cluster/clusterdataplane/${dp.name}`,
+          dp => `/catalog/${clusterNamespace}/clusterdataplane/${dp.name}`,
         )}
         {renderPlaneSection(
           'Cluster Workflow Planes',
           <BuildIcon className={classes.planeSectionIcon} />,
           clusterWorkflowPlanes,
-          bp => `/catalog/openriti-cluster/clusterworkflowplane/${bp.name}`,
+          bp => `/catalog/${clusterNamespace}/clusterworkflowplane/${bp.name}`,
         )}
         {renderPlaneSection(
           'Cluster Observability Planes',
           <VisibilityIcon className={classes.planeSectionIcon} />,
           clusterObservabilityPlanes,
           op =>
-            `/catalog/openriti-cluster/clusterobservabilityplane/${op.name}`,
+            `/catalog/${clusterNamespace}/clusterobservabilityplane/${op.name}`,
         )}
       </Grid>
     </Box>

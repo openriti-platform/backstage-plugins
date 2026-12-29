@@ -9,7 +9,7 @@ import ListItemIcon from '@material-ui/core/ListItemIcon';
 import ListItemText from '@material-ui/core/ListItemText';
 import ListSubheader from '@material-ui/core/ListSubheader';
 import ArrowDropDownIcon from '@material-ui/icons/ArrowDropDown';
-import { CLUSTER_NAMESPACE } from '../../utils/platformOverviewConstants';
+import { useClusterNamespace } from '../../hooks/useClusterNamespace';
 import { useNamespaceScopeFilterStyles } from './styles';
 
 const CLUSTER_DISPLAY_LABEL = 'Cluster';
@@ -18,13 +18,13 @@ export interface NamespaceScopeFilterProps {
   /** Word used in the trigger button label, e.g. "Scope" or "Namespace". */
   label: string;
   /**
-   * Raw namespace names available for selection. The special value
-   * `openriti-cluster` (exported as `CLUSTER_NAMESPACE`) is auto-extracted
-   * and rendered at the top as "Cluster"; the remaining names appear under
-   * a "Namespaces" subheader.
+   * Raw namespace names available for selection. The cluster namespace
+   * (from `useClusterNamespace()`) is auto-extracted and rendered at the
+   * top as "Cluster"; the remaining names appear under a "Namespaces"
+   * subheader.
    */
   availableNamespaces: string[];
-  /** Currently selected namespace names (including `openriti-cluster` if selected). */
+  /** Currently selected namespace names (including the cluster namespace if selected). */
   selected: string[];
   onChange: (next: string[]) => void;
   /**
@@ -55,8 +55,8 @@ export interface NamespaceScopeFilterProps {
 }
 
 /**
- * Trigger-and-popover style multi-select for namespaces. The
- * `openriti-cluster` entry is relabeled "Cluster" and pinned to the top of
+ * Trigger-and-popover style multi-select for namespaces. The cluster
+ * namespace entry is relabeled "Cluster" and pinned to the top of
  * the popover; remaining namespaces are listed under a "Namespaces" subheader.
  *
  * Selection is represented as an array of raw namespace names so callers can
@@ -76,22 +76,23 @@ export const NamespaceScopeFilter = ({
 }: NamespaceScopeFilterProps) => {
   const classes = useNamespaceScopeFilterStyles();
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null);
+  const clusterNamespace = useClusterNamespace();
 
   const hasCluster =
-    showCluster && availableNamespaces.includes(CLUSTER_NAMESPACE);
+    showCluster && availableNamespaces.includes(clusterNamespace);
   const otherNamespaces = useMemo(
     () =>
       availableNamespaces
-        .filter(ns => ns !== CLUSTER_NAMESPACE)
+        .filter(ns => ns !== clusterNamespace)
         .slice()
         .sort((a, b) => a.localeCompare(b)),
-    [availableNamespaces],
+    [availableNamespaces, clusterNamespace],
   );
 
-  const clusterSelected = selected.includes(CLUSTER_NAMESPACE);
+  const clusterSelected = selected.includes(clusterNamespace);
   const selectedNamespaces = useMemo(
-    () => selected.filter(s => s !== CLUSTER_NAMESPACE),
-    [selected],
+    () => selected.filter(s => s !== clusterNamespace),
+    [selected, clusterNamespace],
   );
 
   const buttonLabel = useMemo(() => {
@@ -185,7 +186,7 @@ export const NamespaceScopeFilter = ({
           <>
             <MenuList dense>
               {renderRow(
-                CLUSTER_NAMESPACE,
+                clusterNamespace,
                 CLUSTER_DISPLAY_LABEL,
                 clusterSelected,
               )}

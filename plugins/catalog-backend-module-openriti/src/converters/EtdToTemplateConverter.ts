@@ -1,9 +1,9 @@
 import { Entity } from '@backstage/catalog-model';
 import { JSONSchema7 } from 'json-schema';
-import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-
-/** Namespace for templates generated from cluster-scoped ClusterEndpointTypes. */
-const CLUSTER_TEMPLATE_NAMESPACE = 'openriti-cluster';
+import {
+  RITI_ANNOTATIONS,
+  DEFAULT_CLUSTER_NAMESPACE,
+} from '@openriti/backstage-plugin-common';
 
 /**
  * (Cluster)EndpointType shape consumed by the converter. The two scopes
@@ -25,6 +25,8 @@ export interface EndpointTypeCRD {
 export interface EtdConverterConfig {
   /** Default owner for generated templates (required by the Template kind schema). */
   defaultOwner?: string;
+  /** Namespace for cluster-scoped templates. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 type EtdKind = 'EndpointType' | 'ClusterEndpointType';
@@ -42,9 +44,12 @@ type EtdKind = 'EndpointType' | 'ClusterEndpointType';
  */
 export class EtdToTemplateConverter {
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
 
   constructor(config?: EtdConverterConfig) {
     this.defaultOwner = config?.defaultOwner || 'guests';
+    this.clusterNamespace =
+      config?.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
   }
 
   /** Convert a namespace-scoped EndpointType to a scaffolder Template entity. */
@@ -57,13 +62,13 @@ export class EtdToTemplateConverter {
 
   /**
    * Convert a ClusterEndpointType to a scaffolder Template entity in the
-   * `openriti-cluster` namespace. The developer picks the project and
+   * cluster namespace. The developer picks the project and
    * namespace explicitly.
    */
   convertClusterEtdToTemplateEntity(cet: EndpointTypeCRD): Entity {
     return this.buildTemplate(
       cet,
-      CLUSTER_TEMPLATE_NAMESPACE,
+      this.clusterNamespace,
       'ClusterEndpointType',
     );
   }
@@ -74,7 +79,7 @@ export class EtdToTemplateConverter {
     etdKind: EtdKind,
   ): Entity {
     const title = et.metadata.displayName || formatTitle(et.metadata.name);
-    // Cluster templates must not pre-fill `openriti-cluster`, which is not
+    // Cluster templates must not pre-fill the cluster namespace, which is not
     // a user namespace.
     const defaultNamespace =
       etdKind === 'ClusterEndpointType' ? '' : templateNamespace;

@@ -49,6 +49,10 @@ export {
   OPENRITI_TOKEN_HEADER,
   OPENRITI_DIRECT_HEADER,
 } from './constants';
+export {
+  DEFAULT_CLUSTER_NAMESPACE,
+  getClusterNamespace,
+} from './clusterNamespace';
 
 // Permissions
 export {

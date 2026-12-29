@@ -387,6 +387,37 @@ describe('ComponentEntityProcessor', () => {
     );
   });
 
+  it('targets ClusterComponentType in a configured cluster namespace', async () => {
+    const customProcessor = new ComponentEntityProcessor({
+      clusterNamespace: 'platform-cluster',
+    });
+    const emit = jest.fn();
+    const entity = {
+      kind: 'Component',
+      metadata: {
+        name: 'my-comp',
+        namespace: 'my-ns',
+        annotations: {
+          'openriti.io/component-type': 'cronjob/scheduled-task',
+          'openriti.io/component-type-kind': 'ClusterComponentType',
+        },
+      },
+      spec: {},
+    } as any;
+    await customProcessor.postProcessEntity(entity, mockLocation, emit);
+    expect(emit).toHaveBeenCalledWith(
+      processingResult.relation({
+        source: { kind: 'component', namespace: 'my-ns', name: 'my-comp' },
+        target: {
+          kind: 'clustercomponenttype',
+          namespace: 'platform-cluster',
+          name: 'scheduled-task',
+        },
+        type: RELATION_INSTANCE_OF,
+      }),
+    );
+  });
+
   it('skips non-Component entities and Components without the annotation', async () => {
     const emit = jest.fn();
     await processor.postProcessEntity(
@@ -568,6 +599,59 @@ describe('ClusterComponentTypeEntityProcessor', () => {
         target: {
           kind: 'clusterworkflow',
           namespace: 'openriti-cluster',
+          name: 'cluster-build',
+        },
+        type: RELATION_USES_WORKFLOW,
+      }),
+    );
+  });
+
+  it('uses the entity namespace for its workflow relations', async () => {
+    const emit = jest.fn();
+    const entity = {
+      kind: 'ClusterComponentType',
+      metadata: { name: 'svc', namespace: 'platform-cluster' },
+      spec: { allowedWorkflows: ['cluster-build'] },
+    } as any;
+    await processor.postProcessEntity(entity, mockLocation, emit);
+    expect(emit).toHaveBeenCalledWith(
+      processingResult.relation({
+        source: {
+          kind: 'clustercomponenttype',
+          namespace: 'platform-cluster',
+          name: 'svc',
+        },
+        target: {
+          kind: 'clusterworkflow',
+          namespace: 'platform-cluster',
+          name: 'cluster-build',
+        },
+        type: RELATION_USES_WORKFLOW,
+      }),
+    );
+  });
+
+  it('falls back to the configured namespace when the entity has none', async () => {
+    const customProcessor = new ClusterComponentTypeEntityProcessor({
+      clusterNamespace: 'platform-cluster',
+    });
+    const emit = jest.fn();
+    const entity = {
+      kind: 'ClusterComponentType',
+      metadata: { name: 'svc' },
+      spec: { allowedWorkflows: ['cluster-build'] },
+    } as any;
+    await customProcessor.postProcessEntity(entity, mockLocation, emit);
+    expect(emit).toHaveBeenCalledWith(
+      processingResult.relation({
+        source: {
+          kind: 'clustercomponenttype',
+          namespace: 'platform-cluster',
+          name: 'svc',
+        },
+        target: {
+          kind: 'clusterworkflow',
+          namespace: 'platform-cluster',
           name: 'cluster-build',
         },
         type: RELATION_USES_WORKFLOW,

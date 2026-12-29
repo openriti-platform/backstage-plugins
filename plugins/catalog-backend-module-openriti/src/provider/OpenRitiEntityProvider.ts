@@ -25,6 +25,7 @@ import { OpenRitiTokenService } from '@openriti/openriti-auth';
 import {
   RITI_ANNOTATIONS,
   ComponentTypeUtils,
+  getClusterNamespace,
 } from '@openriti/backstage-plugin-common';
 import { DeploymentPipelineEntityV1alpha1 } from '../kinds';
 import { CtdToTemplateConverter } from '../converters/CtdToTemplateConverter';
@@ -134,6 +135,9 @@ export class OpenRitiEntityProvider implements EntityProvider {
   private readonly logger: LoggerService;
   private readonly baseUrl: string;
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
+  /** Set once the namespace clash warning has been logged. */
+  private clusterNamespaceClashWarned = false;
   private readonly ctdConverter: CtdToTemplateConverter;
   private readonly rtdConverter: RtdToTemplateConverter;
   private readonly etdConverter: EtdToTemplateConverter;
@@ -169,24 +173,29 @@ export class OpenRitiEntityProvider implements EntityProvider {
       config.getOptionalString('openriti.defaultOwner') || 'openriti-users';
     // Qualify with 'default' namespace so owner resolves correctly for entities in non-default namespaces
     this.defaultOwner = `group:default/${ownerName}`;
+    this.clusterNamespace = getClusterNamespace(config);
     // Initialize CTD to Template converter
     this.ctdConverter = new CtdToTemplateConverter({
       defaultOwner: this.defaultOwner,
+      clusterNamespace: this.clusterNamespace,
     });
     // Initialize RTD to Template converter — generates per-type Resource
     // wizards from (Cluster)ResourceType entities.
     this.rtdConverter = new RtdToTemplateConverter({
       defaultOwner: this.defaultOwner,
+      clusterNamespace: this.clusterNamespace,
     });
     // Initialize ETD to Template converter — generates per-type Endpoint
     // wizards from (Cluster)EndpointType entities.
     this.etdConverter = new EtdToTemplateConverter({
       defaultOwner: this.defaultOwner,
+      clusterNamespace: this.clusterNamespace,
     });
     // Initialize PTD to Template converter — generates per-type Project
     // wizards from (Cluster)ProjectType entities.
     this.ptdConverter = new PtdToTemplateConverter({
       defaultOwner: this.defaultOwner,
+      clusterNamespace: this.clusterNamespace,
     });
     // Initialize component type utilities from config
     this.componentTypeUtils = ComponentTypeUtils.fromConfig(config);
@@ -200,6 +209,7 @@ export class OpenRitiEntityProvider implements EntityProvider {
       providerName: this.getProviderName(),
       defaultOwner: this.defaultOwner,
       componentTypeUtils: this.componentTypeUtils,
+      clusterNamespace: this.clusterNamespace,
     };
 
     this.eventApplier = new EventDeltaApplier({
@@ -207,6 +217,7 @@ export class OpenRitiEntityProvider implements EntityProvider {
       baseUrl: this.baseUrl,
       tokenService: this.tokenService,
       defaultOwner: this.defaultOwner,
+      clusterNamespace: this.clusterNamespace,
       translatorContext: this.translatorContext,
       getConnection: () => this.connection,
       ctdConverter: this.ctdConverter,
@@ -221,6 +232,23 @@ export class OpenRitiEntityProvider implements EntityProvider {
 
   getProviderName(): string {
     return 'OpenRitiEntityProvider';
+  }
+
+  /**
+   * Warns once when the cluster namespace has the same name as a real
+   * namespace, since their entities would then share one catalog namespace.
+   */
+  private warnOnClusterNamespaceClash(
+    namespaceNames: Array<string | undefined>,
+  ): void {
+    if (this.clusterNamespaceClashWarned) return;
+    if (!namespaceNames.includes(this.clusterNamespace)) return;
+    this.clusterNamespaceClashWarned = true;
+    this.logger.warn(
+      `openriti.clusterNamespace '${this.clusterNamespace}' matches an existing OpenRiti namespace. ` +
+        `Cluster-scoped entities and that namespace's entities will share one catalog namespace. ` +
+        `Pick a name that no namespace uses.`,
+    );
   }
 
   /** Fetch the custom Template, or null (error logged) if unavailable/failed. */
@@ -444,6 +472,7 @@ export class OpenRitiEntityProvider implements EntityProvider {
       );
 
       this.logger.debug(`Found ${namespaces.length} namespaces from OpenRiti`);
+      this.warnOnClusterNamespaceClash(namespaces.map(ns => getName(ns)));
 
       const allEntities: Entity[] = [];
 
@@ -1620,7 +1649,7 @@ export class OpenRitiEntityProvider implements EntityProvider {
                 return this.resolveCustomTemplate(cct.templateUrl, {
                   ctdName: cct.metadata.name,
                   // Cluster-scoped Templates live in the shared cluster namespace.
-                  namespace: 'openriti-cluster',
+                  namespace: this.clusterNamespace,
                   workloadType: cct.metadata.workloadType,
                   displayName: cct.metadata.displayName,
                   ctdKind: 'ClusterComponentType',

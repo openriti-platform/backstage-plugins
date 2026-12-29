@@ -23,9 +23,11 @@ import {
   GIT_SECRET_TYPE_VALUE,
   parseWorkflowParametersAnnotation,
 } from '@openriti/backstage-plugin-common';
-import { useSecretManagementEnabled } from '@openriti/backstage-plugin-react';
+import {
+  useSecretManagementEnabled,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 import { GitSecretDialog } from '../GitSecretField/GitSecretDialog';
-import { CLUSTER_WORKFLOW_NAMESPACE } from '../types';
 
 export interface GitSourceData {
   repo_url: string;
@@ -88,6 +90,7 @@ export const GitSourceField = ({
   const discoveryApi = useApi(discoveryApiRef);
   const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
   const secretManagementEnabled = useSecretManagementEnabled();
 
   // Read the selected workflow from formContext (object with kind and name).
@@ -155,7 +158,7 @@ export const GitSourceField = ({
         };
         if (selectedWorkflowKind === 'ClusterWorkflow') {
           filter.kind = 'ClusterWorkflow';
-          filter['metadata.namespace'] = CLUSTER_WORKFLOW_NAMESPACE;
+          filter['metadata.namespace'] = clusterNamespace;
         } else {
           filter.kind = 'Workflow';
           if (nsName) filter['metadata.namespace'] = nsName;
@@ -210,7 +213,13 @@ export const GitSourceField = ({
     return () => {
       ignore = true;
     };
-  }, [selectedWorkflowName, selectedWorkflowKind, catalogApi, nsName]);
+  }, [
+    selectedWorkflowName,
+    selectedWorkflowKind,
+    catalogApi,
+    nsName,
+    clusterNamespace,
+  ]);
 
   // Determine which fields to show
   const showRepoUrl = !visibleFields || 'repoUrl' in visibleFields;

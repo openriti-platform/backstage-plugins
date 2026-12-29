@@ -30,10 +30,20 @@ jest.mock('@openriti/backstage-plugin-catalog-backend-module', () => ({
 }));
 
 const buildConfig = (
-  overrides: Partial<{ baseUrl: string; authzEnabled: boolean }> = {},
+  overrides: Partial<{
+    baseUrl: string;
+    authzEnabled: boolean;
+    clusterNamespace: string;
+  }> = {},
 ) => {
-  const { baseUrl = 'http://test', authzEnabled = false } = overrides;
+  const {
+    baseUrl = 'http://test',
+    authzEnabled = false,
+    clusterNamespace,
+  } = overrides;
   return {
+    getOptionalString: (k: string) =>
+      k === 'openriti.clusterNamespace' ? clusterNamespace : undefined,
     getString: (k: string) => {
       if (k === 'openriti.baseUrl') return baseUrl;
       throw new Error(`unexpected getString: ${k}`);
@@ -139,6 +149,26 @@ describe('createClusterProjectTypeDefinitionAction', () => {
       'entityRef',
       'clusterprojecttype:openriti-cluster/standard',
     );
+  });
+
+  it('uses the configured cluster namespace', async () => {
+    mockPOST.mockResolvedValueOnce(successResponse());
+    const action = createClusterProjectTypeDefinitionAction(
+      buildConfig({ clusterNamespace: 'platform-cluster' }),
+      mockImmediateCatalog as any,
+    );
+    const ctx = buildCtx();
+    await action.handler(ctx as any);
+
+    expect(ctx.output).toHaveBeenCalledWith(
+      'entityRef',
+      'clusterprojecttype:platform-cluster/standard',
+    );
+    const [, translateConfig] = (
+      jest.requireMock('@openriti/backstage-plugin-catalog-backend-module')
+        .translateClusterProjectTypeToEntity as jest.Mock
+    ).mock.calls[0];
+    expect(translateConfig.clusterNamespace).toBe('platform-cluster');
   });
 
   it('inserts the translated ClusterProjectType into the catalog', async () => {

@@ -9,6 +9,7 @@ import {
   RITI_ANNOTATIONS,
   RELATION_INSTANCE_OF,
   RELATION_HAS_INSTANCE,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 
 /**
@@ -16,6 +17,13 @@ import {
  * relations to their ComponentType.
  */
 export class ComponentEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'ComponentEntityProcessor';
   }
@@ -54,7 +62,7 @@ export class ComponentEntityProcessor implements CatalogProcessor {
     const ctRef = {
       kind: isClusterCT ? 'clustercomponenttype' : 'componenttype',
       namespace: isClusterCT
-        ? 'openriti-cluster'
+        ? this.clusterNamespace
         : entity.metadata.namespace || 'default',
       name: typeName,
     };

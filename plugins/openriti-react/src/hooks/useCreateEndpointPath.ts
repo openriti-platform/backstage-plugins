@@ -4,8 +4,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { buildCreateEndpointPath } from '../routing/pathBuilders';
 import { useOpenRitiQuery } from './useOpenRitiQuery';
-
-const CLUSTER_NAMESPACE = 'openriti-cluster';
+import { useClusterNamespace } from './useClusterNamespace';
 
 export interface UseCreateEndpointPathResult {
   /** The fully-built scaffolder URL with namespace filters pre-applied. */
@@ -21,7 +20,7 @@ export interface UseCreateEndpointPathResult {
  * given project entity.
  *
  * Pre-selects the project's namespace in the namespace filter. If cluster-level
- * endpoint templates exist (templates in the `openriti-cluster` namespace
+ * endpoint templates exist (templates in the cluster namespace
  * with spec.type === 'Endpoint', generated from ClusterEndpointTypes), the
  * cluster namespace is also pre-selected so those endpoint types are visible.
  */
@@ -29,6 +28,7 @@ export function useCreateEndpointPath(
   entity: Entity,
 ): UseCreateEndpointPathResult {
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   // Entity-independent: the cluster-namespace Endpoint template facet is the
   // same for every project, so this query is keyed without the entity and is
@@ -38,13 +38,13 @@ export function useCreateEndpointPath(
     loading,
     isRefetching,
   } = useOpenRitiQuery(
-    ['cluster-endpoint-templates'],
+    ['cluster-endpoint-templates', clusterNamespace],
     () =>
       catalogApi
         .getEntityFacets({
           filter: {
             kind: 'Template',
-            'metadata.namespace': CLUSTER_NAMESPACE,
+            'metadata.namespace': clusterNamespace,
             'spec.type': 'Endpoint',
           },
           facets: ['metadata.name'],
@@ -61,10 +61,10 @@ export function useCreateEndpointPath(
     // project namespace only — a valid safe URL.
     const namespaces =
       hasClusterTemplates === true
-        ? [namespace, CLUSTER_NAMESPACE]
+        ? [namespace, clusterNamespace]
         : [namespace];
     return buildCreateEndpointPath(entity.metadata.name, namespaces);
-  }, [entity.metadata.name, namespace, hasClusterTemplates]);
+  }, [entity.metadata.name, namespace, hasClusterTemplates, clusterNamespace]);
 
   return { path, loading, isRefetching };
 }

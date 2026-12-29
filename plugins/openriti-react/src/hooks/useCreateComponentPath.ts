@@ -4,8 +4,7 @@ import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { buildCreateComponentPath } from '../routing/pathBuilders';
 import { useOpenRitiQuery } from './useOpenRitiQuery';
-
-const CLUSTER_NAMESPACE = 'openriti-cluster';
+import { useClusterNamespace } from './useClusterNamespace';
 
 export interface UseCreateComponentPathResult {
   /** The fully-built scaffolder URL with namespace filters pre-applied. */
@@ -21,7 +20,7 @@ export interface UseCreateComponentPathResult {
  * given project entity.
  *
  * Pre-selects the project's namespace in the namespace filter. If cluster-level
- * component templates exist (templates in the `openriti-cluster` namespace
+ * component templates exist (templates in the cluster namespace
  * with spec.type === 'Component'), the cluster namespace is also pre-selected.
  * If no such templates exist, the cluster namespace is omitted from the URL so
  * the filter picker does not display it.
@@ -30,6 +29,7 @@ export function useCreateComponentPath(
   entity: Entity,
 ): UseCreateComponentPathResult {
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   // Entity-independent: the cluster-namespace Component template facet is the
   // same for every project, so this query is keyed without the entity and is
@@ -39,13 +39,13 @@ export function useCreateComponentPath(
     loading,
     isRefetching,
   } = useOpenRitiQuery(
-    ['cluster-component-templates'],
+    ['cluster-component-templates', clusterNamespace],
     () =>
       catalogApi
         .getEntityFacets({
           filter: {
             kind: 'Template',
-            'metadata.namespace': CLUSTER_NAMESPACE,
+            'metadata.namespace': clusterNamespace,
             'spec.type': 'Component',
           },
           facets: ['metadata.name'],
@@ -62,10 +62,10 @@ export function useCreateComponentPath(
     // project namespace only — a valid safe URL.
     const namespaces =
       hasClusterTemplates === true
-        ? [namespace, CLUSTER_NAMESPACE]
+        ? [namespace, clusterNamespace]
         : [namespace];
     return buildCreateComponentPath(entity.metadata.name, namespaces);
-  }, [entity.metadata.name, namespace, hasClusterTemplates]);
+  }, [entity.metadata.name, namespace, hasClusterTemplates, clusterNamespace]);
 
   return { path, loading, isRefetching };
 }

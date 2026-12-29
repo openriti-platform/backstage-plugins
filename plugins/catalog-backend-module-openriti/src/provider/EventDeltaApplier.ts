@@ -9,7 +9,10 @@ import {
   EntityProviderConnection,
 } from '@backstage/plugin-catalog-node';
 import { type OpenRitiComponents } from '@openriti/openriti-client-node';
-import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
+import {
+  RITI_ANNOTATIONS,
+  DEFAULT_CLUSTER_NAMESPACE,
+} from '@openriti/backstage-plugin-common';
 import {
   createAuthenticatedOpenRitiApiClient,
   OpenRitiApiClient,
@@ -143,6 +146,7 @@ export class EventDeltaApplier {
   private readonly baseUrl: string;
   private readonly tokenService?: OpenRitiTokenService;
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
   private readonly translatorContext: NewApiTranslatorContext;
   private readonly getConnection: () => EntityProviderConnection | undefined;
   private readonly ctdConverter: CtdToTemplateConverter;
@@ -158,6 +162,8 @@ export class EventDeltaApplier {
     baseUrl: string;
     tokenService?: OpenRitiTokenService;
     defaultOwner: string;
+    /** Namespace for cluster-scoped entities. Defaults to `openriti-cluster`. */
+    clusterNamespace?: string;
     translatorContext: NewApiTranslatorContext;
     getConnection: () => EntityProviderConnection | undefined;
     ctdConverter: CtdToTemplateConverter;
@@ -184,12 +190,19 @@ export class EventDeltaApplier {
     this.baseUrl = opts.baseUrl;
     this.tokenService = opts.tokenService;
     this.defaultOwner = opts.defaultOwner;
+    this.clusterNamespace =
+      opts.clusterNamespace ||
+      opts.translatorContext.clusterNamespace ||
+      DEFAULT_CLUSTER_NAMESPACE;
     this.translatorContext = opts.translatorContext;
     this.ctdConverter = opts.ctdConverter;
     this.rtdConverter = opts.rtdConverter;
     this.etdConverter =
       opts.etdConverter ??
-      new EtdToTemplateConverter({ defaultOwner: opts.defaultOwner });
+      new EtdToTemplateConverter({
+        defaultOwner: opts.defaultOwner,
+        clusterNamespace: this.clusterNamespace,
+      });
     this.ptdConverter = opts.ptdConverter;
     this.remoteTemplateFetcher = opts.remoteTemplateFetcher;
     this.getConnection = opts.getConnection;
@@ -237,8 +250,8 @@ export class EventDeltaApplier {
    * for the `removed` side of delta mutations. The mapping mirrors the
    * translateNew*ToEntity functions: each OC CR kind has a fixed Backstage
    * kind, and the Backstage entity is namespaced by the Kubernetes
-   * namespace the CR lives in (or the cluster pseudo-namespace
-   * `openriti-cluster` for cluster-scoped kinds).
+   * namespace the CR lives in (or the cluster namespace for
+   * cluster-scoped kinds).
    */
   private buildEntityRef(
     backstageKind: string,
@@ -1301,7 +1314,7 @@ export class EventDeltaApplier {
   /**
    * Same as `buildComponentTypeTemplateEntity` but for a cluster-scoped
    * ComponentType. The derived Template entity is namespaced under
-   * `openriti-cluster`.
+   * the cluster namespace.
    */
   private async buildClusterComponentTypeTemplateEntity(
     client: OpenRitiApiClient,
@@ -1318,7 +1331,7 @@ export class EventDeltaApplier {
     if (templateUrl) {
       return this.resolveCustomTemplate(templateUrl, {
         ctdName: cctName,
-        namespace: 'openriti-cluster',
+        namespace: this.clusterNamespace,
         workloadType: cct.spec?.workloadType ?? 'deployment',
         displayName: getDisplayName(cct),
         ctdKind: 'ClusterComponentType',
@@ -1441,7 +1454,7 @@ export class EventDeltaApplier {
 
   /**
    * Same as `buildResourceTypeTemplateEntity` but for a cluster-scoped
-   * ResourceType. Template entity lives in `openriti-cluster`.
+   * ResourceType. Template entity lives in the cluster namespace.
    */
   private async buildClusterResourceTypeTemplateEntity(
     client: OpenRitiApiClient,
@@ -1528,7 +1541,7 @@ export class EventDeltaApplier {
 
   /**
    * Same as `buildProjectTypeTemplateEntity` but for a cluster-scoped
-   * ProjectType. Template entity lives in `openriti-cluster`.
+   * ProjectType. Template entity lives in the cluster namespace.
    */
   private buildClusterProjectTypeTemplateEntity(
     cpt: NewClusterProjectType,
@@ -1745,10 +1758,10 @@ export class EventDeltaApplier {
     const cet = await this.fetchClusterEndpointType(client, name);
     if (!cet) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterendpointtype', 'openriti-cluster', name),
+        this.buildEntityRef('clusterendpointtype', this.clusterNamespace, name),
         this.buildEntityRef(
           'template',
-          'openriti-cluster',
+          this.clusterNamespace,
           endpointTemplateName(name),
         ),
       ]);
@@ -1812,8 +1825,16 @@ export class EventDeltaApplier {
     const cct = await this.fetchClusterComponentType(client, name);
     if (!cct) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clustercomponenttype', 'openriti-cluster', name),
-        this.buildEntityRef('template', 'openriti-cluster', `template-${name}`),
+        this.buildEntityRef(
+          'clustercomponenttype',
+          this.clusterNamespace,
+          name,
+        ),
+        this.buildEntityRef(
+          'template',
+          this.clusterNamespace,
+          `template-${name}`,
+        ),
       ]);
       return;
     }
@@ -1836,10 +1857,10 @@ export class EventDeltaApplier {
     const crt = await this.fetchClusterResourceType(client, name);
     if (!crt) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterresourcetype', 'openriti-cluster', name),
+        this.buildEntityRef('clusterresourcetype', this.clusterNamespace, name),
         this.buildEntityRef(
           'template',
-          'openriti-cluster',
+          this.clusterNamespace,
           `template-resource-${name}`,
         ),
       ]);
@@ -1864,10 +1885,10 @@ export class EventDeltaApplier {
     const cpt = await this.fetchClusterProjectType(client, name);
     if (!cpt) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterprojecttype', 'openriti-cluster', name),
+        this.buildEntityRef('clusterprojecttype', this.clusterNamespace, name),
         this.buildEntityRef(
           'template',
-          'openriti-cluster',
+          this.clusterNamespace,
           `template-project-${name}`,
         ),
       ]);
@@ -1888,7 +1909,7 @@ export class EventDeltaApplier {
     const ct = await this.fetchClusterTrait(client, name);
     if (!ct) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clustertraittype', 'openriti-cluster', name),
+        this.buildEntityRef('clustertraittype', this.clusterNamespace, name),
       ]);
       return;
     }
@@ -1902,7 +1923,7 @@ export class EventDeltaApplier {
     const cw = await this.fetchClusterWorkflow(client, name);
     if (!cw) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterworkflow', 'openriti-cluster', name),
+        this.buildEntityRef('clusterworkflow', this.clusterNamespace, name),
       ]);
       return;
     }
@@ -1916,7 +1937,7 @@ export class EventDeltaApplier {
     const cdp = await this.fetchClusterDataPlane(client, name);
     if (!cdp) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterdataplane', 'openriti-cluster', name),
+        this.buildEntityRef('clusterdataplane', this.clusterNamespace, name),
       ]);
       return;
     }
@@ -1935,7 +1956,7 @@ export class EventDeltaApplier {
       await this.removeEntityRefs([
         this.buildEntityRef(
           'clusterobservabilityplane',
-          'openriti-cluster',
+          this.clusterNamespace,
           name,
         ),
       ]);
@@ -1954,7 +1975,11 @@ export class EventDeltaApplier {
     const cwp = await this.fetchClusterWorkflowPlane(client, name);
     if (!cwp) {
       await this.removeEntityRefs([
-        this.buildEntityRef('clusterworkflowplane', 'openriti-cluster', name),
+        this.buildEntityRef(
+          'clusterworkflowplane',
+          this.clusterNamespace,
+          name,
+        ),
       ]);
       return;
     }

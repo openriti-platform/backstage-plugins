@@ -2,7 +2,10 @@ import { discoveryApiRef, useApi } from '@backstage/core-plugin-api';
 import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
 import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-import { useOpenRitiQuery } from '@openriti/backstage-plugin-react';
+import {
+  useOpenRitiQuery,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 import { RefreshOverlay } from '@openriti/backstage-design-system';
 import { PlatformDetailsCard } from '../PlatformDetailsCard';
 import { fetchDataplanesWithEnvironmentsAndComponents } from '../../api/dataplanesWithEnvironmentsAndComponents';
@@ -40,6 +43,7 @@ export const HomePagePlatformDetailsCard = () => {
   const discovery = useApi(discoveryApiRef);
   const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   const { data, loading, isRefetching, error, refetch } =
     useOpenRitiQuery<PlatformPlanes>(
@@ -145,7 +149,7 @@ export const HomePagePlatformDetailsCard = () => {
             namespace: entity.metadata.namespace,
             displayName: entity.metadata.title || entity.metadata.name,
             description: entity.metadata.description,
-            namespaceName: 'openriti-cluster',
+            namespaceName: entity.metadata.namespace || clusterNamespace,
             agentConnected:
               entity.metadata.annotations?.[
                 RITI_ANNOTATIONS.AGENT_CONNECTED

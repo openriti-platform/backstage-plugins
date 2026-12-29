@@ -7,6 +7,7 @@ import { LocationSpec } from '@backstage/plugin-catalog-common';
 import {
   RELATION_USES_WORKFLOW,
   RELATION_WORKFLOW_USED_BY,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { ClusterComponentTypeEntityV1alpha1 } from '../kinds/ClusterComponentTypeEntityV1alpha1';
 
@@ -15,6 +16,13 @@ import { ClusterComponentTypeEntityV1alpha1 } from '../kinds/ClusterComponentTyp
  * Cluster-scoped: no domain relationships, but emits workflow relationships.
  */
 export class ClusterComponentTypeEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'ClusterComponentTypeEntityProcessor';
   }
@@ -31,9 +39,12 @@ export class ClusterComponentTypeEntityProcessor implements CatalogProcessor {
     emit: CatalogProcessorEmit,
   ): Promise<ClusterComponentTypeEntityV1alpha1> {
     if (entity.kind === 'ClusterComponentType') {
+      // Cluster workflows live in the same namespace as this entity.
+      const clusterNamespace =
+        entity.metadata.namespace || this.clusterNamespace;
       const sourceRef = {
         kind: entity.kind.toLowerCase(),
-        namespace: entity.metadata.namespace || 'openriti-cluster',
+        namespace: clusterNamespace,
         name: entity.metadata.name,
       };
 
@@ -49,7 +60,7 @@ export class ClusterComponentTypeEntityProcessor implements CatalogProcessor {
               : (workflow.kind || 'ClusterWorkflow').toLowerCase();
           const wfRef = {
             kind: workflowKind,
-            namespace: 'openriti-cluster',
+            namespace: clusterNamespace,
             name: workflowName,
           };
           emit(

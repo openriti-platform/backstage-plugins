@@ -25,6 +25,7 @@ import {
   useReleaseLine,
   fetchReleaseLineResource,
   updateReleaseLineResource,
+  useClusterNamespace,
 } from '@openriti/backstage-plugin-react';
 import { useEntity, catalogApiRef } from '@backstage/plugin-catalog-react';
 import { openRitiCiClientApiRef } from '../../api/OpenRitiCiClientApi';
@@ -149,6 +150,7 @@ export const WorkflowConfigPage = ({
   const [gitSecrets, setGitSecrets] = useState<string[]>([]);
   const [secretsLoading, setSecretsLoading] = useState(false);
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   const namespace =
     entity.metadata.annotations?.[RITI_ANNOTATIONS.NAMESPACE] ?? '';
@@ -173,7 +175,7 @@ export const WorkflowConfigPage = ({
         };
         if (workflowKind === 'ClusterWorkflow') {
           filter.kind = 'ClusterWorkflow';
-          filter['metadata.namespace'] = 'openriti-cluster';
+          filter['metadata.namespace'] = clusterNamespace;
         } else {
           filter.kind = 'Workflow';
           filter['metadata.namespace'] = namespace;
@@ -239,6 +241,7 @@ export const WorkflowConfigPage = ({
     discoveryApi,
     fetchApi,
     catalogApi,
+    clusterNamespace,
   ]);
 
   useEffect(() => {

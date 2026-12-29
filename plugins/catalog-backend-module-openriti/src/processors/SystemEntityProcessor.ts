@@ -11,6 +11,7 @@ import {
   RELATION_PIPELINE_USED_BY,
   RELATION_INSTANCE_OF,
   RELATION_HAS_INSTANCE,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 
 /**
@@ -30,6 +31,13 @@ import {
  * discards the old ones.
  */
 export class SystemEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'OpenRitiSystemEntityProcessor';
   }
@@ -81,7 +89,7 @@ export class SystemEntityProcessor implements CatalogProcessor {
     // disambiguation (ProjectType vs ClusterProjectType) in
     // `openriti.io/project-type-kind`. Mirrors ResourceEntityProcessor's
     // Resource → (Cluster)ResourceType wiring. Cluster-scoped types live in
-    // the synthetic `openriti-cluster` namespace.
+    // the cluster namespace.
     const projectTypeName =
       entity.metadata.annotations?.[RITI_ANNOTATIONS.PROJECT_TYPE];
     if (projectTypeName) {
@@ -91,7 +99,7 @@ export class SystemEntityProcessor implements CatalogProcessor {
       const ptRef = {
         kind: isClusterPT ? 'clusterprojecttype' : 'projecttype',
         namespace: isClusterPT
-          ? 'openriti-cluster'
+          ? this.clusterNamespace
           : entity.metadata.namespace ?? 'default',
         name: projectTypeName,
       };

@@ -17,6 +17,7 @@ import {
   RELATION_BUILDS,
   RELATION_ROUTES_TO,
   RELATION_ROUTED_BY,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 
 export type GraphViewDefinition = {
@@ -28,10 +29,16 @@ export type GraphViewDefinition = {
   relationPairs: [string, string][];
 };
 
-/** Special Backstage catalog namespace used for cluster-scoped entities. */
-export const CLUSTER_NAMESPACE = 'openriti-cluster';
+/**
+ * Default Backstage catalog namespace for cluster-scoped entities.
+ *
+ * @deprecated The namespace is now configurable with
+ * `openriti.clusterNamespace`. Use `useClusterNamespace()` in components,
+ * or `getClusterNamespace(config)` from `@openriti/backstage-plugin-common`.
+ */
+export const CLUSTER_NAMESPACE = DEFAULT_CLUSTER_NAMESPACE;
 
-/** Entity kinds that are cluster-scoped (live in CLUSTER_NAMESPACE). */
+/** Entity kinds that are cluster-scoped (live in the cluster namespace). */
 export const CLUSTER_SCOPED_KINDS = [
   'clusterdataplane',
   'clusterworkflowplane',

@@ -49,9 +49,11 @@ import {
   applyAnnotationStoreMigrations,
 } from './service/AnnotationStore';
 import { openRitiTokenServiceRef } from '@openriti/openriti-auth';
+import { getClusterNamespace } from '@openriti/backstage-plugin-common';
 import { matchesCatalogEntityCapability } from '@openriti/backstage-plugin-permission-backend-module-openriti-policy';
 import { eventsServiceRef } from '@backstage/plugin-events-node';
 import { OpenRitiEventRouter } from './events/OpenRitiEventRouter';
+import { assertValidClusterNamespace } from './utils/clusterNamespace';
 
 // Singleton instance of the ScaffolderEntityProvider
 // This will be shared across the module and the service
@@ -114,6 +116,11 @@ export const catalogModuleOpenriti = createBackendModule({
         const eventsEnabled =
           openritiConfig?.getOptionalBoolean('events.enabled') ?? true;
 
+        // Catalog namespace for cluster-scoped entities.
+        const clusterNamespace = getClusterNamespace(config);
+        // Fail fast on a namespace the catalog would reject.
+        assertValidClusterNamespace(clusterNamespace);
+
         const taskRunner = scheduler.createScheduledTaskRunner({
           frequency: { seconds: frequency },
           timeout: { seconds: timeout },
@@ -124,7 +131,9 @@ export const catalogModuleOpenriti = createBackendModule({
         catalog.addProcessor(new CustomAnnotationProcessor(annotationStore));
 
         // Register the Environment entity processor
-        catalog.addProcessor(new EnvironmentEntityProcessor());
+        catalog.addProcessor(
+          new EnvironmentEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the Dataplane entity processor
         catalog.addProcessor(new DataplaneEntityProcessor());
@@ -139,40 +148,52 @@ export const catalogModuleOpenriti = createBackendModule({
         catalog.addProcessor(new DeploymentPipelineEntityProcessor());
 
         // Register the Component entity processor (emits instanceOf relation to ComponentType)
-        catalog.addProcessor(new ComponentEntityProcessor());
+        catalog.addProcessor(
+          new ComponentEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the Resource entity processor (emits instanceOf relation to (Cluster)ResourceType)
-        catalog.addProcessor(new ResourceEntityProcessor());
+        catalog.addProcessor(new ResourceEntityProcessor({ clusterNamespace }));
 
         // Register the ReleaseLine entity processor (emits partOf relation to its Component)
         catalog.addProcessor(new ReleaseLineEntityProcessor());
 
         // Register the ComponentType entity processor
-        catalog.addProcessor(new ComponentTypeEntityProcessor());
+        catalog.addProcessor(
+          new ComponentTypeEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the TraitType entity processor
         catalog.addProcessor(new TraitTypeEntityProcessor());
 
         // Register the Workflow entity processor
-        catalog.addProcessor(new WorkflowEntityProcessor());
+        catalog.addProcessor(new WorkflowEntityProcessor({ clusterNamespace }));
 
         // Register the ClusterComponentType entity processor
-        catalog.addProcessor(new ClusterComponentTypeEntityProcessor());
+        catalog.addProcessor(
+          new ClusterComponentTypeEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the ClusterTraitType entity processor
         catalog.addProcessor(new ClusterTraitTypeEntityProcessor());
 
         // Register the ClusterDataplane entity processor
-        catalog.addProcessor(new ClusterDataplaneEntityProcessor());
+        catalog.addProcessor(
+          new ClusterDataplaneEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the ClusterObservabilityPlane entity processor
         catalog.addProcessor(new ClusterObservabilityPlaneEntityProcessor());
 
         // Register the ClusterWorkflowPlane entity processor
-        catalog.addProcessor(new ClusterWorkflowPlaneEntityProcessor());
+        catalog.addProcessor(
+          new ClusterWorkflowPlaneEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the ClusterWorkflow entity processor
-        catalog.addProcessor(new ClusterWorkflowEntityProcessor());
+        catalog.addProcessor(
+          new ClusterWorkflowEntityProcessor({ clusterNamespace }),
+        );
 
         // Register the ClusterResourceType entity processor
         catalog.addProcessor(new ClusterResourceTypeEntityProcessor());
@@ -188,7 +209,7 @@ export const catalogModuleOpenriti = createBackendModule({
 
         // Register the Endpoint entity processor (emits instanceOf to its
         // (Cluster)EndpointType and routesTo its backend Components)
-        catalog.addProcessor(new EndpointEntityProcessor());
+        catalog.addProcessor(new EndpointEntityProcessor({ clusterNamespace }));
 
         // Register the EndpointType entity processor
         catalog.addProcessor(new EndpointTypeEntityProcessor());
@@ -199,7 +220,7 @@ export const catalogModuleOpenriti = createBackendModule({
         // Register the System (Project) entity processor.
         // Emits the usesPipeline / pipelineUsedBy relation pair from the
         // Project side using `System.spec.deploymentPipelineRef`.
-        catalog.addProcessor(new SystemEntityProcessor());
+        catalog.addProcessor(new SystemEntityProcessor({ clusterNamespace }));
 
         // Register the ObservabilityAlertsNotificationChannel entity processor
         catalog.addProcessor(

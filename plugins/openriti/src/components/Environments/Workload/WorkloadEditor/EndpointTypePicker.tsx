@@ -6,6 +6,7 @@ import SwapHorizIcon from '@material-ui/icons/SwapHoriz';
 import SettingsEthernetIcon from '@material-ui/icons/SettingsEthernet';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
+import { useClusterNamespace } from '@openriti/backstage-plugin-react';
 import {
   endpointTypeOptions,
   parseEndpointTypeKey,
@@ -112,10 +113,14 @@ export function fallbackTypeDescription(typeKey: string): string {
   return `Exposes the endpoint through ${parseEndpointTypeKey(typeKey).name}.`;
 }
 
-function entityRef(typeKey: string, namespace: string): string {
+function entityRef(
+  typeKey: string,
+  namespace: string,
+  clusterNamespace: string,
+): string {
   const { kind, name } = parseEndpointTypeKey(typeKey);
   return kind === 'ClusterEndpointType'
-    ? `clusterendpointtype:openriti-cluster/${name}`
+    ? `clusterendpointtype:${clusterNamespace}/${name}`
     : `endpointtype:${namespace}/${name}`;
 }
 
@@ -130,6 +135,7 @@ export function useEndpointTypeDetails(
   enabled: boolean,
 ): Record<string, EndpointTypeDetails> {
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
   const [details, setDetails] = useState<Record<string, EndpointTypeDetails>>(
     {},
   );
@@ -141,7 +147,9 @@ export function useEndpointTypeDetails(
     const typeKeys = joined.split(',');
     catalogApi
       .getEntitiesByRefs({
-        entityRefs: typeKeys.map(key => entityRef(key, namespace)),
+        entityRefs: typeKeys.map(key =>
+          entityRef(key, namespace, clusterNamespace),
+        ),
         fields: ['metadata.title', 'metadata.description'],
       })
       .then(({ items }) => {
@@ -161,7 +169,7 @@ export function useEndpointTypeDetails(
     return () => {
       cancelled = true;
     };
-  }, [catalogApi, joined, namespace, enabled]);
+  }, [catalogApi, joined, namespace, clusterNamespace, enabled]);
 
   return details;
 }

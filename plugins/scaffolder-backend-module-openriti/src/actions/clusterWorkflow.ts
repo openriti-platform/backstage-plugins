@@ -4,6 +4,7 @@ import {
   assertApiResponse,
 } from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
+import { getClusterNamespace } from '@openriti/backstage-plugin-common';
 import YAML from 'yaml';
 import {
   type ImmediateCatalogService,
@@ -37,6 +38,7 @@ export const createClusterWorkflowDefinitionAction = (
       },
     },
     async handler(ctx) {
+      const clusterNamespace = getClusterNamespace(config);
       ctx.logger.debug(
         `Creating ClusterWorkflow with parameters: ${JSON.stringify(
           ctx.input,
@@ -151,6 +153,7 @@ export const createClusterWorkflowDefinitionAction = (
             },
             {
               locationKey: 'OpenRitiEntityProvider',
+              clusterNamespace,
             },
           );
 
@@ -170,7 +173,7 @@ export const createClusterWorkflowDefinitionAction = (
         ctx.output('clusterWorkflowName', workflowName);
         ctx.output(
           'entityRef',
-          `clusterworkflow:openriti-cluster/${workflowName}`,
+          `clusterworkflow:${clusterNamespace}/${workflowName}`,
         );
       } catch (err) {
         ctx.logger.error(`Error creating ClusterWorkflow: ${err}`);

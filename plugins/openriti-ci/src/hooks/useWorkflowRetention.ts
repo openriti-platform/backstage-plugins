@@ -1,6 +1,9 @@
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { useOpenRitiQuery } from '@openriti/backstage-plugin-react';
+import {
+  useOpenRitiQuery,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 
 /**
  * Fetches the ttlAfterCompletion from the Workflow or ClusterWorkflow catalog entity.
@@ -11,9 +14,10 @@ export function useWorkflowRetention(
   namespace?: string,
 ): string | undefined {
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   const entityNamespace =
-    workflowKind === 'ClusterWorkflow' ? 'openriti-cluster' : namespace;
+    workflowKind === 'ClusterWorkflow' ? clusterNamespace : namespace;
 
   const enabled = !!workflowName && !!workflowKind && !!entityNamespace;
 

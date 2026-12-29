@@ -49,7 +49,10 @@ import {
 } from '@backstage/plugin-techdocs-common';
 
 import { AboutField } from '@backstage/plugin-catalog';
-import { useResourceDefinitionPermission } from '@openriti/backstage-plugin-react';
+import {
+  useResourceDefinitionPermission,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 
 const useStyles = makeStyles({
   gridItemCard: {
@@ -124,6 +127,7 @@ function AboutCardSubheader() {
  */
 function OpenRitiAboutContent({ entity }: { entity: Entity }) {
   const classes = useStyles();
+  const clusterNamespace = useClusterNamespace();
 
   const isSystem = entity.kind.toLocaleLowerCase('en-US') === 'system';
   const isComponent = entity.kind.toLocaleLowerCase('en-US') === 'component';
@@ -233,7 +237,7 @@ function OpenRitiAboutContent({ entity }: { entity: Entity }) {
               if (typeKind === 'ClusterResourceType') {
                 return (
                   <Link
-                    to={`/catalog/openriti-cluster/clusterresourcetype/${typeName}`}
+                    to={`/catalog/${clusterNamespace}/clusterresourcetype/${typeName}`}
                   >
                     {typeName}
                   </Link>
@@ -266,7 +270,7 @@ function OpenRitiAboutContent({ entity }: { entity: Entity }) {
                 if (typeKind === 'ClusterProjectType') {
                   return (
                     <Link
-                      to={`/catalog/openriti-cluster/clusterprojecttype/${typeName}`}
+                      to={`/catalog/${clusterNamespace}/clusterprojecttype/${typeName}`}
                     >
                       {typeName}
                     </Link>

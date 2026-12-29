@@ -49,6 +49,16 @@ describe('RtdToTemplateConverter – convertClusterRtdToTemplateEntity', () => {
     expect(result.metadata.namespace).toBe('openriti-cluster');
   });
 
+  it('uses the configured cluster namespace', () => {
+    const custom = new RtdToTemplateConverter({
+      defaultOwner: 'test-owner',
+      clusterNamespace: 'platform-cluster',
+    });
+    const result = custom.convertClusterRtdToTemplateEntity(baseCrt);
+
+    expect(result.metadata.namespace).toBe('platform-cluster');
+  });
+
   it('sets RTD_KIND annotation to ClusterResourceType', () => {
     const result = converter.convertClusterRtdToTemplateEntity(baseCrt);
 

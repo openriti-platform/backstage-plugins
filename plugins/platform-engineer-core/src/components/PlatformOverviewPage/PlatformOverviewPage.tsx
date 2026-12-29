@@ -27,10 +27,10 @@ import {
   buildDynamicView,
   getEffectiveKinds,
   APPLICATION_VIEW,
-  CLUSTER_NAMESPACE,
   CLUSTER_SCOPED_KINDS,
   useProjects,
   useQueryParams,
+  useClusterNamespace,
   type ProjectEntry,
   type EntityNode,
 } from '@openriti/backstage-plugin-react';
@@ -76,7 +76,6 @@ const useStyles = makeStyles(theme => ({
 }));
 
 const DEFAULT_KINDS = APPLICATION_VIEW.kinds;
-const DEFAULT_SCOPE = CLUSTER_NAMESPACE;
 
 function useNamespaces() {
   const catalogApi = useApi(catalogApiRef);
@@ -114,13 +113,15 @@ function projectKey(p: ProjectEntry): string {
 
 export function PlatformOverviewPage() {
   const classes = useStyles();
+  // The default scope is the cluster namespace.
+  const clusterNamespace = useClusterNamespace();
   const [params, setParams] = useQueryParams<{
     kinds: string;
     scope: string;
     excludedProjects: string | undefined;
   }>({
     kinds: { defaultValue: DEFAULT_KINDS.join(',') },
-    scope: { defaultValue: DEFAULT_SCOPE },
+    scope: { defaultValue: clusterNamespace },
     excludedProjects: { defaultValue: undefined },
   });
   const navigate = useNavigate();
@@ -133,13 +134,13 @@ export function PlatformOverviewPage() {
     () =>
       typeof params.scope === 'string'
         ? params.scope.split(',').filter(Boolean)
-        : DEFAULT_SCOPE.split(','),
-    [params.scope],
+        : [clusterNamespace],
+    [params.scope, clusterNamespace],
   );
-  const clusterSelected = selectedScopes.includes(CLUSTER_NAMESPACE);
+  const clusterSelected = selectedScopes.includes(clusterNamespace);
   const selectedNamespaces = useMemo(
-    () => selectedScopes.filter(s => s !== CLUSTER_NAMESPACE),
-    [selectedScopes],
+    () => selectedScopes.filter(s => s !== clusterNamespace),
+    [selectedScopes, clusterNamespace],
   );
 
   // Once namespaces load, ensure the scope includes a valid namespace.
@@ -159,7 +160,7 @@ export function PlatformOverviewPage() {
       // Some namespaces are valid — only update if stale ones were removed
       if (filteredValid.length === selectedNamespaces.length) return;
       const newScopes = clusterSelected
-        ? [CLUSTER_NAMESPACE, ...filteredValid]
+        ? [clusterNamespace, ...filteredValid]
         : filteredValid;
       setParams({ scope: newScopes.join(',') }, { replace: true });
       return;
@@ -170,7 +171,7 @@ export function PlatformOverviewPage() {
       ? 'default'
       : availableNamespaces[0];
     const newScopes = clusterSelected
-      ? [CLUSTER_NAMESPACE, preferred]
+      ? [clusterNamespace, preferred]
       : [preferred];
     setParams({ scope: newScopes.join(',') }, { replace: true });
   }, [
@@ -178,6 +179,7 @@ export function PlatformOverviewPage() {
     availableNamespaces,
     selectedNamespaces,
     clusterSelected,
+    clusterNamespace,
     setParams,
   ]);
 
@@ -197,9 +199,9 @@ export function PlatformOverviewPage() {
   // Cluster row should appear in the scope picker regardless of catalog state.
   const scopePickerNamespaces = useMemo(() => {
     const set = new Set<string>(availableNamespaces);
-    set.add(CLUSTER_NAMESPACE);
+    set.add(clusterNamespace);
     return [...set];
-  }, [availableNamespaces]);
+  }, [availableNamespaces, clusterNamespace]);
 
   const handleScopeChange = useCallback(
     (next: string[]) => {
