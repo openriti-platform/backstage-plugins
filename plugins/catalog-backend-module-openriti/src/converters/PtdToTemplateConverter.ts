@@ -1,14 +1,9 @@
 import { Entity } from '@backstage/catalog-model';
 import { JSONSchema7 } from 'json-schema';
-import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-
-/**
- * Namespace used for cluster-scoped template entities (those generated
- * from `ClusterProjectType` rather than namespace-scoped `ProjectType`).
- * Matches the convention used by `RtdToTemplateConverter` /
- * `CtdToTemplateConverter`.
- */
-const CLUSTER_TEMPLATE_NAMESPACE = 'openriti-cluster';
+import {
+  RITI_ANNOTATIONS,
+  DEFAULT_CLUSTER_NAMESPACE,
+} from '@openriti/backstage-plugin-common';
 
 /**
  * (Cluster)ProjectType CRD shape consumed by the converter. Covers both
@@ -37,6 +32,8 @@ export interface ProjectTypeCRD {
 export interface PtdConverterConfig {
   /** Default owner for generated templates (required by the Template kind schema). */
   defaultOwner?: string;
+  /** Namespace for cluster-scoped templates. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 type PtdKind = 'ProjectType' | 'ClusterProjectType';
@@ -60,9 +57,12 @@ type PtdKind = 'ProjectType' | 'ClusterProjectType';
  */
 export class PtdToTemplateConverter {
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
 
   constructor(config?: PtdConverterConfig) {
     this.defaultOwner = config?.defaultOwner || 'guests';
+    this.clusterNamespace =
+      config?.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
   }
 
   /** Convert a namespace-scoped ProjectType to a scaffolder Template entity. */
@@ -75,16 +75,12 @@ export class PtdToTemplateConverter {
 
   /**
    * Convert a cluster-scoped ClusterProjectType to a scaffolder Template
-   * entity living in the `openriti-cluster` namespace. The developer picks
+   * entity living in the cluster namespace. The developer picks
    * the deployment namespace explicitly (no pre-filled default), since a
    * cluster-scoped type can back Projects in any namespace.
    */
   convertClusterPtdToTemplateEntity(cpt: ProjectTypeCRD): Entity {
-    return this.buildTemplate(
-      cpt,
-      CLUSTER_TEMPLATE_NAMESPACE,
-      'ClusterProjectType',
-    );
+    return this.buildTemplate(cpt, this.clusterNamespace, 'ClusterProjectType');
   }
 
   private buildTemplate(

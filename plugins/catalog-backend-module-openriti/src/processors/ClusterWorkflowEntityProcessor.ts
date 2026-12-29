@@ -8,15 +8,21 @@ import {
   RITI_ANNOTATIONS,
   RELATION_BUILDS_ON,
   RELATION_BUILDS,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { ClusterWorkflowEntityV1alpha1 } from '../kinds/ClusterWorkflowEntityV1alpha1';
-
-const CLUSTER_NAMESPACE = 'openriti-cluster';
 
 /**
  * Processor for ClusterWorkflow entities
  */
 export class ClusterWorkflowEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'ClusterWorkflowEntityProcessor';
   }
@@ -39,14 +45,17 @@ export class ClusterWorkflowEntityProcessor implements CatalogProcessor {
         annotations[RITI_ANNOTATIONS.WORKFLOW_PLANE_REF]?.trim();
 
       if (workflowPlaneRef) {
+        // The workflow plane is cluster-scoped too, so it shares this namespace.
+        const clusterNamespace =
+          entity.metadata.namespace || this.clusterNamespace;
         const sourceRef = {
           kind: 'clusterworkflow',
-          namespace: CLUSTER_NAMESPACE,
+          namespace: clusterNamespace,
           name: entity.metadata.name,
         };
         const targetRef = {
           kind: 'clusterworkflowplane',
-          namespace: CLUSTER_NAMESPACE,
+          namespace: clusterNamespace,
           name: workflowPlaneRef,
         };
         emit(

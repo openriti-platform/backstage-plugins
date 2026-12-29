@@ -20,6 +20,7 @@ import {
   RELATION_INSTANCE_OF,
   RELATION_ROUTED_BY,
   RELATION_ROUTES_TO,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { EndpointEntityV1alpha1 } from '../kinds/EndpointEntityV1alpha1';
 
@@ -30,6 +31,13 @@ import { EndpointEntityV1alpha1 } from '../kinds/EndpointEntityV1alpha1';
  * (Cluster)EndpointType and routesTo each backend Component.
  */
 export class EndpointEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'EndpointEntityProcessor';
   }
@@ -101,7 +109,7 @@ export class EndpointEntityProcessor implements CatalogProcessor {
       emitPair(
         {
           kind: isClusterType ? 'clusterendpointtype' : 'endpointtype',
-          namespace: isClusterType ? 'openriti-cluster' : namespace,
+          namespace: isClusterType ? this.clusterNamespace : namespace,
           name: typeName,
         },
         RELATION_INSTANCE_OF,

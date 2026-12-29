@@ -18,7 +18,22 @@ Add the OpenRiti configuration to your `app-config.yaml`:
 openriti:
   baseUrl: http://localhost:8080/api/v1
   token: ${OPENRITI_TOKEN} # optional: for authentication
+  clusterNamespace: openriti-cluster # optional: catalog namespace for cluster-scoped entities
 ```
+
+### Cluster namespace
+
+Cluster-scoped entities (ClusterComponentType, ClusterWorkflow, ClusterDataPlane
+and the other `Cluster*` kinds, plus the templates made from them) go in one
+catalog namespace. It is `openriti-cluster` unless you set
+`openriti.clusterNamespace`.
+
+- Set it when you install the portal and leave it. Changing it later changes the
+  entity ref of every cluster-scoped entity, so existing links, starred
+  entities and relations that point at the old refs stop working.
+- Pick a name that no OpenRiti namespace uses. If it matches one, cluster
+  entities and that namespace's entities end up in the same catalog namespace.
+  The catalog module logs a warning when this happens.
 
 ## Usage
 

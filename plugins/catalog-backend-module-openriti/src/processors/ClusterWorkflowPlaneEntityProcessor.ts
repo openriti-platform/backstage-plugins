@@ -8,6 +8,7 @@ import { CompoundEntityRef, parseEntityRef } from '@backstage/catalog-model';
 import {
   RELATION_OBSERVED_BY,
   RELATION_OBSERVES,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { ClusterWorkflowPlaneEntityV1alpha1 } from '../kinds/ClusterWorkflowPlaneEntityV1alpha1';
 
@@ -16,6 +17,13 @@ import { ClusterWorkflowPlaneEntityV1alpha1 } from '../kinds/ClusterWorkflowPlan
  * Cluster-scoped: no domain relationships. Emits observedBy/observes to ClusterObservabilityPlane.
  */
 export class ClusterWorkflowPlaneEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'ClusterWorkflowPlaneEntityProcessor';
   }
@@ -32,9 +40,11 @@ export class ClusterWorkflowPlaneEntityProcessor implements CatalogProcessor {
     emit: CatalogProcessorEmit,
   ): Promise<ClusterWorkflowPlaneEntityV1alpha1> {
     if (entity.kind === 'ClusterWorkflowPlane') {
+      const clusterNamespace =
+        entity.metadata.namespace || this.clusterNamespace;
       const sourceRef = {
         kind: entity.kind.toLowerCase(),
-        namespace: entity.metadata.namespace || 'openriti-cluster',
+        namespace: clusterNamespace,
         name: entity.metadata.name,
       };
 
@@ -44,7 +54,7 @@ export class ClusterWorkflowPlaneEntityProcessor implements CatalogProcessor {
         try {
           obsRef = parseEntityRef(entity.spec.observabilityPlaneRef, {
             defaultKind: 'clusterobservabilityplane',
-            defaultNamespace: 'openriti-cluster',
+            defaultNamespace: clusterNamespace,
           });
         } catch {
           // Skip emitting relation for malformed observabilityPlaneRef

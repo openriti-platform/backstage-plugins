@@ -32,6 +32,14 @@ export interface Config {
     namespace?: string;
 
     /**
+     * Backstage catalog namespace for cluster-scoped entities.
+     * Defaults to `openriti-cluster`. Set it at install time: changing it
+     * later changes the refs of all cluster-scoped entities.
+     * @visibility frontend
+     */
+    clusterNamespace?: string;
+
+    /**
      * Feature flags for enabling/disabling OpenRiti functionality.
      * These flags allow operators to toggle major features without code changes.
      * @deepVisibility frontend

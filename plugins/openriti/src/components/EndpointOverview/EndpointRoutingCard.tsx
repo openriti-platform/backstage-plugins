@@ -3,6 +3,7 @@ import { makeStyles } from '@material-ui/core/styles';
 import { EntityRefLink, useEntity } from '@backstage/plugin-catalog-react';
 import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import { Card } from '@openriti/backstage-design-system';
+import { useClusterNamespace } from '@openriti/backstage-plugin-react';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 import {
   EndpointBackendList,
@@ -33,6 +34,7 @@ export const EndpointRoutingCard = () => {
   const classes = useDataplaneOverviewStyles();
   const ownClasses = useStyles();
   const { entity } = useEntity();
+  const clusterNamespace = useClusterNamespace();
 
   const annotations = entity.metadata.annotations ?? {};
   const typeName = annotations[RITI_ANNOTATIONS.ENDPOINTTYPE];
@@ -59,7 +61,7 @@ export const EndpointRoutingCard = () => {
             <EntityRefLink
               entityRef={{
                 kind: isClusterType ? 'clusterendpointtype' : 'endpointtype',
-                namespace: isClusterType ? 'openriti-cluster' : namespace,
+                namespace: isClusterType ? clusterNamespace : namespace,
                 name: typeName,
               }}
             />

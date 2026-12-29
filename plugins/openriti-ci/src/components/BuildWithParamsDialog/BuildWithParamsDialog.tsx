@@ -16,7 +16,10 @@ import { RjsfForm } from '@openriti/backstage-design-system';
 import validator from '@rjsf/validator-ajv8';
 import { JSONSchema7 } from 'json-schema';
 import { useApi, discoveryApiRef } from '@backstage/core-plugin-api';
-import { openRitiFetchApiRef } from '@openriti/backstage-plugin-react';
+import {
+  openRitiFetchApiRef,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 import { useEntity, catalogApiRef } from '@backstage/plugin-catalog-react';
 import { openRitiCiClientApiRef } from '../../api/OpenRitiCiClientApi';
 import {
@@ -144,6 +147,7 @@ export const BuildWithParamsDialog = ({
   const discoveryApi = useApi(discoveryApiRef);
   const fetchApi = useApi(openRitiFetchApiRef);
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   const [schema, setSchema] = useState<JSONSchema7 | null>(null);
   const [rawUnwrappedSchema, setRawUnwrappedSchema] =
@@ -180,7 +184,7 @@ export const BuildWithParamsDialog = ({
         };
         if (workflowKind === 'ClusterWorkflow') {
           filter.kind = 'ClusterWorkflow';
-          filter['metadata.namespace'] = 'openriti-cluster';
+          filter['metadata.namespace'] = clusterNamespace;
         } else {
           filter.kind = 'Workflow';
           filter['metadata.namespace'] = namespace;
@@ -246,6 +250,7 @@ export const BuildWithParamsDialog = ({
     discoveryApi,
     fetchApi,
     catalogApi,
+    clusterNamespace,
   ]);
 
   // Detect git fields from the schema extensions

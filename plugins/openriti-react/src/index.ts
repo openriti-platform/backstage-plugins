@@ -248,6 +248,7 @@ export {
   useDeliveryInsightsEnabled,
   useCostInsightsEnabled,
 } from './hooks/useOpenRitiFeatures';
+export { useClusterNamespace } from './hooks/useClusterNamespace';
 export {
   useComponentEntityDetails,
   extractComponentEntityDetails,

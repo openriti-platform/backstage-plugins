@@ -567,6 +567,70 @@ describe('OpenRitiEntityProvider', () => {
       ).toBe('integer');
     });
 
+    it('puts cluster-scoped entities in a configured cluster namespace', async () => {
+      const entities = await runProvider({
+        openriti: {
+          baseUrl: 'http://test:8080',
+          clusterNamespace: 'platform-cluster',
+        },
+      });
+
+      const crts = findEntities(entities, 'ClusterResourceType');
+      expect(crts).toHaveLength(1);
+      expect(crts[0].metadata.namespace).toBe('platform-cluster');
+
+      const cpts = findEntities(entities, 'ClusterProjectType');
+      expect(cpts[0].metadata.namespace).toBe('platform-cluster');
+
+      const clusterTemplate = findEntities(entities, 'Template').find(
+        t => t.metadata.name === 'template-project-web-application',
+      );
+      expect(clusterTemplate!.metadata.namespace).toBe('platform-cluster');
+
+      // Namespaced entities are not moved.
+      const pts = findEntities(entities, 'ProjectType');
+      expect(pts[0].metadata.namespace).toBe('test-ns');
+    });
+
+    it('warns once when the cluster namespace matches a real namespace', async () => {
+      const logger = mkLogger();
+      const provider = new OpenRitiEntityProvider(
+        taskRunner as any,
+        logger,
+        new ConfigReader({
+          openriti: {
+            baseUrl: 'http://test:8080',
+            clusterNamespace: 'test-ns',
+          },
+        }),
+      );
+      await provider.connect(mockConnection as any);
+      await taskRunner.runTask();
+      await taskRunner.runTask();
+
+      const clashWarnings = logger.warn.mock.calls.filter(([msg]: [string]) =>
+        msg.includes("openriti.clusterNamespace 'test-ns'"),
+      );
+      expect(clashWarnings).toHaveLength(1);
+    });
+
+    it('does not warn when the cluster namespace is unique', async () => {
+      const logger = mkLogger();
+      const provider = new OpenRitiEntityProvider(
+        taskRunner as any,
+        logger,
+        createConfig(),
+      );
+      await provider.connect(mockConnection as any);
+      await taskRunner.runTask();
+
+      expect(
+        logger.warn.mock.calls.some(([msg]: [string]) =>
+          msg.includes('openriti.clusterNamespace'),
+        ),
+      ).toBe(false);
+    });
+
     it('creates ResourceType entity in the owning namespace with a domain ref', async () => {
       const entities = await runProvider();
       const rts = findEntities(entities, 'ResourceType');

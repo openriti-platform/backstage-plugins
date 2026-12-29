@@ -13,6 +13,7 @@ import {
   RITI_ANNOTATIONS,
   RELATION_BUILDS_ON,
   RELATION_BUILDS,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { WorkflowEntityV1alpha1 } from '../kinds/WorkflowEntityV1alpha1';
 
@@ -20,6 +21,13 @@ import { WorkflowEntityV1alpha1 } from '../kinds/WorkflowEntityV1alpha1';
  * Processor for Workflow entities
  */
 export class WorkflowEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'WorkflowEntityProcessor';
   }
@@ -88,7 +96,7 @@ export class WorkflowEntityProcessor implements CatalogProcessor {
         const isCluster = normalizedKind === 'clusterworkflowplane';
         const targetKind = isCluster ? 'clusterworkflowplane' : 'workflowplane';
         const targetNamespace = isCluster
-          ? 'openriti-cluster'
+          ? this.clusterNamespace
           : entity.metadata.namespace || 'default';
 
         const targetRef = {

@@ -15,7 +15,10 @@ import {
   Skeleton,
 } from '@openriti/backstage-design-system';
 import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-import { useOpenRitiQuery } from '@openriti/backstage-plugin-react';
+import {
+  useOpenRitiQuery,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 import { useDataplaneOverviewStyles } from '../DataplaneOverview/styles';
 import { shouldNavigateOnRowClick } from '../../utils/shouldNavigateOnRowClick';
 
@@ -31,6 +34,7 @@ export const ClusterObservabilityPlaneLinkedPlanesCard = () => {
   const { entity } = useEntity();
   const catalogApi = useApi(catalogApiRef);
   const navigate = useNavigate();
+  const clusterNamespace = useClusterNamespace();
 
   const planeName = entity.metadata.name;
 
@@ -59,7 +63,7 @@ export const ClusterObservabilityPlaneLinkedPlanesCard = () => {
         planes.push({
           name: dp.metadata.name,
           kind: 'ClusterDataplane',
-          namespace: dp.metadata.namespace || 'openriti-cluster',
+          namespace: dp.metadata.namespace || clusterNamespace,
           displayName: dp.metadata.title || dp.metadata.name,
         });
       });
@@ -68,7 +72,7 @@ export const ClusterObservabilityPlaneLinkedPlanesCard = () => {
         planes.push({
           name: bp.metadata.name,
           kind: 'ClusterWorkflowPlane',
-          namespace: bp.metadata.namespace || 'openriti-cluster',
+          namespace: bp.metadata.namespace || clusterNamespace,
           displayName: bp.metadata.title || bp.metadata.name,
         });
       });

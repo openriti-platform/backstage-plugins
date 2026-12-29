@@ -1,13 +1,9 @@
 import { Entity } from '@backstage/catalog-model';
 import { JSONSchema7 } from 'json-schema';
-import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-
-/**
- * Namespace used for cluster-scoped template entities (those generated
- * from `ClusterResourceType` rather than namespace-scoped `ResourceType`).
- * Matches the convention used by `CtdToTemplateConverter`.
- */
-const CLUSTER_TEMPLATE_NAMESPACE = 'openriti-cluster';
+import {
+  RITI_ANNOTATIONS,
+  DEFAULT_CLUSTER_NAMESPACE,
+} from '@openriti/backstage-plugin-common';
 
 /**
  * ResourceType CRD shape consumed by the converter. Covers both
@@ -36,6 +32,8 @@ export interface ResourceTypeCRD {
 export interface RtdConverterConfig {
   /** Default owner for generated templates (required by the Template kind schema). */
   defaultOwner?: string;
+  /** Namespace for cluster-scoped templates. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 type RtdKind = 'ResourceType' | 'ClusterResourceType';
@@ -56,9 +54,12 @@ type RtdKind = 'ResourceType' | 'ClusterResourceType';
  */
 export class RtdToTemplateConverter {
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
 
   constructor(config?: RtdConverterConfig) {
     this.defaultOwner = config?.defaultOwner || 'guests';
+    this.clusterNamespace =
+      config?.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
   }
 
   /** Convert a namespace-scoped ResourceType to a scaffolder Template entity. */
@@ -71,14 +72,14 @@ export class RtdToTemplateConverter {
 
   /**
    * Convert a cluster-scoped ClusterResourceType to a scaffolder Template
-   * entity living in the `openriti-cluster` namespace. The generated
+   * entity living in the cluster namespace. The generated
    * template's `ProjectNamespaceField` has no default namespace pre-fill;
    * the developer picks both project and namespace explicitly.
    */
   convertClusterRtdToTemplateEntity(crt: ResourceTypeCRD): Entity {
     return this.buildTemplate(
       crt,
-      CLUSTER_TEMPLATE_NAMESPACE,
+      this.clusterNamespace,
       'ClusterResourceType',
     );
   }
@@ -95,7 +96,7 @@ export class RtdToTemplateConverter {
     // For namespace-scoped templates, pre-fill the form's namespace dropdown
     // with the template's own namespace. For cluster-scoped templates the
     // user picks the deployment namespace explicitly — pre-filling
-    // `openriti-cluster` would be wrong (it's not a user namespace).
+    // the cluster namespace would be wrong (it's not a user namespace).
     const defaultNamespace =
       rtdKind === 'ClusterResourceType' ? '' : templateNamespace;
 

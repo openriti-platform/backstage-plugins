@@ -12,6 +12,7 @@ import {
 import {
   RELATION_USES_WORKFLOW,
   RELATION_WORKFLOW_USED_BY,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 import { ComponentTypeEntityV1alpha1 } from '../kinds/ComponentTypeEntityV1alpha1';
 
@@ -19,6 +20,13 @@ import { ComponentTypeEntityV1alpha1 } from '../kinds/ComponentTypeEntityV1alpha
  * Processor for ComponentType entities
  */
 export class ComponentTypeEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'ComponentTypeEntityProcessor';
   }
@@ -82,7 +90,7 @@ export class ComponentTypeEntityProcessor implements CatalogProcessor {
           const cwRef = {
             kind: workflowKind,
             namespace: isClusterWorkflow
-              ? 'openriti-cluster'
+              ? this.clusterNamespace
               : entity.metadata.namespace || 'default',
             name: workflowName,
           };

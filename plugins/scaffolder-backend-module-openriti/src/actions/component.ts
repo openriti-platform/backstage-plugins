@@ -15,6 +15,7 @@ import {
   RITI_ANNOTATIONS,
   ComponentTypeUtils,
   parseWorkflowParametersAnnotation,
+  getClusterNamespace,
 } from '@openriti/backstage-plugin-common';
 import {
   type ImmediateCatalogService,
@@ -22,11 +23,6 @@ import {
   translateComponentToEntity,
 } from '@openriti/backstage-plugin-catalog-backend-module';
 import type { AuthService } from '@backstage/backend-plugin-api';
-
-/**
- * Namespace used for cluster-scoped resources such as ClusterWorkflows.
- */
-const CLUSTER_WORKFLOW_NAMESPACE = 'openriti-cluster';
 
 /**
  * Maps CI platform identifier to the corresponding annotation key
@@ -414,7 +410,7 @@ export const createComponentAction = (
             let namespaceFilter: Record<string, string> = {};
             if (isClusterWorkflow) {
               namespaceFilter = {
-                'metadata.namespace': CLUSTER_WORKFLOW_NAMESPACE,
+                'metadata.namespace': getClusterNamespace(config),
               };
             } else if (namespaceName) {
               namespaceFilter = { 'metadata.namespace': namespaceName };

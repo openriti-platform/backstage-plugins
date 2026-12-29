@@ -4,6 +4,7 @@ import {
   assertApiResponse,
 } from '@openriti/openriti-client-node';
 import { Config } from '@backstage/config';
+import { getClusterNamespace } from '@openriti/backstage-plugin-common';
 import YAML from 'yaml';
 import {
   type ImmediateCatalogService,
@@ -34,6 +35,7 @@ export const createClusterTraitDefinitionAction = (
       },
     },
     async handler(ctx) {
+      const clusterNamespace = getClusterNamespace(config);
       ctx.logger.debug(
         `Creating ClusterTrait with parameters: ${JSON.stringify(ctx.input)}`,
       );
@@ -140,6 +142,7 @@ export const createClusterTraitDefinitionAction = (
             },
             {
               locationKey: 'OpenRitiEntityProvider',
+              clusterNamespace,
             },
           );
 
@@ -159,7 +162,7 @@ export const createClusterTraitDefinitionAction = (
         ctx.output('clusterTraitName', resultName);
         ctx.output(
           'entityRef',
-          `clustertraittype:openriti-cluster/${resultName}`,
+          `clustertraittype:${clusterNamespace}/${resultName}`,
         );
       } catch (err) {
         ctx.logger.error(`Error creating ClusterTrait: ${err}`);

@@ -1,12 +1,9 @@
 import { Entity } from '@backstage/catalog-model';
 import { JSONSchema7 } from 'json-schema';
-import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
-
-/**
- * Namespace used for cluster-scoped resources such as ClusterWorkflows
- * and ClusterComponentType templates.
- */
-const CLUSTER_WORKFLOW_NAMESPACE = 'openriti-cluster';
+import {
+  RITI_ANNOTATIONS,
+  DEFAULT_CLUSTER_NAMESPACE,
+} from '@openriti/backstage-plugin-common';
 
 /**
  * ComponentType CRD structure as returned by the Kubernetes API.
@@ -36,6 +33,8 @@ export interface CtdConverterConfig {
    * Default owner for generated templates (required by Backstage Template kind schema)
    */
   defaultOwner?: string;
+  /** Namespace for cluster-scoped templates. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 /**
@@ -43,9 +42,12 @@ export interface CtdConverterConfig {
  */
 export class CtdToTemplateConverter {
   private readonly defaultOwner: string;
+  private readonly clusterNamespace: string;
 
   constructor(config?: CtdConverterConfig) {
     this.defaultOwner = config?.defaultOwner || 'guests';
+    this.clusterNamespace =
+      config?.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
   }
 
   /**
@@ -385,7 +387,7 @@ export class CtdToTemplateConverter {
   /**
    * Convert a ClusterComponentType to a Backstage Template entity.
    * Unlike namespace-scoped templates, cluster templates:
-   * - Use 'openriti-cluster' namespace
+   * - Use the cluster namespace
    * - Add CTD_KIND annotation to identify the source as ClusterComponentType
    * - Pass component_type_kind: 'ClusterComponentType' to the scaffolder action
    * - Pass empty namespaceName (ProjectNamespaceField renders a namespace dropdown)
@@ -404,7 +406,7 @@ export class CtdToTemplateConverter {
       kind: 'Template',
       metadata: {
         name: templateName,
-        namespace: CLUSTER_WORKFLOW_NAMESPACE,
+        namespace: this.clusterNamespace,
         title,
         description,
         annotations: {

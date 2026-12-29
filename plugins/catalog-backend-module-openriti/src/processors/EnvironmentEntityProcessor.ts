@@ -14,12 +14,20 @@ import {
   RITI_ANNOTATIONS,
   RELATION_HOSTED_ON,
   RELATION_HOSTS,
+  DEFAULT_CLUSTER_NAMESPACE,
 } from '@openriti/backstage-plugin-common';
 
 /**
  * Processor for Environment entities
  */
 export class EnvironmentEntityProcessor implements CatalogProcessor {
+  private readonly clusterNamespace: string;
+
+  constructor(options: { clusterNamespace?: string } = {}) {
+    this.clusterNamespace =
+      options.clusterNamespace || DEFAULT_CLUSTER_NAMESPACE;
+  }
+
   getProcessorName(): string {
     return 'EnvironmentEntityProcessor';
   }
@@ -88,7 +96,7 @@ export class EnvironmentEntityProcessor implements CatalogProcessor {
         const dataplaneRef = {
           kind: isClusterDataPlane ? 'clusterdataplane' : 'dataplane',
           namespace: isClusterDataPlane
-            ? 'openriti-cluster'
+            ? this.clusterNamespace
             : entity.metadata.namespace || 'default',
           name: entity.spec.dataPlaneRef,
         };

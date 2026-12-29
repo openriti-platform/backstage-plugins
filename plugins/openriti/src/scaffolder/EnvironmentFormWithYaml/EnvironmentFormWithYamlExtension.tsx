@@ -21,7 +21,10 @@ import {
 } from '@material-ui/core';
 import { useApi } from '@backstage/core-plugin-api';
 import { catalogApiRef } from '@backstage/plugin-catalog-react';
-import { YamlEditor } from '@openriti/backstage-plugin-react';
+import {
+  YamlEditor,
+  useClusterNamespace,
+} from '@openriti/backstage-plugin-react';
 import { FormYamlToggle } from '@openriti/backstage-design-system';
 import { RITI_ANNOTATIONS } from '@openriti/backstage-plugin-common';
 import YAML from 'yaml';
@@ -161,6 +164,7 @@ export const EnvironmentFormWithYamlExtension = ({
 }: FieldExtensionComponentProps<EnvironmentFormData>) => {
   const classes = useStyles();
   const catalogApi = useApi(catalogApiRef);
+  const clusterNamespace = useClusterNamespace();
 
   const [mode, setMode] = useState<'form' | 'yaml'>('form');
   const [yamlContent, setYamlContent] = useState('');
@@ -233,7 +237,7 @@ export const EnvironmentFormWithYamlExtension = ({
         const clusterList = clusterScoped.items.map(entity => ({
           name: entity.metadata.name,
           entityRef: `clusterdataplane:${
-            entity.metadata.namespace || 'openriti-cluster'
+            entity.metadata.namespace || clusterNamespace
           }/${entity.metadata.name}`,
           kind: 'ClusterDataPlane' as const,
         }));
@@ -256,7 +260,7 @@ export const EnvironmentFormWithYamlExtension = ({
     };
     fetchDataplanes();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.namespace_name]);
+  }, [data.namespace_name, clusterNamespace]);
 
   // Initialize form data on mount if empty
   useEffect(() => {

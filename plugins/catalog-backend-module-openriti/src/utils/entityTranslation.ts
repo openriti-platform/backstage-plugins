@@ -8,6 +8,7 @@ import {
   getRepositoryUrl,
   mergeOverrides,
   ComponentTypeUtils,
+  DEFAULT_CLUSTER_NAMESPACE,
   type ComponentResponse,
 } from '@openriti/backstage-plugin-common';
 import {
@@ -332,6 +333,8 @@ export function translateComponentToEntity(
  */
 export interface EntityTranslationConfig {
   locationKey: string;
+  /** Namespace for cluster-scoped entities. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 /**
@@ -1028,7 +1031,7 @@ export function translateNamespaceToDomainEntity(
 
 /**
  * Translates an OpenRiti ClusterComponentType to a Backstage ClusterComponentType entity.
- * Cluster-scoped: no namespace param, entity namespace is 'openriti-cluster', no domain.
+ * Cluster-scoped: no namespace param, entity goes in the cluster namespace, no domain.
  */
 export function translateClusterComponentTypeToEntity(
   ct: {
@@ -1048,7 +1051,7 @@ export function translateClusterComponentTypeToEntity(
     kind: 'ClusterComponentType',
     metadata: {
       name: ct.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: ct.displayName || ct.name,
       description: ct.description || `${ct.name} cluster component type`,
       tags: [
@@ -1082,7 +1085,7 @@ export function translateClusterComponentTypeToEntity(
 
 /**
  * Translates an OpenRiti ClusterResourceType to a Backstage ClusterResourceType entity.
- * Cluster-scoped: no namespace param, entity namespace is 'openriti-cluster', no domain.
+ * Cluster-scoped: no namespace param, entity goes in the cluster namespace, no domain.
  */
 export function translateClusterResourceTypeToEntity(
   crt: {
@@ -1100,7 +1103,7 @@ export function translateClusterResourceTypeToEntity(
     kind: 'ClusterResourceType',
     metadata: {
       name: crt.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: crt.displayName || crt.name,
       description: crt.description || `${crt.name} cluster resource type`,
       tags: ['openriti', 'cluster-resource-type', 'platform-engineering'],
@@ -1169,8 +1172,8 @@ export function translateProjectTypeToEntity(
 
 /**
  * Translates an OpenRiti ClusterProjectType to a Backstage ClusterProjectType
- * entity. Cluster-scoped: no namespace param, entity namespace is
- * 'openriti-cluster', no domain.
+ * entity. Cluster-scoped: no namespace param, entity goes in the cluster
+ * namespace, no domain.
  */
 export function translateClusterProjectTypeToEntity(
   cpt: {
@@ -1187,7 +1190,7 @@ export function translateClusterProjectTypeToEntity(
     kind: 'ClusterProjectType',
     metadata: {
       name: cpt.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: cpt.displayName || cpt.name,
       description: cpt.description || `${cpt.name} cluster project type`,
       tags: ['openriti', 'cluster-project-type', 'platform-engineering'],
@@ -1209,7 +1212,7 @@ export function translateClusterProjectTypeToEntity(
 
 /**
  * Translates an OpenRiti ClusterTrait to a Backstage ClusterTraitType entity.
- * Cluster-scoped: no namespace param, entity namespace is 'openriti-cluster', no domain.
+ * Cluster-scoped: no namespace param, entity goes in the cluster namespace, no domain.
  */
 export function translateClusterTraitToEntity(
   trait: {
@@ -1226,7 +1229,7 @@ export function translateClusterTraitToEntity(
     kind: 'ClusterTraitType',
     metadata: {
       name: trait.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: trait.displayName || trait.name,
       description: trait.description || `${trait.name} cluster trait`,
       tags: ['openriti', 'cluster-trait-type', 'platform-engineering'],
@@ -1329,7 +1332,7 @@ export function translateClusterWorkflowToEntity(
     kind: 'ClusterWorkflow',
     metadata: {
       name: wf.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: wf.displayName || wf.name,
       description: wf.description || `${wf.name} cluster workflow`,
       tags: ['openriti', 'cluster-workflow', 'platform-engineering'],
@@ -1390,6 +1393,8 @@ export interface NewApiTranslatorContext {
   defaultOwner: string;
   /** Runtime utilities for resolving componentType references (built from config). */
   componentTypeUtils: ComponentTypeUtils;
+  /** Namespace for cluster-scoped entities. Defaults to `openriti-cluster`. */
+  clusterNamespace?: string;
 }
 
 function managedAnnotations(providerName: string): {
@@ -2026,7 +2031,7 @@ export function translateNewClusterComponentTypeToEntity(
       createdAt: getCreatedAt(cct),
       deletionTimestamp: getDeletionTimestamp(cct),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
@@ -2047,7 +2052,7 @@ export function translateNewClusterResourceTypeToEntity(
       createdAt: getCreatedAt(crt),
       deletionTimestamp: getDeletionTimestamp(crt),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
@@ -2089,7 +2094,7 @@ export function translateNewClusterProjectTypeToEntity(
       createdAt: getCreatedAt(cpt),
       deletionTimestamp: getDeletionTimestamp(cpt),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
@@ -2194,7 +2199,7 @@ export function translateNewClusterTraitToEntity(
       createdAt: getCreatedAt(ct),
       deletionTimestamp: getDeletionTimestamp(ct),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
@@ -2223,7 +2228,7 @@ export function translateNewClusterWorkflowToEntity(
       }),
       ...(ttl && { ttlAfterCompletion: ttl }),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
@@ -2244,7 +2249,7 @@ export function translateNewClusterDataplaneToEntity(
     kind: 'ClusterDataplane',
     metadata: {
       name: cdpName,
-      namespace: 'openriti-cluster',
+      namespace: ctx.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: getDisplayName(cdp) || cdpName,
       description: getDescription(cdp) || `${cdpName} cluster data plane`,
       tags: ['openriti', 'cluster-dataplane', 'infrastructure'],
@@ -2328,7 +2333,7 @@ export function translateNewClusterObservabilityPlaneToEntity(
     kind: 'ClusterObservabilityPlane',
     metadata: {
       name: copName,
-      namespace: 'openriti-cluster',
+      namespace: ctx.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: getDisplayName(cop) || copName,
       description:
         getDescription(cop) || `${copName} cluster observability plane`,
@@ -2373,7 +2378,7 @@ export function translateNewClusterWorkflowPlaneToEntity(
     kind: 'ClusterWorkflowPlane',
     metadata: {
       name: cbpName,
-      namespace: 'openriti-cluster',
+      namespace: ctx.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: getDisplayName(cbp) || cbpName,
       description: getDescription(cbp) || `${cbpName} cluster workflow plane`,
       tags: ['openriti', 'cluster-workflowplane', 'infrastructure'],
@@ -2453,7 +2458,7 @@ export function translateEndpointTypeToEntity(
 
 /**
  * Translates an OpenRiti ClusterEndpointType to a Backstage
- * ClusterEndpointType entity in the `openriti-cluster` pseudo-namespace.
+ * ClusterEndpointType entity in the cluster namespace.
  */
 export function translateClusterEndpointTypeToEntity(
   cet: {
@@ -2471,7 +2476,7 @@ export function translateClusterEndpointTypeToEntity(
     kind: 'ClusterEndpointType',
     metadata: {
       name: cet.name,
-      namespace: 'openriti-cluster',
+      namespace: config.clusterNamespace ?? DEFAULT_CLUSTER_NAMESPACE,
       title: cet.displayName || cet.name,
       description: cet.description || `${cet.name} cluster endpoint type`,
       tags: ['openriti', 'cluster-endpoint-type', 'platform-engineering'],
@@ -2707,7 +2712,7 @@ export function translateNewClusterEndpointTypeToEntity(
       createdAt: getCreatedAt(cet),
       deletionTimestamp: getDeletionTimestamp(cet),
     },
-    { locationKey: ctx.providerName },
+    { locationKey: ctx.providerName, clusterNamespace: ctx.clusterNamespace },
   );
 }
 
