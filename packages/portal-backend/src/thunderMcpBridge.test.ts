@@ -54,18 +54,21 @@ function mockSwap(backstageToken: string, status = 200) {
 describe('createThunderMcpBridge', () => {
   afterEach(() => jest.restoreAllMocks());
 
-  it('serves protected-resource metadata for an MCP server', async () => {
-    const res = await request(makeApp()).get(
-      `/.well-known/oauth-protected-resource${MCP_PATH}`,
-    );
-    expect(res.status).toBe(200);
-    expect(res.body).toEqual({
-      resource: `${BASE}${MCP_PATH}`,
-      authorization_servers: [ISSUER],
-      scopes_supported: ['openid', 'profile', 'email'],
-      bearer_methods_supported: ['header'],
-    });
-  });
+  it.each(['/api/mcp-actions/v1', '/api/mcp-actions/v1/', MCP_PATH])(
+    'advertises the root URL as the resource of %s',
+    async path => {
+      const res = await request(makeApp()).get(
+        `/.well-known/oauth-protected-resource${path}`,
+      );
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({
+        resource: `${BASE}/api/mcp-actions/v1`,
+        authorization_servers: [ISSUER],
+        scopes_supported: ['openid', 'profile', 'email'],
+        bearer_methods_supported: ['header'],
+      });
+    },
+  );
 
   it('challenges a request without a token', async () => {
     const res = await request(makeApp()).post(MCP_PATH).send({});
@@ -160,6 +163,35 @@ describe('createThunderMcpBridge', () => {
       `Bearer error="invalid_token", resource_metadata="${BASE}/.well-known/oauth-protected-resource${MCP_PATH}", scope="openid profile email"`,
     );
   });
+
+  it.each([
+    [503, /identity provider is unavailable/],
+    [500, /Check the portal logs/],
+    [404, /Check the portal logs/],
+  ])(
+    'answers 503 without a challenge when the swap fails with %d',
+    async (status, description) => {
+      const fetchSpy = mockSwap('', status);
+      const idpToken = jwt({ iss: ISSUER, exp: inAnHour() });
+      const app = makeApp();
+      const send = () =>
+        request(app)
+          .post(MCP_PATH)
+          .set('Authorization', `Bearer ${idpToken}`)
+          .send({});
+
+      const res = await send();
+      expect(res.status).toBe(503);
+      expect(res.headers['www-authenticate']).toBeUndefined();
+      expect(res.body.error).toBe('temporarily_unavailable');
+      expect(res.body.error_description).toMatch(description);
+
+      // The failure isn't cached: the same token works once the IDP is back.
+      fetchSpy.mockRestore();
+      mockSwap(jwt({ exp: inAnHour() }));
+      expect((await send()).status).toBe(200);
+    },
+  );
 });
 
 describe('TokenCache', () => {

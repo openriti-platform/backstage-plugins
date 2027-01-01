@@ -65,6 +65,8 @@ export class TokenCache {
  *
  * - Serves protected-resource metadata pointing clients at the IDP, and
  *   challenges requests without a token or with one the swap refuses
+ * - Answers 503 without a challenge when the swap fails for another reason,
+ *   such as an unreachable IDP
  * - Swaps an IDP token for a Backstage user token from the openriti-token
  *   provider, cached until either token nears expiry
  * - Keeps the IDP token in x-openriti-token for the OpenRiti permission
@@ -88,9 +90,10 @@ export function createThunderMcpBridge(
 
   return (req, res, next) => {
     if (req.path === PRM_PREFIX || req.path.startsWith(`${PRM_PREFIX}/`)) {
-      const key = req.path.slice(PRM_PREFIX.length).replace(/^\/+|\/+$/g, '');
       res.json({
-        resource: `${opts.backendBaseUrl}${MCP_PREFIX}${key ? `/${key}` : ''}`,
+        // One resource for every named server: the IDP matches it exactly, and
+        // only the root URL is registered there.
+        resource: `${opts.backendBaseUrl}${MCP_PREFIX}`,
         authorization_servers: [opts.issuer],
         scopes_supported: opts.scopes,
         bearer_methods_supported: ['header'],
@@ -130,13 +133,24 @@ export function createThunderMcpBridge(
         const r = await fetch(`${authBaseUrl}/openriti-token/refresh`, {
           headers: { Authorization: `Bearer ${idpToken}` },
         });
-        if (!r.ok) {
+        if (r.status === 401) {
           // The challenge makes MCP clients sign in to the IDP again.
           res.setHeader(
             'WWW-Authenticate',
             challenge(req.path, 'invalid_token'),
           );
           res.status(401).json({ error: 'invalid_token' });
+          return;
+        }
+        if (!r.ok) {
+          // No challenge: the token may be fine, so signing in again won't help.
+          res.status(503).json({
+            error: 'temporarily_unavailable',
+            error_description:
+              r.status === 503
+                ? 'The identity provider is unavailable. You do not need to sign in again; try again later.'
+                : 'The portal could not complete the sign-in. Check the portal logs.',
+          });
           return;
         }
         const body = (await r.json()) as {
