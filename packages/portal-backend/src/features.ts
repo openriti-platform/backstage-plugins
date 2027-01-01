@@ -1,5 +1,8 @@
 import { createBackendFeatureLoader } from '@backstage/backend-plugin-api';
-import { OpenRitiAuthModule } from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
+import {
+  OpenRitiAuthModule,
+  OpenRitiTokenAuthModule,
+} from '@openriti/backstage-plugin-auth-backend-module-openriti-auth';
 import {
   immediateCatalogServiceFactory,
   annotationStoreFactory,
@@ -39,6 +42,8 @@ export const portalFeatureLoaders = [
   // Auth providers - both registered, but each checks config to determine if it should activate
   // OpenRiti Auth provider - works with any OIDC-compliant IDP (active when openriti.features.auth.enabled = true)
   () => OpenRitiAuthModule,
+  // OpenRiti IDP token -> Backstage user token, for MCP clients (active when auth.providers.openriti-token is set)
+  () => OpenRitiTokenAuthModule,
   // Guest provider for development/demo mode (active when openriti.features.auth.enabled = false)
   () => import('@backstage/plugin-auth-backend-module-guest-provider'),
   // Github provider

@@ -1,5 +1,21 @@
 import { rootHttpRouterServiceFactory } from '@backstage/backend-defaults/rootHttpRouter';
+import { HostDiscovery } from '@backstage/backend-defaults/discovery';
+import type { RootConfigService } from '@backstage/backend-plugin-api';
 import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
+import { createThunderMcpBridge } from './thunderMcpBridge';
+
+/**
+ * The openriti-token provider config when the MCP bridge should run: the
+ * block is set and openriti.features.auth.enabled is not false, the same
+ * condition under which OpenRitiTokenAuthModule registers the provider.
+ */
+export function mcpBridgeConfig(config: RootConfigService) {
+  const authEnabled =
+    config.getOptionalBoolean('openriti.features.auth.enabled') ?? true;
+  return authEnabled
+    ? config.getOptionalConfig('auth.providers.openriti-token')
+    : undefined;
+}
 
 /**
  * Root HTTP router service factory pre-configured with the OpenRiti IDP
@@ -17,7 +33,18 @@ import { createIdpTokenHeaderMiddleware } from '@openriti/openriti-auth';
  * @public
  */
 export const portalRootHttpRouterServiceFactory = rootHttpRouterServiceFactory({
-  configure: ({ app, applyDefaults }) => {
+  configure: ({ app, applyDefaults, config }) => {
+    const bridge = mcpBridgeConfig(config);
+    if (bridge) {
+      app.use(
+        createThunderMcpBridge({
+          issuer: bridge.getString('issuer'),
+          backendBaseUrl: config.getString('backend.baseUrl'),
+          discovery: HostDiscovery.fromConfig(config),
+          scopes: ['openid', 'profile', 'email'],
+        }),
+      );
+    }
     // Registered before applyDefaults() so it wraps all route handlers.
     app.use(createIdpTokenHeaderMiddleware());
 
